@@ -52,7 +52,7 @@ export function makeFederalJobsHandler({fetchImpl=fetch,env=()=>process.env,now=
  if(req.method==='GET'&&u.search==='?config=1')return reply(200,{available,provider:'USAJOBS'});
  if(req.method!=='POST')return reply(405,{error:'method_not_allowed'});if(u.search)return reply(400,{error:'invalid_request'});if(req.headers.get('origin')!==u.origin)return reply(403,{error:'origin_rejected'});if(!available)return reply(503,{error:'federal_jobs_unavailable'});
  let input;try{if(!/^application\/json(?:\s*;|$)/i.test(req.headers.get('content-type')||''))throw Error();input=await readJSON(req,2048);if(!input||Array.isArray(input)||Object.keys(input).sort().join(',')!=='keyword,location'||!['keyword','location'].every(k=>typeof input[k]==='string'&&input[k].length<=(k==='keyword'?120:80)&&!/[\x00-\x1f\x7f<>]/.test(input[k]))||!(/[\p{L}]/u.test(input.location)||/^\d{5}(?:-\d{4})?$/.test(input.location.trim())))throw Error();}catch{return reply(400,{error:'invalid_search'});}
- const target=new URL('https://data.usajobs.gov/api/search');for(const [k,v] of Object.entries({...(input.keyword.trim()?{Keyword:input.keyword.trim()}:{}),LocationName:input.location.trim(),ResultsPerPage:'10',Page:'1',Fields:'Min',WhoMayApply:'Public'}))target.searchParams.set(k,v);
+ const target=new URL('https://data.usajobs.gov/api/search');for(const [k,v] of Object.entries({...(input.keyword.trim()?{Keyword:input.keyword.trim()}:{}),LocationName:input.location.trim(),ResultsPerPage:'5',Page:'1',Fields:'Min',WhoMayApply:'Public'}))target.searchParams.set(k,v);
  const abort=new AbortController();let timer,stage='fetch',upstreamStatus=0,reported=false,contentType='missing';
  // Fixed operational categories only. Never pass an exception, query, URL,
  // headers, configuration, or provider body to the diagnostic sink.
@@ -62,7 +62,8 @@ export function makeFederalJobsHandler({fetchImpl=fetch,env=()=>process.env,now=
   stage='response';upstreamStatus=Number.isInteger(r.status)&&r.status>=100&&r.status<=599?r.status:0;
   if(r.status===429){report('busy');return reply(429,{error:'federal_jobs_busy'});}
   if(!r.ok){report('upstream_http');return reply(502,{error:'federal_jobs_unavailable'});}
-  stage='body';contentType=responseContentType(r);const data=await readJSON(r,1048576,abort.signal);
+  // Summary records can exceed 1 MiB. Keep a bounded 4 MiB upstream read; the client receives only validated projected fields.
+  stage='body';contentType=responseContentType(r);const data=await readJSON(r,4194304,abort.signal);
   stage='projection';const result=projectJobs(data,now());return reply(200,result);
  })(),new Promise(resolve=>{timer=setTimeout(()=>{report('timeout');abort.abort();resolve(reply(504,{error:'federal_jobs_timeout'}));},Math.min(8000,timeoutMs));})]);}
  catch(error){report(abort.signal.aborted?'timeout':({fetch:'transport_error',response:'upstream_http',body:'invalid_body',projection:'invalid_result'})[stage],error instanceof FederalBodyError?error.reason:undefined);return reply(abort.signal.aborted?504:502,{error:abort.signal.aborted?'federal_jobs_timeout':'federal_jobs_unavailable'});}
