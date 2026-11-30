@@ -7526,9 +7526,54 @@ function topsNewJob(result) {
   if (result) Object.assign(job, { role: result.title, employer: result.agency, location: result.location, url: topsJobUrl(result.url), source: "usajobs", sourceId: result.id, closingDate: result.closingDate === "Closing date not provided" ? "" : result.closingDate || "", retrievedAt: result.retrievedAt, qualifications: result.qualifications });
   return job;
 }
+function topsJobStageAction(job) {
+  var interview = job.status === "interviewing", action = job.status === "applied" ? "followup" : job.nextAction;
+  return { action: action, interview: interview, label: interview ? "Prepare one interview example" : TOPS_JOB_ACTIONS[action], reason: job.status === "applied" ? "Because you marked this job Applied. Nothing is sent here." : interview ? "Because you marked this job Interviewing. Prepare an example you can support." : "Continue the next step you saved for this job." };
+}
+function topsHomeJobOrder(jobs) {
+  return jobs.map(function(job, index) { return { job: job, index: index }; }).filter(function(item) { return item.job.status !== "closed"; }).sort(function(a, b) {
+    return (a.job.actionDate || "9999-99-99").localeCompare(b.job.actionDate || "9999-99-99") || a.index - b.index;
+  }).map(function(item) { return item.job; });
+}
+function HomeOpportunity(props) {
+  var C = props.colors, jobs = topsHomeJobOrder(props.state.value ? props.state.value.jobs : []), job = jobs[0];
+  var [message, setMessage] = useState(""), [today, setToday] = useState(topsMemberLocalDay);
+  useEffect(function() { function refresh() { setToday(topsMemberLocalDay()); } window.addEventListener("focus", refresh); document.addEventListener("visibilitychange", refresh); return function() { window.removeEventListener("focus", refresh); document.removeEventListener("visibilitychange", refresh); }; }, []);
+  useEffect(function() { setMessage(""); }, [props.state.raw]);
+  function proceed(selected, mode) {
+    var now = topsLoadJobs();
+    if (!now.value || now.raw !== props.state.raw || !now.value.jobs.some(function(item) { return JSON.stringify(item) === JSON.stringify(selected); })) {
+      setMessage("Saved jobs changed or could not be checked. Open My jobs and reload the saved list before continuing. Your other work is unchanged.");
+      requestAnimationFrame(function() { var target = document.getElementById("tops-home-jobs-status"); if (target) target.focus(); }); return;
+    }
+    setMessage(""); props.onContinue(selected, props.state.raw, mode);
+  }
+  var button = { minHeight: 44, padding: "11px 14px", border: "1px solid " + C.border, borderRadius: 8, color: C.textPrimary, background: C.bgCard, font: "inherit", cursor: "pointer", textAlign: "left" };
+  function row(selected) { return React.createElement("div", { key: selected.id, style: { borderTop: "1px solid " + C.border, padding: "12px 0" } }, React.createElement("strong", null, selected.role), React.createElement("p", { style: { margin: "4px 0 8px", fontSize: 14 } }, [selected.employer, selected.status.charAt(0).toUpperCase() + selected.status.slice(1), selected.actionDate ? "Your planning date: " + selected.actionDate : ""].filter(Boolean).join(" · ")), React.createElement("button", { type: "button", style: button, onClick: function() { proceed(selected, "review"); } }, "Review this saved job")); }
+  function otherRows(rows) { return React.createElement(React.Fragment, null, rows.slice(0, 2).map(row), React.createElement("button", { type: "button", style: button, onClick: props.onOpen }, "Open My jobs")); }
+  if (!job && !props.state.error) return null;
+  var status = React.createElement("p", { id: "tops-home-jobs-status", role: "status", tabIndex: -1, style: { margin: message || props.state.error ? "12px 0" : 0 } }, message || props.state.error);
+  if (!props.primary || !job) return React.createElement("details", { id: "tops-home-saved-jobs", style: { marginBottom: 20, border: "1px solid " + C.border, borderRadius: 10, padding: "4px 16px", background: C.bgCard } }, React.createElement("summary", { style: { minHeight: 44, padding: "10px 0", cursor: "pointer", fontWeight: 600 } }, job ? "Your saved opportunities (" + jobs.length + ")" : "Review saved jobs"), status, otherRows(jobs));
+  var stage = topsJobStageAction(job), dateText = job.actionDate ? (job.actionDate < today ? "Your planning date was " : job.actionDate === today ? "Your planning date is today: " : "Your planning date: ") + job.actionDate : "No planning date set.", closing = job.closingDate.slice(0, 10), pastClosing = closing && topsFollowDate(closing) === closing && closing < today;
+  return React.createElement("section", { id: "tops-home-saved-jobs", "aria-labelledby": "tops-home-saved-jobs-title", className: "tops-next-move tops-next-move-continue", style: { marginBottom: 24, background: C.bg, border: "1px solid " + C.border, borderRadius: 14, color: C.textBody, overflowWrap: "anywhere" } },
+    React.createElement("div", { className: "tops-next-move-main", style: { borderLeft: "3px solid " + C.green } },
+      React.createElement("h2", { id: "tops-home-saved-jobs-title", tabIndex: -1, style: { color: C.textSecondary, fontSize: 13, letterSpacing: 1.2, textTransform: "uppercase", margin: "0 0 12px" } }, "Your next move"),
+      React.createElement("p", { style: { margin: "0 0 8px", color: "inherit", fontWeight: 700 } }, job.status.charAt(0).toUpperCase() + job.status.slice(1)),
+      React.createElement("h3", { className: "tops-next-move-heading", style: { margin: "0 0 8px", color: C.textPrimary } }, job.role),
+      React.createElement("p", { style: { margin: "0 0 14px", lineHeight: 1.5 } }, [job.employer, job.location].filter(Boolean).join(" · ")),
+      React.createElement("div", { className: "tops-next-move-actions", style: { marginTop: 12 } }, React.createElement("button", { className: "tops-move-primary", id: "tops-home-job-" + job.id, type: "button", style: Object.assign({}, button, { width: "100%", background: C.green, color: C.textOnFill, fontWeight: 700 }), onClick: function() { proceed(job, stage.interview ? "interview" : stage.action); } }, stage.label)),
+      React.createElement("p", { style: { margin: "14px 0 8px", lineHeight: 1.5 } }, stage.reason),
+      React.createElement("p", { style: { margin: "0 0 14px", fontSize: 14, lineHeight: 1.5 } }, dateText, job.actionDate ? ". Your date, not an employer deadline." : "", jobs.length > 1 ? job.actionDate ? " Shown first by your earliest planning date." : " Shown first in your saved list." : ""),
+      React.createElement("button", { id: "tops-home-job-update", type: "button", style: Object.assign({}, button, { marginTop: 8, width: "100%", background: C.bgCard }), onClick: function() { proceed(job, "edit"); } }, "Update progress or planning date"),
+      status,
+      pastClosing && React.createElement("p", { style: { fontSize: 13, lineHeight: 1.5, margin: "12px 0 0" } }, "The recorded closing date was " + closing + ". This does not tell us your application outcome. Check the source in My jobs and update your progress."),
+      React.createElement("p", { style: { fontSize: 13, lineHeight: 1.5, margin: "12px 0 0", color: "inherit" } }, "Saved on this browser. Job availability may have changed."),
+      jobs.length > 1 && React.createElement("details", { style: { marginTop: 12 } }, React.createElement("summary", { style: { minHeight: 44, padding: "10px 0", cursor: "pointer" } }, "Other saved opportunities (" + (jobs.length - 1) + ")"), otherRows(jobs.slice(1)))));
+}
 function MyJobApplicationReview(props) {
   var [review, setReview] = useState(null), [message, setMessage] = useState(""), [interviewShown, setInterviewShown] = useState(false);
   var signature = JSON.stringify([props.job, props.raw, props.context]), current = !review || review.signature === signature;
+  var liveInterview = useRef(null); liveInterview.current = { signature: signature, open: props.open };
   function canContinue() {
     if (review && review.signature !== signature) { setMessage("Your job or Career work changed. Close and reopen this review before continuing."); return false; }
     var now = topsLoadJobs();
@@ -7542,14 +7587,22 @@ function MyJobApplicationReview(props) {
   function showInterview() {
     if (!canContinue()) return;
     setInterviewShown(true); setMessage("");
-    requestAnimationFrame(function() { var heading = document.getElementById("tops-job-interview-" + props.job.id); if (heading) { heading.focus({ preventScroll: true }); heading.scrollIntoView({ block: "start" }); } });
+    requestAnimationFrame(function() { var heading = document.getElementById("tops-job-interview-" + props.job.id), now = topsLoadJobs(); if (liveInterview.current.open && liveInterview.current.signature === signature && now.value && now.raw === props.raw && heading && heading.checkVisibility()) { heading.focus({ preventScroll: true }); heading.scrollIntoView({ block: "start" }); } });
   }
+  useEffect(function() {
+    var request = props.homeRequest;
+    if (!request) return;
+    props.consumeHomeRequest();
+    if (!props.open) return;
+    if (request.raw !== props.raw || JSON.stringify(request.job) !== JSON.stringify(props.job) || request.context !== JSON.stringify(props.context) || !topsJobStageAction(props.job).interview) { setMessage("Your job or Career work changed. Review this job again before continuing."); return; }
+    showInterview();
+  }, [props.homeRequest]);
   var job = review ? review.job : props.job, context = review ? review.context : props.context;
   var visit = context.visit, notes = visit && visit.source && visit.source.resume.trim() ? visit.source.resume : context.gap.rows.map(function(row) { return row.have; }).filter(Boolean).join("\n\n");
   var origin = visit && visit.source && visit.source.resume.trim() ? "Unfinished Career draft for " + (visit.role || "a role not yet chosen") : "Current Career worksheet for " + (context.gap.target || "a role not yet chosen");
   var hasPosting = job.qualifications.trim().length >= 20 && !/^Qualifications not provided[.;]? check the announcement[.]?$/i.test(job.qualifications.trim());
   var postingPreview = hasPosting ? job.qualifications.slice(0, 180) : "", postingShortened = hasPosting && job.qualifications.length > 180;
-  var next = job.status === "applied" ? "followup" : job.nextAction, interviewing = job.status === "interviewing";
+  var stageAction = topsJobStageAction(job), next = stageAction.action, interviewing = stageAction.interview;
   var primary = Object.assign({}, props.primary, { width: "100%", textAlign: "left", margin: "8px 0 12px" });
   var promoteLearning = ["considering", "preparing"].includes(job.status), learning = React.createElement(promoteLearning ? "section" : "details", { "data-job-learning": job.id, style: { margin: "12px 0", padding: 14, border: "1px solid " + props.colors.border, borderRadius: 8, background: props.colors.bgElevated } },
       React.createElement(promoteLearning ? "h4" : "summary", { style: { margin: 0, minHeight: 44, padding: "6px 0", cursor: promoteLearning ? undefined : "pointer" } }, "Build a skill for " + job.role),
@@ -7558,7 +7611,7 @@ function MyJobApplicationReview(props) {
   return React.createElement("section", { "data-opportunity-plan": job.id, "aria-label": "Opportunity plan for " + job.role, style: { lineHeight: 1.5 } },
     React.createElement("p", { style: { margin: "12px 0 0", fontWeight: 700 } }, "Your next step"),
     React.createElement("p", { style: { margin: "4px 0 0", fontSize: 14, color: props.colors.textSecondary } }, job.status === "applied" ? "Suggested because you marked this job Applied. Nothing is sent here." : interviewing ? "Suggested for your interview stage. Use an example you can support." : props.suggested ? "Suggested starting step: review this posting and choose what to work on. You can edit the next step below." : "Your saved next step. Review it before using any tool."),
-    React.createElement("button", { type: "button", "data-job-review-next": job.id, disabled: !current, style: primary, onClick: interviewing ? showInterview : function() { launch(next); } }, interviewing ? "Prepare one interview example" : TOPS_JOB_ACTIONS[next]),
+    React.createElement("button", { type: "button", "data-job-review-next": job.id, disabled: !current, style: primary, onClick: interviewing ? showInterview : function() { launch(next); } }, stageAction.label),
     promoteLearning && learning,
     React.createElement("dl", { style: { margin: "0 0 12px" } },
       React.createElement("dt", { style: { fontWeight: 600 } }, postingShortened ? "Posting excerpt (incomplete preview)" : "Posting requirements"), React.createElement("dd", { "data-job-posting-preview": job.id, style: { margin: "2px 0 10px", fontSize: 14, overflowWrap: "anywhere" } }, hasPosting ? React.createElement(React.Fragment, null, React.createElement("span", null, postingPreview), postingShortened && " ... Read the full source below; conditions may continue beyond this preview.") : job.url ? "Not added here yet. Open the original posting to choose a requirement." : "Not added here yet. Bring a current posting to your next step so you can choose a requirement."),
@@ -7580,7 +7633,7 @@ function MyJobApplicationReview(props) {
     React.createElement("p", { role: "status", style: { margin: message ? "8px 0" : 0 } }, message));
 }
 function MyJobs(props) {
-  var C = props.colors, store = props.state, [draft, setDraft] = useState(null), [anchor, setAnchor] = useState(null), [message, setMessage] = useState(""), [remove, setRemove] = useState(null), [savedResult, setSavedResult] = useState(false);
+  var C = props.colors, store = props.state, [draft, setDraft] = useState(null), [anchor, setAnchor] = useState(null), [message, setMessage] = useState(""), [remove, setRemove] = useState(null), [savedResult, setSavedResult] = useState(false), [homeInterview, setHomeInterview] = useState(null);
   var button = { minHeight: 44, padding: "10px 14px", font: "inherit", color: C.textPrimary, background: C.bgElevated, border: "1px solid " + C.border, borderRadius: 8 }, field = Object.assign({}, button, { display: "block", width: "100%", boxSizing: "border-box", margin: "6px 0 14px" });
   function focus(id) { requestAnimationFrame(function() { var n = document.getElementById(id); if (n && n.getClientRects().length) { n.focus(); n.scrollIntoView({ block: id === "tops-my-jobs-heading" ? "start" : "center" }); } }); }
   function edit(job) { setDraft(Object.assign({}, job)); setAnchor(store.raw); setRemove(null); setMessage(""); focus("tops-my-job-role"); }
@@ -7600,6 +7653,18 @@ function MyJobs(props) {
     if (!result.ok) { edit(value); setMessage(result.message); return; }
     props.setState(result.state); setSavedResult(value.id); setRemove(null); setMessage("Job saved on this browser. Start by reviewing its requirements, or edit the next step below. No application was sent."); props.onFocus("tops-saved-job-" + value.id);
   }, [props.candidate]);
+  useEffect(function() {
+    var request = props.homeRequest;
+    if (!request) return;
+    props.consumeHomeRequest();
+    if (!props.open) return;
+    if (draft) { setMessage("Finish or cancel this job edit before opening another task. Your draft is unchanged."); focus("tops-my-job-role"); return; }
+    var now = topsLoadJobs();
+    if (!store.value || !now.value || store.raw !== request.raw || now.raw !== request.raw || request.context !== JSON.stringify(props.context) || !store.value.jobs.some(function(job) { return JSON.stringify(job) === JSON.stringify(request.job); })) { setMessage("Saved jobs or Career work changed. Reload My jobs and choose the task again. Nothing was changed."); focus("tops-my-jobs-status"); return; }
+    if (request.mode === "edit") edit(request.job);
+    else if (request.mode === "interview" && topsJobStageAction(request.job).interview) setHomeInterview(request);
+    else focus("tops-saved-job-" + request.job.id);
+  }, [props.homeRequest]);
   function save() {
     if (!store.value || anchor !== store.raw) { setMessage("My jobs changed. Cancel this edit and open the job again before saving."); return; }
     var next = Object.assign({}, draft, { role: draft.role.trim(), url: topsJobUrl(draft.url) });
@@ -7636,7 +7701,7 @@ function MyJobs(props) {
         React.createElement("button", { id: "tops-my-job-save", type: "button", style: button, onClick: save }, "Save job on this browser"), " ", React.createElement("button", { type: "button", style: button, onClick: function() { setDraft(null); setMessage("Edit canceled. Saved jobs are unchanged."); focus("tops-my-jobs-heading"); } }, "Cancel edit")),
       !draft && store.value.jobs.map(function(job) { return React.createElement("article", { key: job.id, id: "tops-saved-job-" + job.id, tabIndex: -1, style: { marginTop: 16, paddingTop: 16, borderTop: "1px solid " + C.border, overflowWrap: "anywhere" } }, React.createElement("h3", null, job.role), React.createElement("p", null, [job.employer,job.location].filter(Boolean).join(" · ")), React.createElement("p", null, "My progress: " + job.status + (job.actionDate ? " · My planning date: " + job.actionDate : "")), React.createElement("p", null, job.source === "usajobs" ? "USAJOBS snapshot retrieved " + job.retrievedAt.slice(0,10) + ". The announcement may have changed or closed; check the official source." : "Job details entered by you; not verified by Transition OPS."), job.closingDate && React.createElement("p", null, "Closing date as recorded: " + job.closingDate.split("T")[0] + ". Check the source for exact terms."),
         job.url && React.createElement("a", { href: job.url, target: "_blank", rel: "noopener noreferrer", style: { display: "inline-flex", alignItems: "center", minHeight: 44, color: C.accent } }, job.source === "usajobs" ? "Official announcement (new tab)" : "Original job link (new tab)"),
-        job.status !== "closed" && React.createElement(MyJobApplicationReview, { colors: C, suggested: savedResult === job.id, job: job, raw: store.raw, context: props.context, onAction: props.onAction, learningPlan: props.learningPlan, button: button, primary: Object.assign({}, button, { background: C.green, color: C.textOnFill }) }),
+        job.status !== "closed" && React.createElement(MyJobApplicationReview, { colors: C, open: props.open, homeRequest: homeInterview && homeInterview.job.id === job.id ? homeInterview : null, consumeHomeRequest: function() { setHomeInterview(null); }, suggested: savedResult === job.id, job: job, raw: store.raw, context: props.context, onAction: props.onAction, learningPlan: props.learningPlan, button: button, primary: Object.assign({}, button, { background: C.green, color: C.textOnFill }) }),
         React.createElement("details", { "data-job-manage": job.id, style: { marginTop: 8 } }, React.createElement("summary", { style: { minHeight: 44, padding: "8px 0", cursor: "pointer" } }, "Budget, edit or remove this job"), React.createElement("div", { style: { display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8 } }, props.onMove && React.createElement("button", { id: "tops-my-job-move-" + job.id, type: "button", style: button, onClick: function() { props.onMove({ role: job.role, location: job.location }); } }, "Can I afford this move?"), React.createElement("button", { type: "button", style: button, onClick: function() { edit(job); } }, "Edit job"), React.createElement("button", { type: "button", style: button, onClick: function() { setRemove({ id: job.id, raw: store.raw }); focus("tops-my-jobs-remove"); } }, "Remove job")))); }),
       !draft && store.value.jobs.length > 0 && React.createElement("button", { type: "button", style: Object.assign({}, button, { marginTop: 16 }), onClick: function() { setRemove({ id: "all", raw: store.raw }); focus("tops-my-jobs-remove"); } }, "Clear My jobs"),
       remove && React.createElement("div", null, React.createElement("h3", { id: "tops-my-jobs-remove", tabIndex: -1 }, remove.id === "all" ? "Remove all saved jobs?" : "Remove this saved job?"), React.createElement("p", null, "This removes the browser copy. Previously downloaded backups and your separate career plan are unchanged."), React.createElement("button", { type: "button", style: button, onClick: erase }, "Confirm removal"), " ", React.createElement("button", { type: "button", style: button, onClick: function() { setRemove(null); focus("tops-my-jobs-heading"); } }, "Keep jobs")),
@@ -10515,7 +10580,7 @@ function App() {
   const [memberPriority, setMemberPriority] = useState("");
   const [careerEntry, setCareerEntry] = useState("");
   const [careerCompareRequest, setCareerCompareRequest] = useState(0);
-  const [myJobs, setMyJobs] = useState(topsLoadJobs), [myJobsOpen, setMyJobsOpen] = useState(false), [myJobCandidate, setMyJobCandidate] = useState(null), [myJobRequest, setMyJobRequest] = useState(null);
+  const [myJobs, setMyJobs] = useState(topsLoadJobs), [myJobsOpen, setMyJobsOpen] = useState(false), [myJobCandidate, setMyJobCandidate] = useState(null), [myJobRequest, setMyJobRequest] = useState(null), [homeJobRequest, setHomeJobRequest] = useState(null);
   const [guardOfficeOffer, setGuardOfficeOffer] = useState(null);
   const [serviceConversation, setServiceConversation] = useState("");
   useEffect(function() { if (userStatus !== "guard" || activeTab !== "pathway") setServiceConversation(""); }, [userStatus, activeTab]);
@@ -10997,6 +11062,7 @@ function App() {
     var frame = requestAnimationFrame(function() {
       if (continuationFocus.current && continuationFocus.current !== id) return;
       var currentId = id === "tops-prepare-introduction" && document.getElementById("tops-specialist-introduction") ? "tops-specialist-introduction" : id;
+      if (activeTab === "dashboard" && currentId === "tops-loop-title" && document.getElementById("tops-loop-title") && !document.getElementById("tops-loop-title").checkVisibility()) currentId = document.getElementById("tops-home-career-draft-title") ? "tops-home-career-draft-title" : document.getElementById("tops-home-saved-jobs-title") ? "tops-home-saved-jobs-title" : currentId;
       var target = document.getElementById(currentId) || (activeTab === "dashboard" && (document.getElementById("tops-home-actions-title") || document.getElementById("tops-home-timeline")));
       if (!target) return;
       for (var parent = target.parentElement; parent; parent = parent.parentElement) { if (parent.tagName === "DETAILS") parent.open = true; }
@@ -11856,35 +11922,31 @@ function App() {
     setCareerToolsOpen(false); setMyJobRequest({ job: job, raw: raw, requestedAction: requestedAction });
     focusCareerWorksheet("tops-my-job-task-heading");
   }
-  function renderSavedJobContinuation() {
-    var jobs = myJobs.value && myJobs.value.jobs.filter(function(job) { return job.status !== "closed"; });
-    if (!jobs || !jobs.length) return null;
-    var button = { minHeight: 44, minWidth: 44, padding: "11px 15px", border: "1px solid " + C.border, borderRadius: 8, color: C.textOnFill, background: C.green, font: "inherit", cursor: "pointer" };
-    return React.createElement("section", { id: "tops-home-saved-jobs", "aria-labelledby": "tops-home-saved-jobs-title", style: { padding: 22, marginBottom: 20, background: C.bgCard, border: "1px solid " + C.border, borderRadius: 12, overflowWrap: "anywhere" } },
-      React.createElement("h2", { id: "tops-home-saved-jobs-title", style: { margin: "0 0 8px", color: C.textPrimary, fontSize: 23 } }, jobs.length === 1 ? "Pick up where you left off" : "Continue your saved jobs"),
-      jobs.length > 1 && React.createElement("p", null, "Choose one of your " + jobs.length + " saved jobs to continue."),
-      jobs.map(function(job) {
-        var closing = job.closingDate && job.closingDate.slice(0, 10), closed = !!closing && topsFollowDate(closing) === closing && daysToETSDate(closing) < 0;
-        return React.createElement("div", { key: job.id, style: { marginTop: 16, paddingTop: jobs.length > 1 ? 12 : 0, borderTop: jobs.length > 1 ? "1px solid " + C.border : 0 } },
-          React.createElement("h3", { style: { fontSize: 18, margin: "0 0 6px", color: C.textPrimary } }, job.role),
-          React.createElement("p", { style: { margin: "0 0 8px", lineHeight: 1.5 } }, [job.employer, job.location].filter(Boolean).join(" · ")),
-          React.createElement("p", { style: { margin: "0 0 12px", lineHeight: 1.5 } }, closed ? "The recorded closing date has passed (" + closing + "). Review the announcement and update your progress." : "Next: " + TOPS_JOB_ACTIONS[job.nextAction] + (job.actionDate ? ". Your planning date: " + job.actionDate : ".")),
-          React.createElement("button", { id: "tops-home-job-" + job.id, type: "button", style: button, onClick: function() {
-            continuationReturn.current = "tops-home-job-" + job.id;
-            if (closed) { setActiveTab("pathway"); activateCareerScreen("my-jobs"); focusCareerWorksheet("tops-saved-job-" + job.id); }
-            else openSavedJobTask(job, myJobs.raw, job.nextAction);
-          } }, closed ? "Review saved job" : "Continue this step"));
-      }),
-      React.createElement("p", { style: { fontSize: 13, margin: "14px 0 0", color: C.textSecondary } }, "Saved on this browser. Job availability may have changed."));
+  function renderSavedJobContinuation(primary) {
+    return React.createElement(HomeOpportunity, { colors: C, state: myJobs, primary: primary, onOpen: function() { setActiveTab("pathway"); activateCareerScreen("my-jobs"); focusCareerWorksheet("tops-my-jobs-heading"); }, onContinue: function(job, raw, mode) {
+      continuationReturn.current = "tops-home-job-" + job.id;
+      if (["edit", "interview", "review"].includes(mode)) {
+        setHomeJobRequest({ job: Object.assign({}, job), raw: raw, mode: mode, context: JSON.stringify({ guide: guideState.draft, action: actionState.draft, gap: gapState.draft, visit: careerVisitDraft }) });
+        primaryNavFocus.current = false; continuationFocus.current = null;
+        setActiveTab("pathway"); activateCareerScreen("my-jobs");
+      } else openSavedJobTask(job, raw, mode);
+    } });
   }
   function renderCareerVisitContinuation() {
     var draft = careerVisitDraft;
-    if (!draft || ![1, 2].includes(draft.stage)) return null;
+    if (!draft || ![1, 2].includes(draft.stage)) {
+      var occupied = aiR.loading || ["role", "years", "target", "skills", "certs", "exp", "posting", "facts", "out"].some(function(key) { return !!aiR[key]; });
+      if (!occupied) return null;
+      return React.createElement("section", { id: "tops-home-career-draft", "aria-labelledby": "tops-home-career-draft-title", style: { padding: 22, marginBottom: 20, background: C.bgCard, border: "1px solid " + C.border, borderRadius: 12 } },
+        React.createElement("h2", { id: "tops-home-career-draft-title", tabIndex: -1, style: { margin: "0 0 8px", color: C.textPrimary, fontSize: 23 } }, "Continue your resume work"),
+        React.createElement("p", { style: { lineHeight: 1.5 } }, "Your unfinished resume work is still in this tab. Review it before starting something else."),
+        React.createElement("button", { id: "tops-home-resume-continue", type: "button", style: { minHeight: 44, padding: "11px 15px", border: "1px solid " + C.border, borderRadius: 8, color: C.textOnFill, background: C.green, font: "inherit" }, onClick: function() { continuationReturn.current = "tops-home-resume-continue"; setActiveTab("pathway"); focusCareerWorksheet("tops-resume-drafter-panel"); } }, "Continue my resume"));
+    }
     var name = draft.selectedJob && draft.selectedJob.title || draft.role || "Your career direction";
     var reviewing = !!(draft.pendingNetworking || draft.pendingCheckin);
     var label = reviewing ? "Continue my review" : draft.stage === 1 ? "Continue adding experience" : draft.intent === "pursue" ? "Continue this comparison" : "Continue my career draft";
     return React.createElement("section", { id: "tops-home-career-draft", "aria-labelledby": "tops-home-career-draft-title", style: { padding: 22, marginBottom: 20, background: C.bgCard, border: "1px solid " + C.border, borderRadius: 12, overflowWrap: "anywhere" } },
-      React.createElement("h2", { id: "tops-home-career-draft-title", style: { margin: "0 0 8px", color: C.textPrimary, fontSize: 23 } }, name),
+      React.createElement("h2", { id: "tops-home-career-draft-title", tabIndex: -1, style: { margin: "0 0 8px", color: C.textPrimary, fontSize: 23 } }, name),
       React.createElement("p", { style: { lineHeight: 1.5, margin: "0 0 12px" } }, reviewing ? "Your unfinished review is ready to continue. Nothing is applied until you review it." : draft.stage === 1 ? "Pick up the experience and job details you were working on." : "Your experience and next step are ready to review."),
       React.createElement("button", { id: "tops-home-career-continue", type: "button", style: { minHeight: 44, padding: "11px 15px", border: "1px solid " + C.border, borderRadius: 8, color: C.textOnFill, background: C.green, font: "inherit", cursor: "pointer" }, onClick: function() {
         continuationReturn.current = "tops-home-career-continue"; continuationFocus.current = "tops-career-start-heading";
@@ -11898,10 +11960,13 @@ function App() {
       setPlanQuestionOpen(true); continuationFocus.current = "tops-plan-question"; continuationReturn.current = "tops-loop-title"; setActiveTab("navigator");
     } : null, onRoute: memberLoopRoute });
     if (planHub) return loop;
-    var savedJobs = renderSavedJobContinuation(), careerDraft = renderCareerVisitContinuation();
+    var careerDraft = renderCareerVisitContinuation(), hasJobs = myJobs.value && myJobs.value.jobs.some(function(job) { return job.status !== "closed"; });
+    var resumeDraft = aiR.loading || ["role", "years", "target", "skills", "certs", "exp", "posting", "facts", "out"].some(function(key) { return !!aiR[key]; });
+    var chosenWork = !!(actionState.draft.text || supportReview || ["transition", "support"].includes(guideState.draft.pathway) || (memberPriority && !["work", "explore"].includes(memberPriority)));
+    var savedJobs = hasJobs || myJobs.error ? renderSavedJobContinuation(!chosenWork && !careerDraft && !resumeDraft) : null;
     if (!savedJobs && !careerDraft) return loop;
-    // Explicit member actions and pending support reviews keep precedence over suggestions.
-    if (actionState.draft.text || supportReview) return React.createElement(React.Fragment, null, loop, careerDraft, savedJobs);
+    // Explicit chosen work and unfinished drafts keep precedence; saved jobs do not rewrite them.
+    if (chosenWork) return React.createElement(React.Fragment, null, loop, careerDraft, savedJobs);
     return React.createElement(React.Fragment, null, careerDraft, savedJobs, React.createElement("details", { style: { marginBottom: 20 } }, React.createElement("summary", { style: { minHeight: 44, padding: "10px 0", cursor: "pointer" } }, "Choose another focus"), loop));
   }
   function memberLoopRoute(route, moment) {
@@ -12508,7 +12573,7 @@ function App() {
       React.createElement("button", { type: "button", disabled: navBusy || !navInput.trim(), onClick: function(){ sendNavigator(); }, "aria-label": "Send Navigator question", style: { minHeight: 44, background: C.goldBright, color: C.isLight ? "#FFFFFF" : (C.isLight ? C.bg : "#0E120B"), border: "none", borderRadius: 8, padding: "12px 18px", fontFamily: "'Oswald', sans-serif", fontWeight: 700, letterSpacing: 1, fontSize: 13, cursor: navBusy || !navInput.trim() ? "default" : "pointer", opacity: navBusy || !navInput.trim() ? 0.5 : 1 } }, "SEND"))),
   activeTab !== "dd214" && activeTab !== "resources" && !(readinessReturn && readinessReturn.item === "f2") && renderReadinessReturn(),
   activeTab !== "dashboard" && continuationReturn.current && continuationReturn.current.indexOf("tops-guide-") === 0 && React.createElement("button", { type: "button", style: { minHeight: 44, padding: "10px 14px", marginBottom: 12, background: C.bgCard, color: C.textPrimary, border: "1px solid " + C.border, borderRadius: 8, font: "inherit", cursor: "pointer" }, onClick: function() { continuationFocus.current = continuationReturn.current; continuationReturn.current = null; setContinuationRevision(function(value) { return value + 1; }); setActiveTab("pathway"); } }, "Back to career guide"),
-  React.createElement(MyJobs, { focused: activeTab === "pathway" && careerScreen === "my-jobs", onInstall: handleInstallBannerClick, onMove: openMoveComparison, learningPlan: learningPlan, key: "jobs-" + guideRestoreRevision, open: activeTab === "pathway" && myJobsOpen, colors: C, state: myJobs, setState: setMyJobs, context: { guide: guideState.draft, action: actionState.draft, gap: gapState.draft, visit: careerVisitDraft }, candidate: myJobCandidate, consumeCandidate: function() { setMyJobCandidate(null); }, onFocus: focusCareerWorksheet, onClose: returnFromMyJobs, backLabel: readinessReturn && /^c[134]$/.test(readinessReturn.item) ? "Back to transition checklist" : myJobsResultReturn.current ? hasMyJobsResultsReturn() ? "Back to these results" : "Back to job search" : "", onAction: openSavedJobTask }),
+  React.createElement(MyJobs, { homeRequest: homeJobRequest, consumeHomeRequest: function() { setHomeJobRequest(null); }, focused: activeTab === "pathway" && careerScreen === "my-jobs", onInstall: handleInstallBannerClick, onMove: openMoveComparison, learningPlan: learningPlan, key: "jobs-" + guideRestoreRevision, open: activeTab === "pathway" && myJobsOpen, colors: C, state: myJobs, setState: setMyJobs, context: { guide: guideState.draft, action: actionState.draft, gap: gapState.draft, visit: careerVisitDraft }, candidate: myJobCandidate, consumeCandidate: function() { setMyJobCandidate(null); }, onFocus: focusCareerWorksheet, onClose: returnFromMyJobs, backLabel: readinessReturn && /^c[134]$/.test(readinessReturn.item) ? "Back to transition checklist" : myJobsResultReturn.current ? hasMyJobsResultsReturn() ? "Back to these results" : "Back to job search" : "", onAction: openSavedJobTask }),
   React.createElement("div", { className: activeTab === "dashboard" ? "tops-home-support-row" : activeTab === "pathway" ? "tops-home-support-row tops-career-support" : undefined }, React.createElement(SuicideSupport, { colors: C }),
   (activeTab === "dashboard" || activeTab === "resources" || activeTab === "pathway") && React.createElement(HumanSupportChoices, { colors: C, id: activeTab === "pathway" ? "tops-career-human" : "tops-page-human" })),
   onboardData.journey && ["pathway", "readiness"].includes(activeTab) && React.createElement("nav", { "aria-label": "Your starting point", style: { display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 12 } },

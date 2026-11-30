@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),os=require('node:os'),{spawn}=require('node:child_process'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..'),utility=fs.readFileSync(path.join(root,'scripts/privacy-network-regression.js'),'utf8');
 const h=new Function('fs','path','os','spawn',utility.slice(utility.indexOf('function findChrome()'),utility.indexOf('const PROBE_SCRIPT ='))+'\nreturn {findChrome,launchChrome,stopChrome,evaluate,waitForExpression};')(fs,path,os,spawn);
-const html=fs.readFileSync(process.env.TOPS_RESULTS_RETURN_BASELINE||path.join(root,'index.html'),'utf8'),anchor='  function renderSavedJobContinuation() {';
+const html=fs.readFileSync(process.env.TOPS_RESULTS_RETURN_BASELINE||path.join(root,'index.html'),'utf8'),anchor='  function renderMemberLoop(planHub) {';
 assert.equal(html.split(anchor).length,2);
 const injected=html.replace(anchor,'  window.__opportunityTest={guide:guideState,action:actionState,gap:gapState,visit:careerVisitDraft,resume:aiR,jobs:jobsQ,setJobs:setJobsQ,move:moveComparison,stored:myJobs,setReadinessReturn:setReadinessReturn,readinessReturn:readinessReturn};\n'+anchor);
 const evidence=process.env.TOPS_RESULTS_RETURN_EVIDENCE;if(evidence)fs.mkdirSync(evidence,{recursive:true});
