@@ -7,7 +7,7 @@ const req=(data={keyword:'Analyst',location:'Madison, WI'},origin='https://examp
 let calls=0,last;const h=makeFederalJobsHandler({env:()=>config,now:()=>new Date('2026-10-09T12:00:00Z'),fetchImpl:async(url,opts)=>{calls++;last={url,opts};return Response.json(payload(descriptor));}});
 let r=await h(new Request('https://example.invalid/.netlify/functions/federal-jobs?config=1'));assert.equal((await r.json()).available,true);assert.equal(calls,0);
 r=await h(req());assert.equal(r.status,200);assert.match(r.headers.get('cache-control'),/private, no-store/);let body=await r.json();assert.equal(body.jobs[0].salary,'25 - 30 Per Hour');assert.equal(body.jobs[0].closingDate,descriptor.ApplicationCloseDate);assert.equal(body.jobs[0].title,'Analyst');assert(!body.jobs[0].qualifications.includes('<'));assert(!body.jobs[0].qualifications.includes('secret'));assert.match(body.jobs[0].whoMayApply,/United States citizens/);assert.match(body.jobs[0].whoMayApply,/public, vet/);assert(!JSON.stringify(body).includes('SYNTHETIC-SECRET'));assert.equal(calls,1);
-const u=new URL(last.url);assert.equal(u.origin,'https://data.usajobs.gov');assert.equal(u.pathname,'/api/search');assert.equal(u.searchParams.get('WhoMayApply'),'Public');assert.equal(u.searchParams.get('ResultsPerPage'),'10');assert.equal(u.searchParams.get('Fields'),'Min','Only summary fields are needed for search cards');assert.equal(last.opts.redirect,'error');assert.equal(last.opts.headers['Authorization-Key'],config.USAJOBS_API_KEY);
+const u=new URL(last.url);assert.equal(u.origin,'https://data.usajobs.gov');assert.equal(u.pathname,'/api/search');assert.equal(u.searchParams.get('WhoMayApply'),'Public');assert.equal(u.searchParams.get('ResultsPerPage'),'5');assert.equal(u.searchParams.get('Fields'),'Min','Only summary fields are needed for search cards');assert.equal(last.opts.redirect,'error');assert.equal(last.opts.headers['Authorization-Key'],config.USAJOBS_API_KEY);
 for(const bad of [{keyword:'x',location:'   '},{keyword:'x',location:'',resume:'x'},{keyword:'x'.repeat(121),location:''},{keyword:'',location:''},{keyword:'x',location:'x'.repeat(81)},{keyword:'<x>',location:''},{keyword:'x'.repeat(3000),location:''}])assert.equal((await h(req(bad))).status,400);
 assert.equal(calls,1);assert.equal((await h(req(undefined,'https://evil.invalid'))).status,403);
 // Location-only keeps the exact two-string payload and omits upstream Keyword.
@@ -25,7 +25,7 @@ assert(officialURL('https://www.usajobs.gov/GetJob/ViewDetails/123'));assert.equ
 const make=(fetchImpl,env=config)=>makeFederalJobsHandler({fetchImpl,env:()=>env,now:()=>new Date('2026-10-09T12:00:00Z'),timeoutMs:10});
 let disabledCalls=0;const off=make(async()=>{disabledCalls++;throw Error();},{});assert.equal((await off(req())).status,503);assert.equal(disabledCalls,0);
 for(const data of [{},payload(null),payload({...descriptor,PositionURI:'https://evil.invalid/job/1'}),{SearchResult:{SearchResultItems:Array(11).fill({MatchedObjectDescriptor:descriptor})}}])assert.equal((await make(async()=>Response.json(data))(req())).status,502);
-assert.equal((await make(async()=>new Response('x'.repeat(1048577)))(req())).status,502);
+assert.equal((await make(async()=>new Response('x'.repeat(4194305)))(req())).status,502);
 assert.equal((await make(async()=>new Response('SECRET',{status:429}))(req())).status,429);
 assert.equal((await make(async()=>new Response('SECRET',{status:500}))(req())).status,502);
 assert.equal((await make(async()=>{throw Error('SYNTHETIC-SECRET');})(req())).status,502);

@@ -25,10 +25,10 @@ await check('fetch-error',()=>{throw Error(sentinel+'-exception');},502,{stage:'
 await check('empty-202',()=>new Response('',{status:202}),502,{stage:'body',category:'invalid_body',status:202,contentType:'other',reason:'json'});
 await check('invalid-json',()=>new Response(sentinel),502,{stage:'body',category:'invalid_body',status:200,contentType:'other',reason:'json'});
 await check('invalid-utf8',()=>new Response(new Uint8Array([0xff,0xfe])),502,{stage:'body',category:'invalid_body',status:200,contentType:'missing',reason:'encoding'});
-await check('oversize',()=>new Response('x'.repeat(1048577)),502,{stage:'body',category:'invalid_body',status:200,contentType:'other',reason:'size'});
+await check('oversize',()=>new Response('x'.repeat(4194305)),502,{stage:'body',category:'invalid_body',status:200,contentType:'other',reason:'size'});
 await check('missing-body',()=>({status:200,ok:true,body:null}),502,{stage:'body',category:'invalid_body',status:200,contentType:'missing',reason:'missing'});
 await check('stream-error',()=>new Response(new ReadableStream({start(controller){controller.error(Object.assign(Error(sentinel),{reason:sentinel}));}})),502,{stage:'body',category:'invalid_body',status:200,contentType:'missing',reason:'stream'});
-await check('cancel-error-after-size',()=>({status:200,ok:true,body:{getReader(){return {read:async()=>({done:false,value:new Uint8Array(1048577)}),cancel(){throw Error(sentinel);}};}}}),502,{stage:'body',category:'invalid_body',status:200,contentType:'missing',reason:'size'});
+await check('cancel-error-after-size',()=>({status:200,ok:true,body:{getReader(){return {read:async()=>({done:false,value:new Uint8Array(4194305)}),cancel(){throw Error(sentinel);}};}}}),502,{stage:'body',category:'invalid_body',status:200,contentType:'missing',reason:'size'});
 await check('cancel-error',()=>({status:200,ok:true,body:{getReader(){let read=false;return {read:async()=>read?{done:true}:(read=true,{done:false,value:Buffer.from(JSON.stringify(empty))}),cancel(){throw Error(sentinel);}};}}}),502,{stage:'body',category:'invalid_body',status:200,contentType:'missing',reason:'stream'});
 for(const [reason,bytes]of [['encoding',new Uint8Array([255])],['json',Buffer.from('{bad')]])await check('cancel-error-after-'+reason,()=>({status:200,ok:true,body:{getReader(){let read=false;return {read:async()=>read?{done:true}:(read=true,{done:false,value:bytes}),cancel(){throw Error(sentinel);}};}}}),502,{stage:'body',category:'invalid_body',status:200,reason,contentType:'missing'});
 await check('bad-result-shape',()=>Response.json({private:sentinel}),502,{stage:'projection',category:'invalid_result',status:200});
@@ -38,7 +38,7 @@ await check('body-timeout',()=>new Response(new ReadableStream({start(){}})),504
 const late=await check('late-response-after-timeout',()=>new Promise(resolve=>setTimeout(()=>resolve(new Response(sentinel,{status:401})),20)),504,{stage:'fetch',category:'timeout',status:0},5);
 await new Promise(resolve=>setTimeout(resolve,30));assert.equal(late.length,1,'late rejected upstream cannot duplicate timeout diagnostic');
 // Both stream interfaces retain the same aggregate cap and fatal decoder.
-const jsonBytes=Buffer.from(JSON.stringify(empty));const atLimit=Buffer.concat([jsonBytes,Buffer.alloc(1048576-jsonBytes.length,32)]);
+const jsonBytes=Buffer.from(JSON.stringify(empty));const atLimit=Buffer.concat([jsonBytes,Buffer.alloc(4194304-jsonBytes.length,32)]);
 await check('node-exact-cap',()=>({status:200,ok:true,body:Readable.from([atLimit.subarray(0,400000),atLimit.subarray(400000)])}),200,null);
 await check('node-over-cap',()=>({status:200,ok:true,body:Readable.from([atLimit,Buffer.from(' ')])}),502,{stage:'body',category:'invalid_body',status:200,reason:'size',contentType:'missing'});
 await check('node-invalid-utf8',()=>({status:200,ok:true,body:Readable.from([Buffer.from([0xff,0xfe])])}),502,{stage:'body',category:'invalid_body',status:200,reason:'encoding',contentType:'missing'});
@@ -47,7 +47,7 @@ await check('node-string-mode',()=>({status:200,ok:true,body:Readable.from([JSON
 await check('node-object-mode',()=>({status:200,ok:true,body:Readable.from([{private:sentinel}])}),502,{stage:'body',category:'invalid_body',status:200,reason:'stream',contentType:'missing'});
 for(const [type,expected]of [['Application/Problem+JSON; charset=UTF-8','json'],['text/html; charset=utf-8','html'],['text/plain; private='+sentinel,'other'],['','missing']])await check('content-type-'+expected,()=>new Response('<html>'+sentinel+'</html>',{headers:{'Content-Type':type}}),502,{stage:'body',category:'invalid_body',status:200,reason:'json',contentType:expected});
 for(const kind of ['success','size','stream','timeout']){
- let next=0,cleanups=0;const iterable={ [Symbol.asyncIterator](){return {next:async()=>{if(kind==='timeout')return new Promise(()=>{});if(kind==='stream')throw Object.assign(Error(sentinel),{reason:sentinel});return next++?{done:true}:{done:false,value:kind==='size'?new Uint8Array(1048577):jsonBytes};},return(){cleanups++;return Promise.resolve({done:true});}};}};
+ let next=0,cleanups=0;const iterable={ [Symbol.asyncIterator](){return {next:async()=>{if(kind==='timeout')return new Promise(()=>{});if(kind==='stream')throw Object.assign(Error(sentinel),{reason:sentinel});return next++?{done:true}:{done:false,value:kind==='size'?new Uint8Array(4194305):jsonBytes};},return(){cleanups++;return Promise.resolve({done:true});}};}};
  const expected=kind==='success'?null:kind==='timeout'?{stage:'body',category:'timeout',status:200}:{stage:'body',category:'invalid_body',status:200,reason:kind,contentType:'missing'};
  await check('iterator-cleanup-'+kind,()=>({status:200,ok:true,body:iterable}),kind==='success'?200:kind==='timeout'?504:502,expected,5);assert.equal(cleanups,1,kind+' exact-once cleanup');
 }
@@ -60,4 +60,4 @@ assert.equal((await guarded(request({keyword:'x',location:'Wisconsin',resume:sen
 const captured=[];const oldWarn=console.warn;try{console.warn=(...args)=>captured.push(args);const defaultSink=makeFederalJobsHandler({env:()=>env,fetchImpl:async()=>new Response(sentinel,{status:401})});assert.equal((await defaultSink(request())).status,502);}finally{console.warn=oldWarn;}
 assert.deepEqual(captured,[['TOPS_FEDERAL_JOBS',{stage:'response',category:'upstream_http',status:401}]]);
 console.log(JSON.stringify({synthetic:true,liveRequests:0,outcomes}));
-console.log('FEDERAL DIAGNOSTICS PASS: bounded WHATWG/Node raw-byte readers, fixed content-free categories/reader reasons/content types, bounded status integer, one failure record, unchanged responses/calls/caps, timeout late-completion dedup, sink-failure isolation, no query/body/header/key/error/URL logging.');
+console.log('FEDERAL DIAGNOSTICS PASS: bounded WHATWG/Node raw-byte readers, fixed content-free categories/reader reasons/content types, bounded status integer, one failure record, unchanged response contract/call count, 4MiB response and2KiB request caps, timeout late-completion dedup, sink-failure isolation, no query/body/header/key/error/URL logging.');
