@@ -950,6 +950,30 @@ input[type=date]::-webkit-calendar-picker-indicator{filter:invert(var(--t-picker
 #tops-move-summary-root .tops-move-summary-controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;position:sticky;top:0;z-index:1;padding:8px 0;background:var(--move-bg)}
 #tops-move-summary-root button{min-height:44px;max-width:100%;padding:10px 12px;font:inherit;border:1px solid var(--move-border);border-radius:8px;background:var(--move-bg);color:var(--move-text);cursor:pointer;text-decoration:none}
 #tops-move-summary-root :focus-visible{outline:3px solid var(--move-focus);outline-offset:3px}
+#tops-appointment-root{box-sizing:border-box;width:calc(100% - 24px);max-width:680px;max-height:calc(100dvh - 24px);overflow:auto;margin:auto;padding:20px;border:1px solid var(--brief-border);border-radius:12px;background:var(--brief-bg);color:var(--brief-text);font:16px/1.5 system-ui,sans-serif}
+#tops-appointment-root::backdrop{background:#0009}
+#tops-appointment-root h2{font-size:24px;line-height:1.2;margin:16px 0 10px}
+#tops-appointment-root h3{font-size:18px;line-height:1.3;margin:16px 0 6px}
+#tops-appointment-root p{margin:8px 0 12px;overflow-wrap:anywhere}
+#tops-appointment-root ol{list-style:decimal;padding-left:24px}
+#tops-appointment-root :focus-visible{outline:3px solid var(--brief-focus);outline-offset:3px}
+#tops-appointment-root .tops-appointment-print-warning{display:none}
+#tops-appointment-root .tops-appointment-controls{position:sticky;bottom:-20px;display:flex;flex-wrap:wrap;gap:8px;margin:12px -4px -4px;padding:12px 4px 4px;background:var(--brief-bg);border-top:1px solid var(--brief-border)}
+@page tops-appointment-sheet{size:auto;margin:0.55in}
+@media print{
+ body.tops-appointment-open{overflow:visible!important;background:white!important;color:black!important}
+ body.tops-appointment-open>*:not(#tops-appointment-root){display:none!important}
+ body.tops-appointment-open #tops-appointment-root{display:block!important;position:static!important;inset:auto!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:white!important;color:black!important;font:11pt/1.35 system-ui,sans-serif;page:tops-appointment-sheet}
+ #tops-appointment-root::backdrop{display:none!important}
+ #tops-appointment-root .tops-appointment-screen{display:none!important}
+ #tops-appointment-root h2{font-size:18pt;margin:0 0 8pt}
+ #tops-appointment-root h3{font-size:12pt;margin:10pt 0 4pt;break-after:avoid}
+ #tops-appointment-root p{margin:4pt 0 8pt}
+ #tops-appointment-root li{break-inside:avoid}
+ #tops-appointment-root :focus{outline:none!important;box-shadow:none!important}
+ body.tops-appointment-open:not(.tops-appointment-reviewed) #tops-appointment-preview{display:none!important}
+ body.tops-appointment-open:not(.tops-appointment-reviewed) #tops-appointment-root .tops-appointment-print-warning{display:block!important}
+}
 @page tops-move-summary{size:auto;margin:0.5in}
 @media print{
  html.tops-move-print-review{background:white!important;color:black!important;color-scheme:light!important}
@@ -4271,6 +4295,7 @@ const READINESS_CATS = [
 ];
 
 const READINESS_TOOLS = {
+  a1: { action: "Prepare questions and a short worksheet for my TAP appointment.", tab: "readiness", target: "tops-appointment-heading", label: "Prepare for my TAP appointment" },
   c1: { action: "Prepare my civilian resume and arrange an outside review.", tab: "pathway", target: "tops-resume-drafter-panel", label: "Work on my resume" },
   c3: { action: "Explore civilian roles using my experience.", tab: "pathway", target: "tops-career-start-heading", label: "Explore roles" },
   c4: { action: "Find job openings to review before applying.", tab: "pathway", target: "tops-job-role", label: "Find jobs" },
@@ -8742,6 +8767,116 @@ function topsWriteMoveSaved(expected, plan, remove) {
   } catch (error) { return { ok: false, message: (remove ? "Deletion" : "Saving") + " could not be confirmed. Browser storage may be blocked or full. Current entries are unchanged. Check the saved copy before trying again." }; }
   return { ok: true, saved: { raw: raw, value: remove ? null : JSON.parse(JSON.stringify(plan)), ready: true, error: "" } };
 }
+const TOPS_APPOINTMENT_QUESTIONS = [
+  "What should I work on next for my situation?",
+  "What documents or information should I bring?",
+  "Which requirements or deadlines should I confirm with your office?",
+  "Who should I contact next, and how should I follow up?"
+];
+function AppointmentBrief(props) {
+  var C = props.colors, dialog = useRef(null), readSource = useRef(props.readSource);
+  readSource.current = props.readSource;
+  var [sheet, setSheet] = useState({ goal: "", step: "", date: "", own: "", questions: [true, true, true, true] });
+  var [preview, setPreview] = useState(null), [status, setStatus] = useState(""), [sourceChanged, setSourceChanged] = useState(false), [ready, setReady] = useState(false);
+  var initialSource = useRef(null), latestPreview = useRef(null);
+  if (!initialSource.current) initialSource.current = props.readSource();
+  latestPreview.current = preview;
+  var source = props.readSource(), diskChanged = source.disk !== initialSource.current.disk;
+  var button = { minHeight: 44, padding: "10px 14px", border: "1px solid " + C.border, borderRadius: 8, background: C.bgCard, color: C.textPrimary, font: "inherit", cursor: "pointer" };
+  var input = { display: "block", boxSizing: "border-box", width: "100%", minHeight: 44, padding: 10, margin: "6px 0 14px", border: "1px solid " + C.border, borderRadius: 8, background: C.bg, color: C.textPrimary, font: "inherit", fontSize: 16 };
+  function focus(id) { requestAnimationFrame(function() { var node = document.getElementById(id); if (!node) return; for (var parent = node.parentElement; parent; parent = parent.parentElement) if (parent.tagName === "DETAILS") parent.open = true; if (node.checkVisibility()) { node.focus(); node.scrollIntoView({ block: "start" }); } }); }
+  function invalidate() {
+    if (!latestPreview.current || latestPreview.current.source === readSource.current().signature) return false;
+    latestPreview.current = null; document.body.classList.remove("tops-appointment-reviewed"); setPreview(null); setSourceChanged(true);
+    setStatus("Your plan changed after this review. Your worksheet edits were kept. Check them and review the sheet again."); focus("tops-appointment-heading"); return true;
+  }
+  useEffect(function() {
+    var oldTitle = document.title, oldURL = window.location.href, oldState = history.state, stateKey = JSON.stringify(oldState), cleanURL = new URL(oldURL);
+    cleanURL.search = ""; cleanURL.hash = "";
+    var previousOverflow = document.body.style.overflow, navigated = false, genericTitle = "My appointment worksheet";
+    document.body.classList.add("tops-appointment-open"); document.body.style.overflow = "hidden";
+    try { history.replaceState(oldState, "", cleanURL.href); if (window.location.href !== cleanURL.href) throw Error("address"); document.title = genericTitle; setReady(true); }
+    catch (error) { setStatus("The print view could not be prepared in this browser. You can still review and copy your sheet."); }
+    dialog.current.showModal(); focus("tops-appointment-heading");
+    function onBack() { navigated = true; props.onClose(false); }
+    function onStorage(event) { if ([TOPS_GUIDE_KEY, TOPS_ACTION_KEY, null].includes(event.key)) { setSourceChanged(true); invalidate(); } }
+    function beforePrint() { if (!latestPreview.current || invalidate()) document.body.classList.remove("tops-appointment-reviewed"); }
+    window.addEventListener("popstate", onBack); window.addEventListener("storage", onStorage); window.addEventListener("beforeprint", beforePrint);
+    return function() {
+      window.removeEventListener("popstate", onBack); window.removeEventListener("storage", onStorage); window.removeEventListener("beforeprint", beforePrint);
+      document.body.classList.remove("tops-appointment-open", "tops-appointment-reviewed");
+      if (document.body.style.overflow === "hidden") document.body.style.overflow = previousOverflow;
+      if (document.title === genericTitle) document.title = oldTitle;
+      try { if (!navigated && window.location.href === cleanURL.href && JSON.stringify(history.state) === stateKey) history.replaceState(oldState, "", oldURL); } catch (error) {}
+    };
+  }, []);
+  useEffect(function() { if (preview) document.body.classList.add("tops-appointment-reviewed"); else document.body.classList.remove("tops-appointment-reviewed"); }, [preview]);
+  useEffect(function() { invalidate(); }, [source.signature]);
+  function edit(key, value) { setSheet(function(previous) { return Object.assign({}, previous, { [key]: value }); }); setStatus(""); }
+  function useCurrent(key) {
+    var current = readSource.current();
+    if (current.disk !== initialSource.current.disk) { setSourceChanged(true); setStatus("Your saved plan changed while this sheet was open. Your worksheet edits are unchanged. Return to My Plan before importing it again."); return; }
+    var value = key === "goal" ? current.goal : key === "step" ? current.step : current.date;
+    edit(key, value); focus("tops-appointment-" + key);
+  }
+  function review() {
+    if (sheet.date && topsFollowDate(sheet.date) !== sheet.date) { setStatus("Use a valid planning date or leave it blank."); focus("tops-appointment-date"); return; }
+    var questions = TOPS_APPOINTMENT_QUESTIONS.filter(function(_, i) { return sheet.questions[i]; });
+    if (sheet.own.trim()) questions.push(sheet.own.trim());
+    if (!sheet.goal.trim() && !sheet.step.trim() && !sheet.date && !questions.length) { setStatus("Choose a question or add something you want to discuss."); focus("tops-appointment-question-0"); return; }
+    var next = { goal: sheet.goal.trim(), step: sheet.step.trim(), date: sheet.date, questions: questions, prepared: new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }), source: readSource.current().signature };
+    latestPreview.current = next; setPreview(next); setStatus(""); focus("tops-appointment-preview-heading");
+  }
+  function text(snapshot) {
+    var lines = ["My appointment worksheet", "Prepared on " + snapshot.prepared + "."];
+    if (snapshot.goal) lines.push("", "My goal", snapshot.goal);
+    if (snapshot.step) lines.push("", "Step to discuss", snapshot.step);
+    if (snapshot.date) lines.push("", "My planning date (not an official deadline)", snapshot.date);
+    if (snapshot.questions.length) lines.push("", "Questions to ask", snapshot.questions.map(function(question, i) { return (i + 1) + ". " + question; }).join("\n"));
+    lines.push("", "After the conversation", "Agreed next step: ______________________________", "Follow-up date: ______________________________", "", "Personal preparation worksheet. Separate from official TAP records; it does not verify completion, readiness or eligibility.");
+    return lines.join("\n");
+  }
+  async function copy() {
+    if (!latestPreview.current || invalidate()) return;
+    var current = latestPreview.current;
+    try { if (!navigator.clipboard || !navigator.clipboard.writeText) throw Error("clipboard"); await navigator.clipboard.writeText(text(current)); if (latestPreview.current === current) setStatus("Worksheet copied. You choose where to paste it."); }
+    catch (error) { setStatus("Copy is unavailable here. Select the worksheet text to copy it, or use Print / Save as PDF."); }
+  }
+  function print() { if (!latestPreview.current || invalidate()) return; if (!ready) { setStatus("Printing is unavailable in this browser view. You can still copy the reviewed sheet."); return; } try { window.print(); } catch (error) { setStatus("Printing could not open. Your sheet is unchanged; try copying it instead."); } }
+  function field(key, label, maxLength) { return React.createElement("label", { key: key, htmlFor: "tops-appointment-" + key, style: { display: "block", fontWeight: 600 } }, label, React.createElement(key === "own" ? "textarea" : "input", { id: "tops-appointment-" + key, type: key === "date" ? "date" : key === "own" ? undefined : "text", rows: key === "own" ? 2 : undefined, min: key === "date" ? "2000-01-01" : undefined, max: key === "date" ? "2099-12-31" : undefined, maxLength: maxLength, value: sheet[key], onChange: function(event) { edit(key, event.target.value); }, style: input })); }
+  return ReactDOM.createPortal(React.createElement("dialog", { id: "tops-appointment-root", ref: dialog, "aria-labelledby": preview ? "tops-appointment-preview-heading" : "tops-appointment-heading", style: { "--brief-bg": C.bgCard, "--brief-text": C.textPrimary, "--brief-border": C.border, "--brief-focus": C.goldBright }, onCancel: function(event) { event.preventDefault(); props.onClose(true); } },
+    React.createElement("p", { className: "tops-appointment-print-warning" }, "Review your appointment worksheet in the app before printing."),
+    !preview ? React.createElement("section", { className: "tops-appointment-screen" },
+      React.createElement("h2", { id: "tops-appointment-heading", tabIndex: -1 }, "Prepare for my appointment"),
+      React.createElement("p", null, "Choose questions, then review your sheet. Copy or print to keep it; closing clears this draft. Your saved plan stays unchanged."),
+      React.createElement("fieldset", { style: { border: 0, padding: 0, margin: "16px 0" } }, React.createElement("legend", { style: { fontWeight: 700 } }, "Questions to ask"), TOPS_APPOINTMENT_QUESTIONS.map(function(question, i) { return React.createElement("label", { key: question, htmlFor: "tops-appointment-question-" + i, style: { display: "flex", alignItems: "flex-start", gap: 10, minHeight: 44, padding: "10px 0", boxSizing: "border-box", cursor: "pointer" } }, React.createElement("input", { id: "tops-appointment-question-" + i, type: "checkbox", checked: sheet.questions[i], onChange: function() { edit("questions", sheet.questions.map(function(value, n) { return n === i ? !value : value; })); }, style: { flexShrink: 0, width: 22, height: 22, margin: "0 0 0 1px" } }), question); })),
+      React.createElement("details", { id: "tops-appointment-optional" }, React.createElement("summary", { style: { minHeight: 44, boxSizing: "border-box", padding: "12px 0", cursor: "pointer" } }, "Add a goal or next step (optional)"),
+      (source.goal || source.step || source.date) && React.createElement("details", { style: { margin: "12px 0" } },
+        React.createElement("summary", { style: { minHeight: 44, boxSizing: "border-box", padding: "12px 0", cursor: "pointer" } }, "Use something from my plan (optional)"),
+        React.createElement("p", null, "These plan entries have no last-updated date. Check that they still describe what you want."),
+        source.done && React.createElement("p", null, "Your current step is marked complete. Include it only if you want to discuss it."),
+        source.mismatch && React.createElement("p", null, "Your current step belongs to a different direction than your current goal. Review it separately before including it."),
+        [["goal", source.goal, "Use current goal"], ["step", source.step, "Use step to discuss"], ["date", source.date, "Use this planning date"]].filter(function(item) { return item[1]; }).map(function(item) { return React.createElement("div", { key: item[0], style: { marginBottom: 12 } }, React.createElement("p", { style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere" } }, item[1]), React.createElement("button", { id: "tops-appointment-use-" + item[0], type: "button", disabled: diskChanged, style: button, onClick: function() { useCurrent(item[0]); } }, item[2])); })),
+      (sourceChanged || diskChanged) && React.createElement("p", { role: "status" }, "Your plan changed while this sheet was open. Your sheet edits were kept. Return to My Plan to check the latest saved copy before importing it again."),
+      field("goal", "My goal (optional)", 120), field("step", "Step to discuss (optional)", 240),
+      field("date", "My planning date (optional)", undefined), React.createElement("p", null, "Your planning date, not an official deadline or a booked appointment.")),
+      field("own", "My own question (optional)", 240)) : React.createElement("div", null,
+      React.createElement("article", { id: "tops-appointment-preview" },
+        React.createElement("h2", { id: "tops-appointment-preview-heading", tabIndex: -1 }, "My appointment worksheet"),
+        React.createElement("p", null, "Prepared on " + preview.prepared + "."),
+        [["My goal", preview.goal], ["Step to discuss", preview.step], ["My planning date (not an official deadline)", preview.date]].filter(function(item) { return item[1]; }).map(function(item) { return React.createElement("section", { key: item[0] }, React.createElement("h3", null, item[0]), React.createElement("p", { style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere" } }, item[1])); }),
+        preview.questions.length > 0 && React.createElement("section", null, React.createElement("h3", null, "Questions to ask"), React.createElement("ol", null, preview.questions.map(function(question, i) { return React.createElement("li", { key: i, style: { marginBottom: 10, whiteSpace: "pre-wrap", overflowWrap: "anywhere" } }, question); }))),
+        React.createElement("section", null, React.createElement("h3", null, "After the conversation"), React.createElement("p", null, "Agreed next step: ______________________________"), React.createElement("p", null, "Follow-up date: ______________________________")),
+        React.createElement("p", { style: { marginTop: 20 } }, "Personal preparation worksheet. Separate from official TAP records; it does not verify completion, readiness or eligibility.")),
+      React.createElement("p", { className: "tops-appointment-screen" }, "Only this reviewed sheet is copied or printed. Printing options depend on your device. You decide whether to share it. After your conversation, update your next step in My Plan.")),
+    React.createElement("p", { id: "tops-appointment-status", className: "tops-appointment-screen", role: "status", style: { lineHeight: 1.5 } }, status),
+    React.createElement("div", { className: "tops-appointment-screen tops-appointment-controls" },
+      !preview && React.createElement("button", { id: "tops-appointment-review", type: "button", style: Object.assign({}, button, { background: C.green, color: C.textOnFill, fontWeight: 700 }), onClick: review }, "Review my sheet"),
+      preview && React.createElement("button", { id: "tops-appointment-copy", type: "button", style: button, onClick: copy }, "Copy sheet"),
+      preview && React.createElement("button", { id: "tops-appointment-print", type: "button", style: button, onClick: print }, "Print / Save as PDF"),
+      preview && React.createElement("button", { id: "tops-appointment-edit", type: "button", style: button, onClick: function() { latestPreview.current = null; setPreview(null); setStatus(""); focus("tops-appointment-heading"); } }, "Edit sheet"),
+      React.createElement("button", { id: "tops-appointment-close", type: "button", style: button, onClick: function() { props.onClose(true); } }, props.returnLabel))), document.body);
+}
 function CareerMoveSummary(props) {
   var snapshot = props.snapshot, plan = snapshot.comparison, dialog = useRef(null), [ready, setReady] = useState(false), [status, setStatus] = useState("");
   useEffect(function() {
@@ -10785,6 +10920,17 @@ function App() {
     return function() { cancelAnimationFrame(frame); };
   }, [activeTab, planView, selectedMilestone, subTab, reminderExpanded, focusedReminderId, dismissedReminders, reminderTimedOnly, continuationRevision]);
   useEffect(function() { if (activeTab !== "reminders") { setFocusedReminderId(null); setReminderTimedOnly(false); } }, [activeTab]);
+  const [appointmentEntry, setAppointmentEntry] = useState(null);
+  function appointmentSource() {
+    var guide = topsValidateGuide(guideState.draft), action = topsValidateAction(actionState.draft), disk;
+    try { disk = JSON.stringify([localStorage.getItem(TOPS_GUIDE_KEY), localStorage.getItem(TOPS_ACTION_KEY)]); } catch (error) { disk = "unavailable"; }
+    return { goal: guide ? guide.goal : "", step: action ? action.text : "", date: action ? action.date : "", done: !!(action && action.done), mismatch: !!(action && action.text && !topsActionMatches(action, guide)), disk: disk, signature: JSON.stringify([guide, action, disk]) };
+  }
+  function openAppointmentBrief(invoker) { setAppointmentEntry({ invoker: invoker, tab: activeTab }); }
+  function closeAppointmentBrief(restoreFocus) {
+    var entry = appointmentEntry; setAppointmentEntry(null);
+    if (restoreFocus && entry) requestAnimationFrame(function() { var node = document.getElementById(entry.invoker); if (node && node.checkVisibility()) { node.focus(); node.scrollIntoView({ block: "center" }); } });
+  }
   // Readiness Score state
   const [readinessAnswers, setReadinessAnswers] = useState(function() { try { var v = window.__safeGet("tops_readiness"); return v ? JSON.parse(v) : {}; } catch(e) { return {}; } });
   const [readinessCatOpen, setReadinessCatOpen] = useState(null);
@@ -10825,6 +10971,7 @@ function App() {
   }
 
   function openReadinessTool(item, category) {
+    if (item === "a1") { openAppointmentBrief("tops-readiness-tool-a1"); return; }
     setReadinessProposal(null); setReadinessProposalStatus("");
     var tool = READINESS_TOOLS[item]; if (!tool) return;
     continuationFocus.current = null;
@@ -12312,6 +12459,8 @@ function App() {
       (memberPriority ? memberPriority === "leave" : guideState.draft.pathway === "transition" ? true : false) ? renderPlanChoices(true) : renderPlanChoices(false))),
   activeTab === "timeline" && planView === "hub" && !selectedMilestone && React.createElement("nav", { "aria-label": "My Plan tools", style: { display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 16 } },
     [{ id: "reminders", label: "Reminders & follow-ups", target: "tops-plan-reminders" }, { id: "resources", label: "Documents", target: "tops-plan-documents" }, { id: "readiness", label: "Transition checklist", target: "tops-plan-readiness" }].map(function(tool) { return React.createElement("button", { key: tool.id, id: "tops-plan-shortcut-" + tool.id, type: "button", style: { minHeight: 44, padding: "10px 14px", border: "1px solid " + C.border, borderRadius: 8, background: C.bgElevated, color: C.textPrimary, font: "inherit", cursor: "pointer" }, onClick: function() { openPlanRoute(tool.id, tool.target, "tops-plan-shortcut-" + tool.id); } }, tool.label); })),
+  activeTab === "timeline" && !selectedMilestone && React.createElement("button", { id: "tops-plan-appointment", type: "button", style: { display: "block", minHeight: 44, padding: "10px 14px", marginBottom: 16, textAlign: "left", border: "1px solid " + C.border, borderRadius: 8, background: C.bgCard, color: C.textPrimary, font: "inherit", cursor: "pointer" }, onClick: function() { openAppointmentBrief("tops-plan-appointment"); } }, "Prepare for my appointment"),
+  appointmentEntry && React.createElement(AppointmentBrief, { colors: C, readSource: appointmentSource, onClose: closeAppointmentBrief, returnLabel: appointmentEntry.invoker === "tops-readiness-tool-a1" ? "Back to transition checklist" : "Back to My Plan" }),
   activeTab === "timeline" && !selectedMilestone && React.createElement(PlanBackup, { colors: C, value: { memberJobs: myJobs.value, guide: guideState.draft, careerComparison: comparisonState.draft, careerAction: actionState.draft, careerWorksheet: gapState.draft, taskProgress: milestones, documentProgress: documents, followupProgress: followProgress, completedReminders: dismissedReminders }, onRestore: function(result) {
     clearSupportReview();
     restorePlanEffects.current = { tasks: true, documents: true };
