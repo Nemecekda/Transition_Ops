@@ -21,11 +21,24 @@ export function projectJobs(data,now){
  if(rows.length&&invalidLinks===rows.length)throw Error('invalid links');
  return {jobs,retrievedAt:now.toISOString(),source:'USAJOBS',scope:'public',...(omitted?{note:'Some returned announcements were omitted because their links were invalid or their closing dates had passed.'}:{})};
 }
-export function makeFederalJobsHandler({fetchImpl=fetch,env=()=>process.env,now=()=>new Date(),timeoutMs=8000}={}){return async req=>{
+export function makeFederalJobsHandler({fetchImpl=fetch,env=()=>process.env,now=()=>new Date(),timeoutMs=8000,diagnostic=entry=>console.warn('TOPS_FEDERAL_JOBS',entry)}={}){return async req=>{
  const config=env(),available=config.TOPS_USAJOBS_ENABLED==='true'&&typeof config.USAJOBS_API_KEY==='string'&&!!config.USAJOBS_API_KEY.trim()&&typeof config.USAJOBS_USER_AGENT==='string'&&!!config.USAJOBS_USER_AGENT.trim();const u=new URL(req.url);
  if(req.method==='GET'&&u.search==='?config=1')return reply(200,{available,provider:'USAJOBS'});
  if(req.method!=='POST')return reply(405,{error:'method_not_allowed'});if(u.search)return reply(400,{error:'invalid_request'});if(req.headers.get('origin')!==u.origin)return reply(403,{error:'origin_rejected'});if(!available)return reply(503,{error:'federal_jobs_unavailable'});
  let input;try{if(!/^application\/json(?:\s*;|$)/i.test(req.headers.get('content-type')||''))throw Error();input=await readJSON(req,2048);if(!input||Array.isArray(input)||Object.keys(input).sort().join(',')!=='keyword,location'||!['keyword','location'].every(k=>typeof input[k]==='string'&&input[k].length<=(k==='keyword'?120:80)&&!/[\x00-\x1f\x7f<>]/.test(input[k]))||!(/[\p{L}]/u.test(input.location)||/^\d{5}(?:-\d{4})?$/.test(input.location.trim())))throw Error();}catch{return reply(400,{error:'invalid_search'});}
  const target=new URL('https://data.usajobs.gov/api/search');for(const [k,v] of Object.entries({...(input.keyword.trim()?{Keyword:input.keyword.trim()}:{}),LocationName:input.location.trim(),ResultsPerPage:'10',Page:'1',Fields:'Full',WhoMayApply:'Public'}))target.searchParams.set(k,v);
- const abort=new AbortController();let timer;try{return await Promise.race([(async()=>{const r=await fetchImpl(target.href,{headers:{Host:'data.usajobs.gov',Accept:'application/json','User-Agent':config.USAJOBS_USER_AGENT,'Authorization-Key':config.USAJOBS_API_KEY},redirect:'error',signal:abort.signal});if(r.status===429)return reply(429,{error:'federal_jobs_busy'});if(!r.ok)return reply(502,{error:'federal_jobs_unavailable'});const data=await readJSON(r,1048576);return reply(200,projectJobs(data,now()));})(),new Promise(resolve=>{timer=setTimeout(()=>{abort.abort();resolve(reply(504,{error:'federal_jobs_timeout'}));},Math.min(8000,timeoutMs));})]);}catch{return reply(abort.signal.aborted?504:502,{error:abort.signal.aborted?'federal_jobs_timeout':'federal_jobs_unavailable'});}finally{clearTimeout(timer);abort.abort();}
+ const abort=new AbortController();let timer,stage='fetch',upstreamStatus=0,reported=false;
+ // Fixed operational categories only. Never pass an exception, query, URL,
+ // headers, configuration, or provider body to the diagnostic sink.
+ function report(category){if(reported)return;reported=true;try{diagnostic(Object.freeze({stage,category,status:upstreamStatus}));}catch{}}
+ try{return await Promise.race([(async()=>{
+  const r=await fetchImpl(target.href,{headers:{Host:'data.usajobs.gov',Accept:'application/json','User-Agent':config.USAJOBS_USER_AGENT,'Authorization-Key':config.USAJOBS_API_KEY},redirect:'error',signal:abort.signal});
+  stage='response';upstreamStatus=Number.isInteger(r.status)&&r.status>=100&&r.status<=599?r.status:0;
+  if(r.status===429){report('busy');return reply(429,{error:'federal_jobs_busy'});}
+  if(!r.ok){report('upstream_http');return reply(502,{error:'federal_jobs_unavailable'});}
+  stage='body';const data=await readJSON(r,1048576);
+  stage='projection';const result=projectJobs(data,now());return reply(200,result);
+ })(),new Promise(resolve=>{timer=setTimeout(()=>{report('timeout');abort.abort();resolve(reply(504,{error:'federal_jobs_timeout'}));},Math.min(8000,timeoutMs));})]);}
+ catch{report(abort.signal.aborted?'timeout':({fetch:'transport_error',response:'upstream_http',body:'invalid_body',projection:'invalid_result'})[stage]);return reply(abort.signal.aborted?504:502,{error:abort.signal.aborted?'federal_jobs_timeout':'federal_jobs_unavailable'});}
+ finally{clearTimeout(timer);abort.abort();}
  };}
