@@ -4,7 +4,33 @@ export function plain(value,max=1200){
  return value.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,' ').replace(/<[^>]*>/g,' ').replace(/&(?:amp|lt|gt|quot|apos|nbsp);|&#(?:x[0-9a-f]+|\d+);/gi,x=>{const names={'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&apos;':"'",'&nbsp;':' '};if(names[x.toLowerCase()])return names[x.toLowerCase()];const n=x[2].toLowerCase()==='x'?parseInt(x.slice(3,-1),16):parseInt(x.slice(2,-1),10);return n>31&&n<=0x10ffff?String.fromCodePoint(n):' ';}).replace(/<[^>]*>/g,' ').replace(/[\x00-\x1f\x7f]/g,' ').replace(/\s+/g,' ').trim().slice(0,max);
 }
 export function officialURL(value){try{const u=new URL(value);if(u.protocol!=='https:'||u.hostname!=='www.usajobs.gov'||u.username||u.password||u.port||u.search||u.hash||!/^\/(?:job\/\d+|GetJob\/ViewDetails\/\d+)\/?$/i.test(u.pathname))return null;return u.href;}catch{return null;}}
-async function readJSON(message,max){const reader=message.body?.getReader();if(!reader)throw Error('invalid');let size=0,chunks=[];try{for(;;){const {value,done}=await reader.read();if(done)break;size+=value.byteLength;if(size>max)throw Error('size');chunks.push(value);}}finally{reader.cancel().catch(()=>{});}const bytes=new Uint8Array(size);let pos=0;for(const c of chunks){bytes.set(c,pos);pos+=c.length;}return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));}
+class FederalBodyError extends Error{constructor(reason){super('federal_body_error');this.reason=reason;}}
+async function readJSON(message,max,signal){
+ let read,stop;
+ try{
+  const body=message.body;
+  if(body&&typeof body.getReader==='function'){const reader=body.getReader();if(!reader)throw new FederalBodyError('missing');read=()=>reader.read();stop=()=>reader.cancel();}
+  else if(body&&typeof body[Symbol.asyncIterator]==='function'){
+   const iterator=body[Symbol.asyncIterator]();
+   if(!iterator||typeof iterator.next!=='function'||(typeof body.destroy!=='function'&&typeof iterator.return!=='function'))throw new FederalBodyError('missing');
+   read=()=>iterator.next();stop=()=>typeof body.destroy==='function'?body.destroy():iterator.return();
+  }else throw new FederalBodyError('missing');
+ }catch(error){throw error instanceof FederalBodyError?error:new FederalBodyError('stream');}
+ let size=0,chunks=[],failure=null,stopped=false,cleanupFailed=false;
+ function cleanup(){if(stopped)return;stopped=true;try{const result=stop();if(result&&typeof result.catch==='function')result.catch(()=>{});}catch{cleanupFailed=true;}}
+ if(signal)signal.addEventListener('abort',cleanup,{once:true});
+ try{for(;;){if(signal?.aborted)throw new FederalBodyError('stream');const {value,done}=await read();if(signal?.aborted)throw new FederalBodyError('stream');if(done)break;
+  // Node-readable bodies must remain raw bytes, not object-mode or decoded text.
+  if(!(value instanceof Uint8Array))throw new FederalBodyError('stream');size+=value.byteLength;if(size>max)throw new FederalBodyError('size');chunks.push(value);
+ }}catch(error){failure=error instanceof FederalBodyError?error:new FederalBodyError('stream');}
+ finally{cleanup();if(signal)signal.removeEventListener('abort',cleanup);}
+ if(failure)throw failure;
+ let bytes;try{bytes=new Uint8Array(size);let pos=0;for(const c of chunks){bytes.set(c,pos);pos+=c.length;}}catch{throw new FederalBodyError('stream');}
+ let text;try{text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch{throw new FederalBodyError('encoding');}
+ let parsed;try{parsed=JSON.parse(text);}catch{throw new FederalBodyError('json');}
+ if(cleanupFailed)throw new FederalBodyError('stream');return parsed;
+}
+function responseContentType(response){try{const value=response.headers?.get('content-type');if(typeof value!=='string'||!value.trim())return 'missing';const type=value.split(';',1)[0].trim().toLowerCase();return type==='application/json'||/^application\/[a-z0-9!#$&^_.+-]+\+json$/.test(type)?'json':type==='text/html'?'html':'other';}catch{return 'other';}}
 export function projectJobs(data,now){
  const rows=data?.SearchResult?.SearchResultItems;if(!Array.isArray(rows)||rows.length>10)throw Error('shape');let omitted=0,invalidLinks=0;const jobs=[];
  for(const item of rows){const d=item?.MatchedObjectDescriptor;if(!d||typeof d!=='object'||typeof d.PositionTitle!=='string')throw Error('shape');const url=officialURL(d.PositionURI);if(!url){omitted++;invalidLinks++;continue;}
@@ -27,18 +53,18 @@ export function makeFederalJobsHandler({fetchImpl=fetch,env=()=>process.env,now=
  if(req.method!=='POST')return reply(405,{error:'method_not_allowed'});if(u.search)return reply(400,{error:'invalid_request'});if(req.headers.get('origin')!==u.origin)return reply(403,{error:'origin_rejected'});if(!available)return reply(503,{error:'federal_jobs_unavailable'});
  let input;try{if(!/^application\/json(?:\s*;|$)/i.test(req.headers.get('content-type')||''))throw Error();input=await readJSON(req,2048);if(!input||Array.isArray(input)||Object.keys(input).sort().join(',')!=='keyword,location'||!['keyword','location'].every(k=>typeof input[k]==='string'&&input[k].length<=(k==='keyword'?120:80)&&!/[\x00-\x1f\x7f<>]/.test(input[k]))||!(/[\p{L}]/u.test(input.location)||/^\d{5}(?:-\d{4})?$/.test(input.location.trim())))throw Error();}catch{return reply(400,{error:'invalid_search'});}
  const target=new URL('https://data.usajobs.gov/api/search');for(const [k,v] of Object.entries({...(input.keyword.trim()?{Keyword:input.keyword.trim()}:{}),LocationName:input.location.trim(),ResultsPerPage:'10',Page:'1',Fields:'Full',WhoMayApply:'Public'}))target.searchParams.set(k,v);
- const abort=new AbortController();let timer,stage='fetch',upstreamStatus=0,reported=false;
+ const abort=new AbortController();let timer,stage='fetch',upstreamStatus=0,reported=false,contentType='missing';
  // Fixed operational categories only. Never pass an exception, query, URL,
  // headers, configuration, or provider body to the diagnostic sink.
- function report(category){if(reported)return;reported=true;try{diagnostic(Object.freeze({stage,category,status:upstreamStatus}));}catch{}}
+ function report(category,reason){if(reported)return;reported=true;const entry={stage,category,status:upstreamStatus};if(stage==='body'&&category==='invalid_body'){if(['size','encoding','json','stream','missing'].includes(reason))entry.reason=reason;entry.contentType=contentType;}try{diagnostic(Object.freeze(entry));}catch{}}
  try{return await Promise.race([(async()=>{
   const r=await fetchImpl(target.href,{headers:{Host:'data.usajobs.gov',Accept:'application/json','User-Agent':config.USAJOBS_USER_AGENT,'Authorization-Key':config.USAJOBS_API_KEY},redirect:'error',signal:abort.signal});
   stage='response';upstreamStatus=Number.isInteger(r.status)&&r.status>=100&&r.status<=599?r.status:0;
   if(r.status===429){report('busy');return reply(429,{error:'federal_jobs_busy'});}
   if(!r.ok){report('upstream_http');return reply(502,{error:'federal_jobs_unavailable'});}
-  stage='body';const data=await readJSON(r,1048576);
+  stage='body';contentType=responseContentType(r);const data=await readJSON(r,1048576,abort.signal);
   stage='projection';const result=projectJobs(data,now());return reply(200,result);
  })(),new Promise(resolve=>{timer=setTimeout(()=>{report('timeout');abort.abort();resolve(reply(504,{error:'federal_jobs_timeout'}));},Math.min(8000,timeoutMs));})]);}
- catch{report(abort.signal.aborted?'timeout':({fetch:'transport_error',response:'upstream_http',body:'invalid_body',projection:'invalid_result'})[stage]);return reply(abort.signal.aborted?504:502,{error:abort.signal.aborted?'federal_jobs_timeout':'federal_jobs_unavailable'});}
+ catch(error){report(abort.signal.aborted?'timeout':({fetch:'transport_error',response:'upstream_http',body:'invalid_body',projection:'invalid_result'})[stage],error instanceof FederalBodyError?error.reason:undefined);return reply(abort.signal.aborted?504:502,{error:abort.signal.aborted?'federal_jobs_timeout':'federal_jobs_unavailable'});}
  finally{clearTimeout(timer);abort.abort();}
  };}
