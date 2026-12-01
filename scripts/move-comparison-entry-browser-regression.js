@@ -84,6 +84,11 @@ const server = http.createServer((req, res) => {
       await openComparison('tops-my-job-move-' + jobId); assert.equal(await values(), optionB, 'saved-job review shares the same visit comparison');
       assert.match(await ev('document.getElementById("tops-move-comparison").textContent'), /SYNTHETIC SAVED JOB.*Madison, WI/);
       assert.equal(await ev('document.getElementById("tops-my-jobs-heading").checkVisibility()'), false, 'Money hides the saved-job task without deleting it');
+      for (let tabStep = 0; tabStep < 50; tabStep++) {
+        await c.send('Input.dispatchKeyEvent', { type:'keyDown', key:'Tab', code:'Tab', windowsVirtualKeyCode:9 });
+        await c.send('Input.dispatchKeyEvent', { type:'keyUp', key:'Tab', code:'Tab', windowsVirtualKeyCode:9 }); await frames();
+        assert.equal(await ev('document.activeElement===document.body || document.activeElement.checkVisibility()'), true, 'keyboard never enters hidden content while Money is open');
+      }
       await tap('tops-money-back'); await wait('document.getElementById("tops-my-jobs-heading")?.checkVisibility()'); await openComparison('tops-my-job-move-' + jobId);
       await tap('tops-move-option-0'); assert.equal(await values(), optionA);
       assert.equal(await disk(), before);
@@ -109,6 +114,8 @@ const server = http.createServer((req, res) => {
     await load(origin + '/?tool=readiness'); await wait('document.getElementById("tops-starter-tool-f2")?.checkVisibility()');
     const checklistBefore = await disk();
     await openComparison('tops-starter-tool-f2'); await input('tops-move-income', '4100'); await input('tops-move-expenses', '3100');
+    await tap('tops-readiness-return'); await wait('document.activeElement.id==="tops-starter-tool-f2"');
+    await ev('history.forward()'); await wait('document.getElementById("tops-move-heading")?.checkVisibility()');
     await ev('history.back()'); await wait('document.getElementById("tops-starter-tool-f2")?.checkVisibility()');
     assert.equal(await disk(), checklistBefore, 'opening Money never completes a checklist item');
     await ev('history.forward()'); await wait('document.getElementById("tops-move-heading")?.checkVisibility()');
