@@ -10578,12 +10578,14 @@ function App() {
   const [moneyWorkspaceOpen, setMoneyWorkspaceOpen] = useState(function() { var q = new URLSearchParams(window.location.search); return q.get("tool") === "pathway" && q.get("view") === "money"; });
   const moneyInvoker = useRef(null);
   function returnFromMoney() {
+    ReactDOM.unstable_batchedUpdates(function() {
     setMoneyWorkspaceOpen(false);
     if (readinessReturn && readinessReturn.item === "f2") { returnToReadiness(); return; }
     var origin = moneyInvoker.current;
     if (origin && origin.welcome) { __welcomeNavigation.current.restore("start", {}); return; }
     if (origin && origin.tab !== "pathway") setActiveTab(origin.tab);
     requestAnimationFrame(function() { var target = origin && origin.element; if (target && !target.isConnected && target.id) target = document.getElementById(target.id); if (!target || !target.isConnected || !target.getClientRects().length) target = document.getElementById("tops-career-start-heading") || document.getElementById("tops-page-title"); if (target) { target.focus(); target.scrollIntoView({ block: "nearest" }); } });
+    });
   }
   function openMoveComparison(context) {
     moneyInvoker.current = { tab: activeTab, element: context.invoker ? document.getElementById(context.invoker) : document.activeElement, welcome: showOnboarding, screen: careerScreen };
@@ -11088,7 +11090,7 @@ function App() {
     setActiveTab(tool);
   } };
   __planHistory.current = { active: activeTab === "timeline", view: planView, milestone: selectedMilestone, overlay: showMoreMenu || feedbackOpen || aboutOpen || whatsNewOpen || policyPanelOpen, restore: function(view) { setSelectedMilestone(null); setPlanView(view); continuationFocus.current = view === "hub" ? "tops-loop-title" : "tops-plan-timeline"; } };
-  __careerHistory.current = { screen: careerScreen, stage: careerStage, active: activeTab === "pathway", restore: function(screen, stage) { if (screen === "money") { setActiveTab("pathway"); requestAnimationFrame(function() { var heading = document.getElementById("tops-move-heading"); if (heading) heading.focus(); }); } activateCareerScreen(screen); if ([0,1,2].includes(stage)) { setCareerStage(stage); setCareerStageRequest({ stage: stage, nonce: Date.now() }); } } };
+  __careerHistory.current = { screen: careerScreen, stage: careerStage, active: activeTab === "pathway", restore: function(screen, stage) { ReactDOM.unstable_batchedUpdates(function() { if (screen === "money") { setActiveTab("pathway"); requestAnimationFrame(function() { var heading = document.getElementById("tops-move-heading"); if (heading) heading.focus(); }); } activateCareerScreen(screen); if ([0,1,2].includes(stage)) { setCareerStage(stage); setCareerStageRequest({ stage: stage, nonce: Date.now() }); } }); } };
   __welcomeNavigation.current = { visible: showOnboarding, overlay: showMoreMenu || feedbackOpen || aboutOpen || whatsNewOpen || policyPanelOpen, restore: function(task, state) {
     setJobsQ(function(previous) { return Object.assign({}, previous, { searchRequest: 0 }); });
     if (task === "start") { __welcomeEntryBase.current = 0; setOnboardStep(0); setShowOnboarding(true); requestAnimationFrame(function() { var heading = document.getElementById(state && state.welcomeFamily ? "tops-first-family" : "tops-first-visit-heading"); if (heading && heading.getClientRects().length) { heading.focus(); heading.scrollIntoView({ block: "nearest" }); } }); return; }
