@@ -10786,6 +10786,7 @@ function App() {
   const [careerStage, setCareerStage] = useState(0), [careerStageRequest, setCareerStageRequest] = useState(null);
   const myJobsResultReturn = useRef(null);
   useEffect(function() { if (activeTab !== "pathway") myJobsResultReturn.current = null; }, [activeTab]);
+  useEffect(function() { if (activeTab !== "pathway") setMoneyWorkspaceOpen(false); }, [activeTab]);
   function activateCareerScreen(screen) { if (!["workspace", "jobs", "my-jobs", "resume", "tools", "money"].includes(screen)) return; setMoneyWorkspaceOpen(screen === "money"); if (screen === "money") return; if (!moneyWorkspaceOpen) myJobsResultReturn.current = null; setMyJobsOpen(screen === "my-jobs"); setJobsQ(function(p) { return Object.assign({}, p, { open: screen === "jobs" }); }); setAiR(function(p) { return Object.assign({}, p, { open: screen === "resume" }); }); setCareerToolsOpen(screen === "tools"); }
   function hasMyJobsResultsReturn() { var origin = myJobsResultReturn.current; return !!origin && origin.query === JSON.stringify([jobsQ.keyword, jobsQ.state]) && origin.isCurrent(); }
   function returnFromMyJobs() {

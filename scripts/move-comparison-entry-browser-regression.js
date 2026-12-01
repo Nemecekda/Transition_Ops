@@ -114,6 +114,8 @@ const server = http.createServer((req, res) => {
     await load(origin + '/?tool=readiness'); await wait('document.getElementById("tops-starter-tool-f2")?.checkVisibility()');
     const checklistBefore = await disk();
     await openComparison('tops-starter-tool-f2'); await input('tops-move-income', '4100'); await input('tops-move-expenses', '3100');
+    await tap('tops-readiness-return'); await wait('document.activeElement.id==="tops-starter-tool-f2"');
+    await ev('history.forward()'); await wait('document.getElementById("tops-move-heading")?.checkVisibility()');
     await ev('history.back()'); await wait('document.getElementById("tops-starter-tool-f2")?.checkVisibility()');
     assert.equal(await disk(), checklistBefore, 'opening Money never completes a checklist item');
     await ev('history.forward()'); await wait('document.getElementById("tops-move-heading")?.checkVisibility()');
