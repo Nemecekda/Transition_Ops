@@ -60,7 +60,7 @@ const probe=`
   assert.deepEqual(Object.keys(JSON.parse(full)).sort(),['comparison','version']);assert.deepEqual(Object.keys(JSON.parse(full).comparison).sort(),['cash','options']);
   await a.tap('tops-move-option-0');assert.match(await a.text('tops-move-storage-status'),/^Saved on this browser/,'switching the edited option does not mark the comparison dirty');assert.equal(await a.raw(),full);
   await a.input('tops-move-savings','999.99');assert.equal(await a.raw(),full);assert.match(await a.text('tops-move-storage-status'),/unsaved|not saved/i);
-  await a.nav('Home');await a.nav('Career');await a.reveal('tops-move-savings');assert.equal(await a.value('tops-move-savings'),'999.99','visit edits survive navigation');
+  await a.nav('Home');await a.nav('Career');await a.open();await a.reveal('tops-move-savings');assert.equal(await a.value('tops-move-savings'),'999.99','visit edits survive navigation');
   await a.load('/');await a.tap('tops-home-move-resume');assert.equal(await a.value('tops-move-savings'),'750.15','reload restores the explicitly saved snapshot');
   for(const [key,value] of Object.entries({cash:'5000.00',label:'SYNTHETIC_MOVE_SAVE_A',income:'3500.25',expenses:'3000.10',moving:'1000',savings:'750.15',service:'300.05','cost-housing':'1000.10','cost-health':'0'}))assert.equal(await a.value('tops-move-'+key),value,'raw field restored: '+key);
   assert.equal(await a.ev('document.getElementById("tops-move-include-service").checked'),true);await a.tap('tops-move-option-1');assert.equal(await a.value('tops-move-income'),'0');assert.equal(await a.value('tops-move-expenses'),'');assert.equal(await a.value('tops-move-savings'),'0');
@@ -72,7 +72,7 @@ const probe=`
   // Home deletion retains a modified current draft; neither Cancel nor option changes delete data.
   await a.ev(`__nativeStorage.setItem.call(localStorage,'${KEY}',${JSON.stringify(full)})`);await a.load('/?tool=pathway');await a.open();await a.input('tops-move-savings','987.65');await a.nav('Home');
   await a.tap('tops-home-move-delete');await a.tap('tops-home-move-delete-cancel');await a.wait('document.activeElement.id==="tops-home-move-delete"');assert.equal(await a.raw(),full);
-  await a.tap('tops-home-move-delete');await a.tap('tops-home-move-delete-confirm');assert.equal(await a.raw(),null);await a.wait('document.activeElement.id==="tops-home-move-status"');await a.nav('Career');await a.reveal('tops-move-savings');assert.equal(await a.value('tops-move-savings'),'987.65');assert.equal(await a.other(),unrelated);
+  await a.tap('tops-home-move-delete');await a.tap('tops-home-move-delete-confirm');assert.equal(await a.raw(),null);await a.wait('document.activeElement.id==="tops-home-move-status"');await a.nav('Career');await a.open();await a.reveal('tops-move-savings');assert.equal(await a.value('tops-move-savings'),'987.65');assert.equal(await a.other(),unrelated);
   // Failed writes/deletes and reads preserve the saved bytes and the member's current entries.
   await a.ev('__fault="setItem"');await a.tap('tops-move-save');assert.equal(await a.raw(),null);assert.match(await a.text('tops-move-storage-status'),/could not be confirmed|blocked|full/i);assert.equal(await a.value('tops-move-savings'),'987.65');
   await a.ev('__fault=""');await a.tap('tops-move-recover');assert.equal(await a.value('tops-move-savings'),'987.65','recovering an absent saved copy retains the current draft');await a.tap('tops-move-save');let valid=await a.raw();
