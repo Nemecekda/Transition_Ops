@@ -20,7 +20,7 @@ const server = http.createServer((req, res) => {
     const frames = () => ev('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))');
     await c.send('Page.enable'); await c.send('Runtime.enable');
     c.on('Runtime.exceptionThrown', event => errors.push(event.exceptionDetails.text));
-    await c.send('Page.addScriptToEvaluateOnNewDocument', { source: "try{localStorage.setItem('tops_onboarded','1');localStorage.setItem('tops_user_status','guard');}catch{}" });
+    const returningFixture = await c.send('Page.addScriptToEvaluateOnNewDocument', { source: "try{localStorage.setItem('tops_onboarded','1');localStorage.setItem('tops_user_status','guard');}catch{}" });
     await c.send('Fetch.enable', { patterns: [{ urlPattern: '*' }] });
     c.on('Fetch.requestPaused', async event => {
       requests.push({ url: event.request.url, method: event.request.method, body: event.request.postData || '' });
@@ -114,7 +114,21 @@ const server = http.createServer((req, res) => {
     await ev('history.forward()'); await wait('document.getElementById("tops-move-heading")?.checkVisibility()');
     assert.equal(await ev('document.getElementById("tops-move-income").value'), '4100');
     assert.match(await ev('document.getElementById("tops-move-monthly-picture").textContent'), /\$1,000\.00 left after monthly expenses/);
+    assert.equal(await ev('document.getElementById("tops-money-back").textContent'), 'Back to transition checklist');
+    await tap('tops-money-back'); await wait('document.activeElement.id==="tops-starter-tool-f2"');
     console.log('PASS browser Back and Forward restore the originating transition checklist and the unsaved Money draft');
+    await c.send('Page.removeScriptToEvaluateOnNewDocument', { identifier: returningFixture.identifier });
+    await ev('localStorage.clear();sessionStorage.clear();localStorage.setItem("tops_theme","professional")');
+    await c.send('Page.navigate', { url:origin + '/' }); await wait('document.getElementById("tops-first-visit")?.checkVisibility()'); await frames();
+    await input('tops-career-search-area', '53202'); await tap('tops-career-search-start'); await wait('document.getElementById("tops-job-role")?.checkVisibility()');
+    await openComparison('tops-job-move'); await ev('history.back()'); await wait('document.getElementById("tops-job-role")?.checkVisibility()');
+    await ev('history.forward()'); await wait('document.getElementById("tops-move-heading")?.checkVisibility()');
+    await input('tops-move-income', '4100'); await input('tops-move-expenses', '3100');
+    await c.send('Emulation.setDeviceMetricsOverride', { width:375, height:812, deviceScaleFactor:1, mobile:true });
+    await ev('document.getElementById("tops-move-heading").scrollIntoView({block:"start"})'); await frames();
+    const proof = await c.send('Page.captureScreenshot', { format:'png', captureBeyondViewport:false });
+    const evidence = path.join(root, 'intel/money-workspace-20261201'); fs.mkdirSync(evidence, { recursive:true }); fs.writeFileSync(path.join(evidence,'phone-monthly-picture.png'), Buffer.from(proof.data,'base64'));
+    console.log('PASS first-time welcome search -> Money -> Back to search -> Forward to Money; phone screenshot saved');
     assert.deepEqual(errors, []); assert.equal(requests.some(request => request.method === 'POST'), false);
     assert.equal(requests.some(request => /SYNTHETIC-MOVE|3500\.11|3000\.10|1234\.56/.test(request.url + request.body)), false);
     console.log('MOVE COMPARISON ENTRY PASS: direct search and saved-job access without intake; one shared visit-only comparison; explicit take-home amount; no budget/contact/storage transfer.');
