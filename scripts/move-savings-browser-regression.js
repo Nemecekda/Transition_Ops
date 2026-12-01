@@ -88,7 +88,7 @@ const server=http.createServer((req,res)=>{
   await input('tops-move-savings','');assert.ok(!/\$[\d,]+\.\d{2}/.test(await text('tops-move-target-1')));
   await input('tops-move-savings','432.19');assert.match(await text('tops-move-target-1'),/\$3,432\.19/);
   await tap('tops-move-option-0');assert.equal(await ev('document.getElementById("tops-move-savings").value'),'750.15');
-  await nav('Home');await nav('Career');await reveal('tops-move-savings');assert.equal(await ev('document.getElementById("tops-move-savings").value'),'750.15');
+  await nav('Home');await nav('Career');await tap('tops-career-move');await reveal('tops-move-savings');assert.equal(await ev('document.getElementById("tops-move-savings").value'),'750.15');
   await tap('tops-move-option-1');assert.equal(await ev('document.getElementById("tops-move-savings").value'),'432.19');
   // Actual backup bytes omit the entire visit-only comparison, including both savings goals.
   await nav('My Plan');await reveal('tops-backup-file');
@@ -109,7 +109,7 @@ const server=http.createServer((req,res)=>{
   const clip=await ev('(()=>{const n=document.getElementById("tops-move-result-0").closest("section");n.scrollIntoView({block:"start"});const r=n.getBoundingClientRect();return {x:0,y:r.top+scrollY,width:innerWidth,height:r.height+8,scale:1};})()');await frames();
   const screenshot=await c.send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip});
   const evidence=path.join(root,'intel/move-savings-20261102/focused');fs.mkdirSync(evidence,{recursive:true});fs.writeFileSync(path.join(evidence,'375-savings-result.png'),Buffer.from(screenshot.data,'base64'));
-  await tap('tops-move-clear');await wait('document.activeElement.id==="tops-move-cash"');assert.equal(await ev('document.getElementById("tops-move-savings").value'),'');
+  await tap('tops-move-clear');await wait('document.activeElement.id==="tops-move-income"');assert.equal(await ev('document.getElementById("tops-move-savings").value'),'');
   await tap('tops-move-option-1');assert.equal(await ev('document.getElementById("tops-move-savings").value'),'');assert.equal(await storage(),before);
   await input('tops-move-savings','876.54');await load(origin+'/?tool=pathway');await tap('tops-career-move');assert.equal(await ev('document.getElementById("tops-move-savings").value'),'');assert.equal(await storage(),before);
   assert.equal(requests.some(request=>request.method==='POST'),false);assert.equal(requests.some(request=>/SYNTHETIC-SAVINGS|750\.15|432\.19|876\.54/.test(request.url+request.body)),false);
