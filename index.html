@@ -749,13 +749,28 @@ input[type=date]::-webkit-calendar-picker-indicator{filter:invert(var(--t-picker
 .tops-welcome-title span{display:block}.tops-welcome-title span:last-child{color:#ead59b}
 .tops-welcome-intro>p{font-size:17px;line-height:1.6;max-width:36ch;margin:0;color:#e2e9df}
 .tops-welcome-eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;color:#ead59b;margin-bottom:14px}
+.tops-transition-start{padding:clamp(18px,3vw,32px);border:1px solid;border-radius:18px;margin-bottom:16px}
+.tops-transition-start-label{font-size:11px;font-weight:700;letter-spacing:.09em;margin-bottom:12px}
+.tops-transition-start h2{font-size:clamp(25px,4vw,34px);line-height:1.15;letter-spacing:-.035em;max-width:650px;margin:0 0 12px}
+.tops-transition-start p{line-height:1.6;margin:8px 0 12px;max-width:730px}
+.tops-transition-start-note{font-size:13px}
+.tops-transition-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.tops-transition-actions article{display:flex;min-width:0}
+.tops-transition-start h3{font-size:19px;line-height:1.3;letter-spacing:-.02em;margin:0 0 4px}
+.tops-transition-actions small{display:block;font-size:13px;font-weight:400;line-height:1.5;margin:5px 0 0}
+.tops-transition-start button{min-height:48px;border:1px solid;border-radius:8px;padding:12px 16px;font:inherit;font-weight:600;cursor:pointer;text-align:left}
+.tops-transition-actions button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:16px}.tops-transition-action-copy{min-width:0}.tops-transition-action-copy strong{display:block;font-size:17px;line-height:1.3}.tops-transition-actions button:hover{box-shadow:inset 0 0 0 1px currentColor}
+.tops-transition-confirmed{font-size:12px;font-weight:650;margin:8px 0}
+.tops-transition-appointment{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid;margin-top:22px;padding-top:20px}
+.tops-transition-start :focus-visible,#tops-readiness-all>summary:focus-visible{outline:3px solid var(--t-body-text);outline-offset:4px}
+@media(max-width:600px){.tops-transition-actions{grid-template-columns:1fr}.tops-transition-actions button{padding:14px}.tops-transition-appointment{display:block}.tops-transition-appointment button{width:100%}}
 .tops-welcome-search{padding:24px;border-radius:18px;background:var(--welcome-card);color:var(--welcome-text);box-shadow:0 12px 32px #071d1730;min-width:0}
 .tops-welcome-search h2{font-size:22px;line-height:1.25;letter-spacing:-.025em;margin:0 0 18px;color:var(--welcome-heading)}
 .tops-welcome-search #tops-career-search-start-form{margin:0!important}
 .tops-welcome-search label{display:block;font-size:14px;font-weight:600;line-height:1.35}
 .tops-welcome-search #tops-career-search-notice{font-size:12px!important;line-height:1.5!important;margin:2px 0 12px!important}
 .tops-welcome-search #tops-career-search-start{font-weight:650;min-height:48px!important;border-radius:10px!important}
-.tops-welcome-alternatives{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.tops-welcome-alternatives{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
 .tops-welcome-alternative{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:84px;padding:18px 20px;border:1px solid var(--welcome-border);border-radius:14px;background:var(--welcome-card);color:var(--welcome-heading);font:inherit;text-align:left;cursor:pointer}
 .tops-welcome-alternative strong{display:block;font-size:17px;line-height:1.3}.tops-welcome-alternative small{display:block;font-size:13px;line-height:1.4;margin-top:5px;color:var(--welcome-muted)}
 .tops-welcome-secondary{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-top:18px}
@@ -769,7 +784,7 @@ input[type=date]::-webkit-calendar-picker-indicator{filter:invert(var(--t-picker
 .tops-welcome-skip{flex:0 0 auto;min-height:44px;padding:10px 2px;border:0;border-radius:8px;color:var(--welcome-heading);background:transparent;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .tops-welcome-footer{font-size:12px;line-height:1.6;margin:12px 2px 0;max-width:90ch}
 @media(min-width:820px){.tops-welcome-page{padding:32px 32px 40px}.tops-welcome-layout{grid-template-columns:1fr 1.04fr;gap:48px;min-height:450px;padding:40px}.tops-welcome-title span:last-child{white-space:nowrap}.tops-welcome-alternatives{gap:16px}.tops-welcome-alternative{padding:20px 24px}}
-@media(max-width:480px){.tops-welcome-page{padding:16px 14px 24px}.tops-welcome-brand{padding-bottom:16px}.tops-welcome-layout{padding:22px 16px 16px;gap:18px;border-radius:20px}.tops-welcome-title{font-size:clamp(32px,9.5vw,40px);margin-bottom:10px}.tops-welcome-intro>p{font-size:14px;line-height:1.5}.tops-welcome-eyebrow{font-size:10px;margin-bottom:10px}.tops-welcome-search{padding:16px;border-radius:14px}.tops-welcome-search h2{font-size:19px;margin-bottom:14px}.tops-welcome-alternatives{gap:8px;margin-top:12px}.tops-welcome-alternative{padding:12px;min-height:80px;gap:5px}.tops-welcome-alternative strong{font-size:14px}.tops-welcome-alternative small{font-size:12px}.tops-welcome-alternative .tops-welcome-arrow{display:none}.tops-welcome-choice{padding:13px 14px;min-height:74px}.tops-welcome-choice strong{font-size:16px}.tops-welcome-choice-detail{font-size:12px}.tops-welcome-secondary{gap:10px;margin-top:10px}.tops-welcome-skip,.tops-welcome-paths>summary{font-size:12px}}
+@media(max-width:480px){.tops-welcome-page{padding:16px 14px 24px}.tops-welcome-brand{padding-bottom:16px}.tops-welcome-layout{padding:22px 16px 16px;gap:18px;border-radius:20px}.tops-welcome-title{font-size:clamp(32px,9.5vw,40px);margin-bottom:10px}.tops-welcome-intro>p{font-size:14px;line-height:1.5}.tops-welcome-eyebrow{font-size:10px;margin-bottom:10px}.tops-welcome-search{padding:16px;border-radius:14px}.tops-welcome-search h2{font-size:19px;margin-bottom:14px}.tops-welcome-alternatives{grid-template-columns:1fr;gap:8px;margin-top:12px}.tops-welcome-alternative{padding:12px;min-height:80px;gap:5px}.tops-welcome-alternative strong{font-size:14px}.tops-welcome-alternative small{font-size:12px}.tops-welcome-alternative .tops-welcome-arrow{display:none}.tops-welcome-choice{padding:13px 14px;min-height:74px}.tops-welcome-choice strong{font-size:16px}.tops-welcome-choice-detail{font-size:12px}.tops-welcome-secondary{gap:10px;margin-top:10px}.tops-welcome-skip,.tops-welcome-paths>summary{font-size:12px}}
 @media(forced-colors:active){.tops-welcome-layout,.tops-welcome-mark,.tops-welcome-search,.tops-welcome-alternative,.tops-welcome-choice,.tops-welcome-arrow{background:Canvas;color:CanvasText;border-color:CanvasText;box-shadow:none}.tops-welcome-title,.tops-welcome-title span:last-child,.tops-welcome-eyebrow,.tops-welcome-intro>p,.tops-welcome-paths legend,.tops-welcome-paths>summary,.tops-welcome-choice-detail,.tops-welcome-skip,.tops-welcome-alternative small{color:CanvasText}.tops-welcome-page :is(button,a,summary,input,select,textarea):focus-visible{outline-color:Highlight!important}}
 @media(max-width:760px){.tops-product-shell .tops-next-move-continue .tops-next-move-main{padding:22px 20px}.tops-product-shell .tops-next-move-continue .tops-next-move-heading{font-size:26px}}
 .tops-product-shell .tops-next-move-main>h2{font-size:11px!important;letter-spacing:.15em!important;opacity:.85}
@@ -4326,6 +4341,13 @@ const READINESS_CATS = [
     {id:"w4",t:"Addressed or addressing mental health needs.",w:3},
     {id:"w5",t:"Fitness routine independent of military facilities.",w:1}
   ]}
+];
+
+const TOPS_TRANSITION_STARTERS = [
+  { id: "a6", category: "admin", title: "Get your records together", detail: "See which service, medical and personal documents to gather.", outcome: "A document checklist you can work through." },
+  { id: "w2", category: "wellness", title: "Plan for healthcare", detail: "Review coverage options and questions to confirm before your coverage changes.", outcome: "Coverage guidance and official sources." },
+  { id: "f2", category: "finance", title: "See what your next chapter costs", detail: "Use your income and expenses to compare life after service or a possible move.", outcome: "A budget comparison using your own numbers." },
+  { id: "c4", category: "career", title: "Find work to explore", detail: "Search by area and optional role, then save a job to work on.", outcome: "Current results, relevant learning and interview preparation." }
 ];
 
 const READINESS_TOOLS = {
@@ -8023,7 +8045,7 @@ function CareerJobSearch(props) {
       React.createElement("button", { id: "tops-federal-search", type: "button", disabled: available !== true || searching, "aria-describedby": "tops-federal-sharing tops-federal-status", onClick: searchFederal, style: { minHeight: 44, padding: "12px 16px", font: "inherit", color: C.bg, background: C.accent, border: "1px solid " + C.border, borderRadius: 8, cursor: "pointer" } }, searching ? "Searching federal jobs…" : "Search federal jobs"),
       searching && React.createElement("button", { type: "button", onClick: cancelSearch, style: { minHeight: 44, marginLeft: 8, padding: "12px 16px", font: "inherit", color: C.textPrimary, background: C.bgCard, border: "1px solid " + C.border, borderRadius: 8 } }, "Cancel search"),
       React.createElement("p", { id: "tops-federal-status", role: "status", tabIndex: -1 }, searching ? "Searching public federal openings…" : available === null ? "Checking federal search availability…" : available === false ? "Federal job search is not connected here. CareerOneStop and the other official searches still work." : searchMessage || "Search public federal openings when you are ready.")),
-      !searching && (available === false || /^(?:Federal .*(?:could not|not connected)|USAJOBS)/.test(searchMessage)) && React.createElement("div", { id: "tops-job-official-recovery", style: { margin: "12px 0", padding: 14, border: "1px solid " + C.border, borderRadius: 8 } },
+      links && publicQuery && !searching && (available === false || /^(?:Federal .*(?:could not|not connected)|USAJOBS)/.test(searchMessage)) && React.createElement("div", { id: "tops-job-official-recovery", style: { margin: "12px 0", padding: 14, border: "1px solid " + C.border, borderRadius: 8 } },
         React.createElement("a", { id: "tops-job-usajobs-recovery", href: links.federal, target: "_blank", rel: "noopener noreferrer", "aria-describedby": "tops-job-usajobs-recovery-note", style: Object.assign({}, link, { marginBottom: 8 }) }, "Search USAJOBS directly (new tab)"),
         React.createElement("p", { id: "tops-job-usajobs-recovery-note", style: { margin: 0, fontSize: 14 } }, "Opens USAJOBS for " + (publicQuery.keyword || "all roles") + " in " + publicQuery.state + ". Your resume is not included.")),
       result && result.query === query && React.createElement("section", { "aria-labelledby": "tops-federal-results", style: { marginTop: 16, overflowWrap: "anywhere" } },
@@ -11042,6 +11064,7 @@ function App() {
     if (task === "start") { __welcomeEntryBase.current = 0; setOnboardStep(0); setShowOnboarding(true); requestAnimationFrame(function() { var heading = document.getElementById(state && state.welcomeFamily ? "tops-first-family" : "tops-first-visit-heading"); if (heading && heading.getClientRects().length) { heading.focus(); heading.scrollIntoView({ block: "nearest" }); } }); return; }
     setShowOnboarding(false);
     if (task === "jobs") { var screen = state && ["workspace", "jobs", "my-jobs", "resume", "tools"].includes(state.careerView) ? state.careerView : "jobs", targetQuery = topsReadJobSearchURL(window.location.href); if (targetQuery) setJobsQ(function(previous) { return Object.assign({}, previous, targetQuery, { searchRequest: 0 }); }); __welcomeEntryBase.current = state && state.welcomeEntryBase === true ? 1 : 0; activateCareerScreen(screen); setActiveTab("pathway"); focusCareerWorksheet(screen === "jobs" ? "tops-jobs-skills-heading" : screen === "my-jobs" ? "tops-my-jobs-heading" : "tops-career-start-heading"); }
+    else if (task === "money") resumeMoveComparison();
     else if (task === "plan") openPlanRoute("readiness", "tops-plan-readiness", "tops-first-change");
     else if (task === "benefits") openStateHelp(state && state.stateHelp || Object.assign({}, stateHelpContext, { need: "benefits" }));
     else if (task === "family" || task === "spouse") { setWelcomeFamily(true); if (task === "family") openStateHelp(state && state.stateHelp || Object.assign({}, stateHelpContext, { situation: "family", need: "start" })); else openWelcomeSpouse(); }
@@ -11100,7 +11123,7 @@ function App() {
       __histSkipSync.current = false;
     }
     __histDepth.current = depth;
-    if (__histSuppress.current === 0) { try { var state = Object.assign({}, history.state); if (!showOnboarding) { delete state.welcomeStart; delete state.welcomeQuery; if (__welcomeEntryBase.current) state.welcomeEntryBase = true; else delete state.welcomeEntryBase; if (state.welcomeTask === "jobs" && activeTab !== "pathway" || state.welcomeTask === "plan" && activeTab !== "readiness" || state.welcomeTask === "benefits" && !(activeTab === "resources" && subTab === "state-help")) delete state.welcomeTask; if (welcomeFamily && activeTab === "resources" && ["state-help", "spouse"].includes(subTab)) state.welcomeTask = subTab === "spouse" ? "spouse" : "family"; else if (["family", "spouse"].includes(state.welcomeTask)) delete state.welcomeTask; } if (__documentEntryBase.current) { state.documentEntryBase = true; state.tops = depth; } else delete state.documentEntryBase; if (activeTab === "pathway") { state.careerView = careerScreen; state.careerStage = careerStage; } else { delete state.careerView; delete state.careerStage; } if (activeTab === "timeline") state.planView = planView; else delete state.planView; if (stateHelpToolActive()) state.stateHelpReturn = stateHelpReturn.current; else { delete state.stateHelpReturn; stateHelpReturn.current = ""; } if (stateHelpToolActive() || (activeTab === "resources" && (subTab === "state-help" || (subTab === "documents" && documentReturn.current === "state-help")))) state.stateHelp = topsStateHelpContext(stateHelpContext); else delete state.stateHelp; if (activeTab === "resources" && TOPS_DOCUMENT_RETURN_TOPICS.includes(subTab)) state.documentParentTopic = subTab; else delete state.documentParentTopic; if (activeTab === "resources" && subTab === "documents" && topsDocumentReturnKey(documentReturn.current)) state.documentReturn = documentReturn.current; else delete state.documentReturn; history.replaceState(state, ""); } catch (e) {} __syncToolURL.current(); }
+    if (__histSuppress.current === 0) { try { var state = Object.assign({}, history.state); if (!showOnboarding) { delete state.welcomeStart; delete state.welcomeQuery; if (__welcomeEntryBase.current) state.welcomeEntryBase = true; else delete state.welcomeEntryBase; if (state.welcomeTask === "jobs" && activeTab !== "pathway" || state.welcomeTask === "plan" && activeTab !== "readiness" || state.welcomeTask === "money" && activeTab !== "pathway" || state.welcomeTask === "benefits" && !(activeTab === "resources" && subTab === "state-help")) delete state.welcomeTask; if (welcomeFamily && activeTab === "resources" && ["state-help", "spouse"].includes(subTab)) state.welcomeTask = subTab === "spouse" ? "spouse" : "family"; else if (["family", "spouse"].includes(state.welcomeTask)) delete state.welcomeTask; } if (__documentEntryBase.current) { state.documentEntryBase = true; state.tops = depth; } else delete state.documentEntryBase; if (activeTab === "pathway") { state.careerView = careerScreen; state.careerStage = careerStage; } else { delete state.careerView; delete state.careerStage; } if (activeTab === "timeline") state.planView = planView; else delete state.planView; if (stateHelpToolActive()) state.stateHelpReturn = stateHelpReturn.current; else { delete state.stateHelpReturn; stateHelpReturn.current = ""; } if (stateHelpToolActive() || (activeTab === "resources" && (subTab === "state-help" || (subTab === "documents" && documentReturn.current === "state-help")))) state.stateHelp = topsStateHelpContext(stateHelpContext); else delete state.stateHelp; if (activeTab === "resources" && TOPS_DOCUMENT_RETURN_TOPICS.includes(subTab)) state.documentParentTopic = subTab; else delete state.documentParentTopic; if (activeTab === "resources" && subTab === "documents" && topsDocumentReturnKey(documentReturn.current)) state.documentReturn = documentReturn.current; else delete state.documentReturn; history.replaceState(state, ""); } catch (e) {} __syncToolURL.current(); }
   }, [showOnboarding, onboardStep, welcomeFamily, activeTab, subTab, stateHelpContext, planView, selectedMilestone, journeyTarget, pathwayMode, careerScreen, careerStage, showMoreMenu, feedbackOpen, aboutOpen, whatsNewOpen, policyPanelOpen, __histRevision]);
   useEffect(function() {
     var onPop = function() {
@@ -11109,7 +11132,7 @@ function App() {
       var welcome = __welcomeNavigation.current, entry = history.state || {};
       __welcomeEntryBase.current = entry.welcomeEntryBase === true ? 1 : 0;
       if (welcome && entry.welcomeStart === true && (entry.welcomeFamily === true || !topsMemberHasSavedWork())) { __histDepth.current = entry.tops || 0; ReactDOM.unstable_batchedUpdates(function() { welcome.restore("start", entry); }); return; }
-      if (welcome && !welcome.overlay && ["jobs", "plan", "benefits", "family", "spouse"].includes(entry.welcomeTask)) { __histDepth.current = entry.tops || 0; ReactDOM.unstable_batchedUpdates(function() { welcome.restore(entry.welcomeTask, entry); }); return; }
+      if (welcome && !welcome.overlay && ["jobs", "plan", "benefits", "family", "spouse", "money"].includes(entry.welcomeTask)) { __histDepth.current = entry.tops || 0; ReactDOM.unstable_batchedUpdates(function() { welcome.restore(entry.welcomeTask, entry); }); return; }
       __documentEntryBase.current = topsIsDocumentURL(window.location.href) && history.state && history.state.documentEntryBase === true ? 2 : 0;
       var documentsRoute = __documentHistory.current;
       if (documentsRoute && !documentsRoute.overlay && (documentsRoute.active || topsIsDocumentURL(window.location.href) || topsIsStateHelpURL(window.location.href))) { __histDepth.current = (history.state && history.state.tops) || 0; documentsRoute.restore(); return; }
@@ -11293,6 +11316,7 @@ function App() {
   // Readiness Score state
   const [readinessAnswers, setReadinessAnswers] = useState(function() { try { var v = window.__safeGet("tops_readiness"); return v ? JSON.parse(v) : {}; } catch(e) { return {}; } });
   const [readinessCatOpen, setReadinessCatOpen] = useState(null);
+  const [readinessAllOpen, setReadinessAllOpen] = useState(false);
   const [readinessReturn, setReadinessReturn] = useState(null);
   const readinessToolFocus = useRef(null);
   const [readinessSearchEdit, setReadinessSearchEdit] = useState(0);
@@ -11329,13 +11353,13 @@ function App() {
     setGuideState({ draft: readinessProposal.guide, ready: true, status: "Saved on this browser." }); setActionState({ draft: action, status: "Your next step was saved on this browser." }); setReadinessProposal(null); setReadinessProposalStatus("Saved. Find this step on Home. Your checklist answers were not changed."); requestAnimationFrame(function() { var target = document.getElementById("tops-readiness-view-home"); if (target) target.focus(); });
   }
 
-  function openReadinessTool(item, category) {
+  function openReadinessTool(item, category, origin) {
     if (item === "a1") { openAppointmentBrief("tops-readiness-tool-a1"); return; }
     setReadinessProposal(null); setReadinessProposalStatus("");
     var tool = READINESS_TOOLS[item]; if (!tool) return;
     continuationFocus.current = null;
     readinessToolFocus.current = tool.target;
-    setReadinessReturn({ item: item, category: category, tab: tool.tab, subTab: tool.subTab || null });
+    setReadinessReturn({ item: item, category: category, tab: tool.tab, subTab: tool.subTab || null, origin: origin === "starter" ? "starter" : "all" });
     if (tool.subTab === "documents") documentReturn.current = "";
     if (tool.subTab) setSubTab(tool.subTab);
     if (item === "f2") { activateCareerScreen("workspace"); openMoveComparison({}); }
@@ -11368,8 +11392,9 @@ function App() {
   }
   function returnToReadiness() {
     if (!readinessReturn) return;
-    readinessToolFocus.current = "tops-readiness-tool-" + readinessReturn.item;
-    setReadinessCatOpen(readinessReturn.category); setReadinessReturn(null); setReadinessProposal(null); setReadinessProposalStatus(""); setActiveTab("readiness");
+    readinessToolFocus.current = (readinessReturn.origin === "starter" ? "tops-starter-tool-" : "tops-readiness-tool-") + readinessReturn.item;
+    setReadinessAllOpen(readinessReturn.origin !== "starter");
+    setReadinessCatOpen(readinessReturn.origin === "starter" ? null : readinessReturn.category); setReadinessReturn(null); setReadinessProposal(null); setReadinessProposalStatus(""); setActiveTab("readiness");
   }
   useEffect(function() {
     if (readinessReturn && (activeTab !== readinessReturn.tab || (readinessReturn.subTab && subTab !== readinessReturn.subTab))) {
@@ -12382,8 +12407,8 @@ function App() {
       React.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" } },
         React.createElement("h2", { id: "tops-home-tools-title", tabIndex: -1, style: { fontSize: 20, color: C.textPrimary, margin: "0 0 8px" } }, "Tools for your next step")),
       React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8 } },
-        [["timeline", "View my transition timeline"], ["pathway", "Explore careers"], ["vamath", "Calculate a VA rating"], ["resources", "Find benefits, services & support"]].map(function(item) {
-          return React.createElement("button", { key: item[0], type: "button", onClick: function() { if (item[0] === "timeline") openPlanRoute("timeline", "tops-plan-timeline", "tops-home-tools-title"); else openExperienceTool(item[0]); }, style: { minHeight: 60, padding: "14px 12px", textAlign: "left", border: "1px solid " + C.border, borderRadius: 10, background: C.bgCard, color: C.textPrimary, font: "inherit", fontSize: 15, lineHeight: 1.4, cursor: "pointer" } }, React.createElement("span", null, item[1]), React.createElement("span", { "aria-hidden": true }));
+        [["readiness", "Plan my transition"], ["pathway", "Explore careers"], ["budget", "Money and moving"], ["resources", "Find benefits, services & support"], ["timeline", "View my transition timeline"], ["vamath", "Calculate a VA rating"]].map(function(item) {
+          return React.createElement("button", { key: item[0], type: "button", onClick: function() { if (item[0] === "timeline") openPlanRoute("timeline", "tops-plan-timeline", "tops-home-tools-title"); else if (item[0] === "readiness") openPlanRoute("readiness", "tops-plan-readiness", "tops-home-tools-title"); else openExperienceTool(item[0]); }, style: { minHeight: 60, padding: "14px 12px", textAlign: "left", border: "1px solid " + C.border, borderRadius: 10, background: C.bgCard, color: C.textPrimary, font: "inherit", fontSize: 15, lineHeight: 1.4, cursor: "pointer" } }, React.createElement("span", null, item[1]), React.createElement("span", { "aria-hidden": true }));
         })));
   }
 
@@ -12405,7 +12430,7 @@ function App() {
           else { activateCareerScreen("workspace"); setPathwayMode("journey"); setJourneyTarget(""); setCareerExperienceContext(null); setCareerEntry(""); continuationFocus.current = "tops-career-start-heading"; setContinuationRevision(function(value) { return value + 1; }); setActiveTab("pathway"); }
         }
         function openWelcomeTask(task) {
-          if (!["jobs", "plan", "benefits", "family"].includes(task)) return;
+          if (!["jobs", "plan", "benefits", "family", "money"].includes(task)) return;
           try {
             var query = topsJobSearchQuery(jobsQ.keyword, jobsQ.state), startURL = new URL(window.location.href);
             ["tool", "view", "role", "location", "area", "situation", "need", "guide", "state"].forEach(function(key) { startURL.searchParams.delete(key); });
@@ -12421,7 +12446,8 @@ function App() {
             activateCareerScreen("jobs");
             setJobsQ(function(previous) { return Object.assign({}, previous, { open: true, searchRequest: Date.now() }); });
             setActiveTab("pathway"); focusCareerWorksheet("tops-live-jobs-panel");
-          } else if (task === "plan") openPlanRoute("readiness", "tops-plan-readiness", "tops-first-change");
+          } else if (task === "money") resumeMoveComparison();
+    else if (task === "plan") openPlanRoute("readiness", "tops-plan-readiness", "tops-first-change");
           else if (task === "benefits") openStateHelp(Object.assign({}, stateHelpContext, { need: "benefits" }));
           else if (task === "family") openStateHelp(Object.assign({}, stateHelpContext, { situation: "family", need: "start" }));
         }
@@ -12439,7 +12465,7 @@ function App() {
                 React.createElement("h2", { id: "tops-welcome-search-heading" }, "Find jobs and free learning"),
                 React.createElement(CareerSearchStart, { colors: C, state: jobsQ, setState: setJobsQ, locationFirst: true, rolePlaceholder: "Any role, or try Logistics", onOpen: function() { openWelcomeTask("jobs"); } }))),
             React.createElement("nav", { className: "tops-welcome-alternatives", "aria-label": "Other ways to start" },
-              [["plan", "Plan my transition", "Open your checklist"], ["benefits", "Find benefits help", "Start with a veterans office"]].map(function(item) { return React.createElement("button", { key: item[0], id: "tops-first-" + item[0], type: "button", className: "tops-welcome-alternative", onClick: function() { openWelcomeTask(item[0]); } }, React.createElement("span", null, React.createElement("strong", null, item[1]), React.createElement("small", null, item[2])), React.createElement("span", { className: "tops-welcome-arrow", "aria-hidden": true }, "\u2192")); })),
+              [["plan", "Plan my transition", "Four useful places to start"], ["benefits", "Find benefits help", "Find your official local office"], ["money", "Money and moving", "Compare pay and living costs"]].map(function(item) { return React.createElement("button", { key: item[0], id: "tops-first-" + item[0], type: "button", className: "tops-welcome-alternative", onClick: function() { openWelcomeTask(item[0]); } }, React.createElement("span", null, React.createElement("strong", null, item[1]), React.createElement("small", null, item[2])), React.createElement("span", { className: "tops-welcome-arrow", "aria-hidden": true }, "\u2192")); })),
             React.createElement("div", { className: "tops-welcome-secondary" },
               React.createElement("details", { className: "tops-welcome-paths", id: "tops-welcome-service-paths" },
                 React.createElement("summary", null, "Choose a service path"),
@@ -20312,16 +20338,27 @@ whatsNewUnseen && React.createElement("details", { style: { marginBottom: 12 } }
   activeTab === "readiness" && /*#__PURE__*/React.createElement("div", null, (function() {
     var totalQ = READINESS_CATS.reduce(function(s, c) { return s + c.qs.length; }, 0);
     var doneQ = READINESS_CATS.reduce(function(s, c) { return s + c.qs.filter(function(q) { return readinessAnswers[q.id] === true; }).length; }, 0);
-    var nextCat = READINESS_CATS.find(function(cat) { return cat.qs.some(function(q) { return readinessAnswers[q.id] !== true; }); });
-
+    var startersDone = TOPS_TRANSITION_STARTERS.filter(function(item) { return readinessAnswers[item.id] === true; }).length;
     return React.createElement("div", null,
-      React.createElement("section", { "aria-labelledby": "tops-plan-readiness", style: { padding: 24, background: C.bgCard, border: "1px solid " + C.border, borderRadius: 14, marginBottom: 20 } },
-        React.createElement("h2", { id: "tops-plan-readiness", tabIndex: -1, style: { fontSize: 26, color: C.textPrimary, margin: "0 0 12px" } }, "Review your transition checklist"),
-        React.createElement("p", { style: { color: C.textBody, lineHeight: 1.6 } }, "Confirm the items that describe your situation. Open a tool below if you need help. An unchecked item is not confirmed here; it does not mean you are unprepared or ineligible."),
-        React.createElement("p", { role: "status", "aria-atomic": "true", style: { fontWeight: 600, color: C.textPrimary } }, doneQ === 0 ? "No items confirmed yet. Start with one category." : doneQ + " of " + totalQ + " items confirmed."),
-        React.createElement("p", { style: { color: C.textBody, lineHeight: 1.6 } }, nextCat ? (totalQ - doneQ) + " items remain unconfirmed. Review what applies to you, and leave anything uncertain unchecked." : "Every item is marked confirmed. Revisit these answers when your situation changes. This checklist does not verify eligibility or guarantee an outcome."),
-        nextCat && React.createElement("button", { type: "button", style: { minHeight: 44, padding: "12px 18px", borderRadius: 8, border: "1px solid " + C.border, background: C.bgElevated, color: C.textPrimary, font: "inherit", fontWeight: 600 }, onClick: function() { setReadinessCatOpen(nextCat.id); requestAnimationFrame(function() { var heading = document.getElementById("tops-readiness-category-" + nextCat.id); if (heading) heading.focus(); }); } }, "Review " + nextCat.name)
-      ),
+      React.createElement("section", { className: "tops-transition-start", "aria-labelledby": "tops-plan-readiness", style: { background: C.bgCard, borderColor: C.border, color: C.textBody } },
+        React.createElement("div", { className: "tops-transition-start-label", style: { color: C.textSecondary } }, "YOUR TRANSITION, ONE STEP AT A TIME"),
+        React.createElement("h2", { id: "tops-plan-readiness", tabIndex: -1, style: { color: C.textPrimary } }, "Start with one useful step."),
+        React.createElement("p", null, "Choose what helps today. Your full checklist is here when you need it."),
+        React.createElement("div", { className: "tops-transition-actions" }, TOPS_TRANSITION_STARTERS.map(function(item) {
+          var confirmed = readinessAnswers[item.id] === true;
+          return React.createElement("article", { key: item.id },
+            React.createElement("button", { id: "tops-starter-tool-" + item.id, type: "button", onClick: function() { openReadinessTool(item.id, item.category, "starter"); }, style: { color: C.textPrimary, background: C.bg, borderColor: C.border } },
+              React.createElement("span", { className: "tops-transition-action-copy" }, React.createElement("strong", null, item.title), React.createElement("small", { style: { color: C.textSecondary } }, item.outcome), confirmed && React.createElement("span", { className: "tops-transition-confirmed" }, "Marked confirmed in your checklist")),
+              React.createElement("span", { "aria-hidden": true }, "\u2192")));
+
+        })),
+        React.createElement("div", { className: "tops-transition-appointment", style: { borderColor: C.border } },
+          React.createElement("div", null, React.createElement("h3", { style: { color: C.textPrimary } }, "Meeting with TAP or an adviser?"), React.createElement("p", null, "Choose questions and take a short worksheet to your conversation.")),
+          React.createElement("button", { id: "tops-starter-appointment", type: "button", onClick: function() { openAppointmentBrief("tops-starter-appointment"); }, style: { background: C.bgCard, color: C.textPrimary, borderColor: C.border } }, "Prepare my appointment")),
+        React.createElement("p", { role: "status", "aria-atomic": "true", style: { color: C.textSecondary } }, doneQ ? doneQ + " of " + totalQ + " checklist items marked confirmed by you. " + (startersDone === 4 ? "All four starting areas are marked confirmed." : "Keep working at your own pace.") : "You can use any tool without completing the checklist.")),
+      React.createElement("details", { id: "tops-readiness-all", open: readinessAllOpen || !!readinessCatOpen, onToggle: function(event) { setReadinessAllOpen(event.currentTarget.open); if (!event.currentTarget.open) setReadinessCatOpen(null); } },
+        React.createElement("summary", { style: { minHeight: 44, padding: "14px 0", cursor: "pointer", color: C.textPrimary, fontWeight: 650 } }, "See all " + totalQ + " checklist items"),
+        React.createElement("p", { style: { lineHeight: 1.6, color: C.textBody } }, "Confirm only what describes your situation. Unchecked means not confirmed here, not unprepared or ineligible."),
       READINESS_CATS.map(function(cat) {
         var isOpen = readinessCatOpen === cat.id;
         var done = cat.qs.filter(function(q) { return readinessAnswers[q.id] === true; }).length;
@@ -20349,8 +20386,8 @@ whatsNewUnseen && React.createElement("details", { style: { marginBottom: 12 } }
             })
           )
         );
-      }),
-      React.createElement("p", { style: { padding: "12px 0", color: C.textBody, lineHeight: 1.6 } }, "Use this as your own planning checklist, not a readiness rating. Confirm deadlines and eligibility with the appropriate office before acting.")
+      })),
+      React.createElement("p", { style: { padding: "12px 0", color: C.textBody, lineHeight: 1.6 } }, "These starting points are not a deadline order or a readiness rating. Confirm deadlines and eligibility with the appropriate office before acting.")
     );
   })()),
 
