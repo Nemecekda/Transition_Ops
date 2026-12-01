@@ -12013,6 +12013,7 @@ function App() {
   const activeNotifCount = currentTimedReminders.length;
   const totalProgress = getTotalProgress();
   function openExperienceTool(id) {
+    if (id === "budget") { primaryNavFocus.current = false; resumeMoveComparison(); return; }
     primaryNavFocus.current = true;
     if (id === "timeline") { setPlanView("hub"); continuationFocus.current = "tops-loop-title"; setContinuationRevision(function(value) { return value + 1; }); }
     setSelectedMilestone(null);
