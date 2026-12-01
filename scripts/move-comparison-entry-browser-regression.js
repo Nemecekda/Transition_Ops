@@ -39,12 +39,8 @@ const server = http.createServer((req, res) => {
     const openComparison = async entry => {
       if (entry) { await tap(entry); await wait('document.activeElement.id==="tops-move-heading"'); }
       await oneComparison(); await noIntake();
-      if (!await ev('document.getElementById("tops-move-comparison").open')) {
-        await ev('document.querySelector("#tops-move-comparison>summary").focus()');
-        await c.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', text: '\r', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 });
-        await c.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 }); await frames();
-      }
-      assert.equal(await ev('document.getElementById("tops-move-comparison").open'), true);
+      assert.equal(await ev('document.getElementById("tops-move-heading").checkVisibility()'), true);
+      assert.equal(await ev('document.getElementById("tops-career-start-heading")?.checkVisibility() || false'), false, 'Money owns its own screen');
     };
     const needed = number => ev(`document.getElementById('tops-move-needed-${number}')?.textContent||''`);
     const searchURL = origin + '/?tool=pathway&view=jobs&role=Data+Analyst&location=53202';
@@ -62,36 +58,42 @@ const server = http.createServer((req, res) => {
       assert.deepEqual(await ev('(()=>{const a=document.getElementById("tops-move-hud");return [a.href,a.target,a.rel,a.referrerPolicy];})()'), ['https://www.huduser.gov/portal/datasets/fmr/smallarea/index.html', '_blank', 'noopener noreferrer', 'no-referrer']);
       assert.equal(await ev('document.getElementById("tops-move-label").value'), '', 'search terms do not silently become budget labels');
       assert.equal(await ev('document.getElementById("tops-move-income").value'), '');
+      assert.equal(await ev('[...document.querySelectorAll("#tops-move-comparison input")].filter(n=>n.checkVisibility()).length'), 2, 'two inputs before optional details');
+      assert.match(await ev('document.getElementById("tops-move-monthly-picture").textContent'), /Add your monthly income/);
       assert.ok(!(await needed(0)).includes('$0.00'), 'unknown expenses do not become a zero take-home requirement');
       await input('tops-move-expenses', '3500.11');
       assert.match(await needed(0), /\$3,500\.11/); assert.match(await needed(0), /take-home/i);
       assert.match(await ev('document.getElementById("tops-move-results").textContent'), /Add take-home pay/);
       for (const [key, value] of Object.entries({ cash: '5000', label: 'SYNTHETIC-MOVE A', income: '3000.10', moving: '1000' })) await input('tops-move-' + key, value);
       await input('tops-move-service', '600'); await tap('tops-move-include-service');
+      assert.match(await ev('document.getElementById("tops-move-monthly-picture").textContent'), /\$500\.01 monthly gap/, 'primary estimate excludes optional service income');
       assert.match(await needed(0), /\$3,500\.11/); // Optional income never reduces the entered expense amount to cover.
       const optionA = await values();
       await tap('tops-move-option-1'); await input('tops-move-expenses', '0'); assert.match(await needed(1), /\$0\.00/);
       await input('tops-move-expenses', '-1'); assert.ok(!(await needed(1)).includes('$0.00')); assert.ok(!(await needed(1)).includes('$-1'));
       for (const [key, value] of Object.entries({ label: 'SYNTHETIC-MOVE B', income: '4000', expenses: '3000', moving: '6000' })) await input('tops-move-' + key, value);
       const optionB = await values(); assert.match(await needed(1), /\$3,000\.00/);
+      assert.match(await ev('document.getElementById("tops-move-monthly-picture").textContent'), /\$1,000\.00 left after monthly expenses/);
       assert.match(await needed(1), /take-home needed to cover entered expenses/i);
       assert.match(await ev('document.getElementById("tops-move-income-hint").textContent'), /After taxes and payroll deductions, not a job's advertised salary/, 'the labelled take-home input distinguishes its amount from advertised salary');
+      await tap('tops-money-back'); await wait('document.getElementById("tops-job-role")?.checkVisibility()');
       await input('tops-job-role', 'Project Manager'); await input('tops-job-area', 'Chicago, IL');
       assert.equal(await values(), optionB, 'editing the search cannot rebind or reset budget values');
       await tap('tops-my-jobs-open'); await wait('document.getElementById("tops-my-jobs-heading")?.checkVisibility()');
       await ev('document.querySelector("[data-job-review]>summary").click()'); await frames();
       await openComparison('tops-my-job-move-' + jobId); assert.equal(await values(), optionB, 'saved-job review shares the same visit comparison');
       assert.match(await ev('document.getElementById("tops-move-comparison").textContent'), /SYNTHETIC SAVED JOB.*Madison, WI/);
-      assert.equal(await ev('document.getElementById("tops-my-jobs-heading").checkVisibility()'), true, 'opening comparison retains the saved-job task');
+      assert.equal(await ev('document.getElementById("tops-my-jobs-heading").checkVisibility()'), false, 'Money hides the saved-job task without deleting it');
+      await tap('tops-money-back'); await wait('document.getElementById("tops-my-jobs-heading")?.checkVisibility()'); await openComparison('tops-my-job-move-' + jobId);
       await tap('tops-move-option-0'); assert.equal(await values(), optionA);
       assert.equal(await disk(), before);
-      await nav('Home'); await nav('Career'); await openComparison(); assert.equal(await values(), optionA);
-      await tap('tops-career-find-jobs'); await wait('document.getElementById("tops-job-role")?.checkVisibility()'); await openComparison('tops-job-move');
-      await reveal('tops-talent-email');
+      await nav('Home'); await ev('[...document.querySelectorAll(".tops-quick-tools button")].find(n=>n.textContent==="Money and moving").click()'); await wait('document.activeElement.id==="tops-move-heading"'); await openComparison(); assert.equal(await values(), optionA);
+      await tap('tops-money-back'); await nav('Career'); await tap('tops-career-find-jobs'); await wait('document.getElementById("tops-job-role")?.checkVisibility()'); await openComparison('tops-job-move');
+      await tap('tops-money-back'); await reveal('tops-talent-email');
       assert.deepEqual(await ev('["email","roles","location","note"].map(key=>document.getElementById("tops-talent-"+key).value)'), ['', '', '', '']);
       assert.equal(await ev('document.documentElement.scrollWidth<=innerWidth+1'), true);
       assert.equal(await ev('[...document.querySelectorAll("#tops-move-comparison input")].every(n=>n.labels.length>0)'), true);
-      await tap('tops-move-clear'); await wait('document.activeElement.id==="tops-move-cash"');
+      await openComparison('tops-job-move'); await tap('tops-move-clear'); await wait('document.activeElement.id==="tops-move-income"');
       assert.equal(await ev('[...document.querySelectorAll("#tops-move-comparison input")].every(n=>n.type==="checkbox"?!n.checked:!n.value)'), true);
       assert.deepEqual(await ev('__moveWrites'), []); assert.equal(await disk(), before);
       await input('tops-move-cash', '1234.56'); await load(searchURL); await openComparison('tops-job-move');
@@ -104,6 +106,15 @@ const server = http.createServer((req, res) => {
       assert.equal(await ev('document.getElementById("tops-move-cash").value'), ''); assert.equal(await disk(), before);
       console.log('PASS entry phone/theme', width, theme, 'search, saved job, shared options, take-home floor, navigation, clear/reload and privacy');
     }
+    await load(origin + '/?tool=readiness'); await wait('document.getElementById("tops-starter-tool-f2")?.checkVisibility()');
+    const checklistBefore = await disk();
+    await openComparison('tops-starter-tool-f2'); await input('tops-move-income', '4100'); await input('tops-move-expenses', '3100');
+    await ev('history.back()'); await wait('document.getElementById("tops-starter-tool-f2")?.checkVisibility()');
+    assert.equal(await disk(), checklistBefore, 'opening Money never completes a checklist item');
+    await ev('history.forward()'); await wait('document.getElementById("tops-move-heading")?.checkVisibility()');
+    assert.equal(await ev('document.getElementById("tops-move-income").value'), '4100');
+    assert.match(await ev('document.getElementById("tops-move-monthly-picture").textContent'), /\$1,000\.00 left after monthly expenses/);
+    console.log('PASS browser Back and Forward restore the originating transition checklist and the unsaved Money draft');
     assert.deepEqual(errors, []); assert.equal(requests.some(request => request.method === 'POST'), false);
     assert.equal(requests.some(request => /SYNTHETIC-MOVE|3500\.11|3000\.10|1234\.56/.test(request.url + request.body)), false);
     console.log('MOVE COMPARISON ENTRY PASS: direct search and saved-job access without intake; one shared visit-only comparison; explicit take-home amount; no budget/contact/storage transfer.');
