@@ -62,6 +62,7 @@ const probe=`
   await a.input('tops-move-savings','999.99');assert.equal(await a.raw(),full);assert.match(await a.text('tops-move-storage-status'),/unsaved|not saved/i);
   await a.nav('Home');await a.nav('Career');await a.open();await a.reveal('tops-move-savings');assert.equal(await a.value('tops-move-savings'),'999.99','visit edits survive navigation');
   await a.load('/');await a.tap('tops-home-move-resume');assert.equal(await a.value('tops-move-savings'),'750.15','reload restores the explicitly saved snapshot');
+  assert.equal(await a.ev('["compare","moving","savings","service","expenses"].every(id=>document.querySelector("#tops-money-"+id+">summary").textContent.includes("Has entries"))'),true,'collapsed sections visibly identify restored optional entries, including zero');
   for(const [key,value] of Object.entries({cash:'5000.00',label:'SYNTHETIC_MOVE_SAVE_A',income:'3500.25',expenses:'3000.10',moving:'1000',savings:'750.15',service:'300.05','cost-housing':'1000.10','cost-health':'0'}))assert.equal(await a.value('tops-move-'+key),value,'raw field restored: '+key);
   assert.equal(await a.ev('document.getElementById("tops-move-include-service").checked'),true);await a.tap('tops-move-option-1');assert.equal(await a.value('tops-move-income'),'0');assert.equal(await a.value('tops-move-expenses'),'');assert.equal(await a.value('tops-move-savings'),'0');
   await a.tap('tops-move-clear');assert.equal(await a.value('tops-move-cash'),'');assert.equal(await a.raw(),full,'Clear current entries keeps the saved comparison');
