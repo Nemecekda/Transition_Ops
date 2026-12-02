@@ -27,7 +27,7 @@ const server = http.createServer((req, res) => {
     const click = async id => { await ev(`(()=>{const n=document.getElementById(${JSON.stringify(id)});if(!n?.checkVisibility()||n.disabled)throw Error('Hidden or disabled '+${JSON.stringify(id)});n.click();})()`); await frames(); };
     const select = async (id, value) => { await ev(`(()=>{const n=document.getElementById(${JSON.stringify(id)});const d=n?.closest('details');if(d&&!d.open)d.querySelector('summary').click();if(!n?.checkVisibility())throw Error('Hidden select');n.focus();Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set.call(n,${JSON.stringify(value)});n.dispatchEvent(new Event('change',{bubbles:true}));})()`); await frames(); };
     const disk = () => ev('JSON.stringify(Object.entries(localStorage).sort())');
-    const expandCard = async id => { await ev(`document.querySelector('[data-wi-start-card="${id}"] summary').click()`); await frames(); };
+    const expandCard = async id => { await ev(`Array.from(document.querySelectorAll('[data-wi-start-card="${id}"] summary')).find(n=>n.textContent==='Source and save this step').click()`); await frames(); };
     const seed = async theme => { await load(route()); await ev(`localStorage.clear();localStorage.setItem('tops_onboarded','1');localStorage.setItem('tops_theme',${JSON.stringify(theme)})`); await load(route()); };
     for (const width of [320, 375, 1280]) for (const theme of ['professional', 'tactical']) {
       await c.send('Emulation.setDeviceMetricsOverride', {width, height: 812, deviceScaleFactor: 1, mobile: width < 500}); await seed(theme); const before = await disk();
@@ -60,12 +60,24 @@ const server = http.createServer((req, res) => {
       console.log('PASS', width, theme, 'all service situations, topics, bounded cards, safe links, directory, other states, focus, targets, no implicit writes');
     }
     await seed('professional'); const before = await disk(); const id = 'WI-20261016-05';
+    await ev('Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async t=>{window.__copiedQuestion=t}}})');
+    for (const qid of ['WI-20261016-01','WI-20261016-05','WI-20261016-03']) {
+      await ev(`document.querySelector('[data-wi-question="${qid}"] summary').click()`); await frames();
+      const question = await ev(`document.getElementById('tops-wi-question-${qid}-text').textContent`); assert(question.endsWith('?'));
+      await click('tops-wi-question-'+qid+'-copy'); await wait(`document.getElementById('tops-wi-question-${qid}-status').textContent.includes('Question copied')`);
+      assert.equal(await ev('window.__copiedQuestion'),question); assert.equal(await disk(),before);
+    }
+    await ev('navigator.clipboard.writeText=async()=>{throw new Error("Synthetic permission denial")}');
+    await click('tops-wi-question-'+id+'-copy'); await wait(`!!document.getElementById('tops-wi-question-${id}-manual')`);
+    assert.equal(await ev(`document.getElementById('tops-wi-question-${id}-manual').value`),await ev(`document.getElementById('tops-wi-question-${id}-text').textContent`));
+    assert.equal(await disk(),before); console.log('PASS explicit copy of public questions only, announced success, readable clipboard-denial fallback, no writes or sends');
     await expandCard(id); await click('tops-wi-value-save-' + id); assert.equal(await ev('document.activeElement.id'), 'tops-state-help-review');
     assert.match(await ev('document.getElementById("tops-state-help-review").parentElement.textContent'), /Job Center/);
     await click('tops-wi-value-cancel'); assert.equal(await ev('document.activeElement.id'), 'tops-wi-value-save-' + id); assert.equal(await disk(), before);
     await click('tops-wi-value-save-' + id); await click('tops-state-help-visit'); assert.equal(await disk(), before); assert.equal(await ev('document.activeElement.id'), 'tops-state-help-view-step');
     await load(route()); await expandCard(id); await click('tops-wi-value-save-' + id); await click('tops-state-help-save');
     const saved = await ev('JSON.parse(localStorage.getItem("tops_career_action_v1"))'); assert.match(saved.text, /Job Center/); const savedDisk = await disk();
+    assert.equal(await ev(`document.querySelector('[data-wi-chosen-step="${id}"]').textContent`),'In your plan');
     await click('tops-state-help-view-step'); await wait('!!document.getElementById("tops-plan-hub")'); assert.equal(await ev('document.querySelector("#tops-plan-hub .tops-next-move-heading").textContent'), saved.text);
     await ev('Array.from(document.querySelectorAll("[aria-label=Primary] button")).find(n=>n.textContent==="Home").click()'); await wait('!!document.getElementById("tops-loop-state-help")');
     assert.equal(await ev('document.querySelector(".tops-next-move-heading").textContent'), saved.text); await click('tops-loop-state-help'); await wait('!!document.getElementById("tops-wi-value-cards")');
@@ -79,6 +91,10 @@ const server = http.createServer((req, res) => {
     await expandCard(id); await click('tops-wi-value-save-' + id); await click('tops-state-help-replace');
     await ev('localStorage.setItem("tops_career_action_v1",JSON.stringify(Object.assign(JSON.parse(localStorage.getItem("tops_career_action_v1")),{text:"SYNTHETIC newer tab step"})))');
     await click('tops-state-help-save'); assert.equal(await ev('JSON.parse(localStorage.getItem("tops_career_action_v1")).text'), 'SYNTHETIC newer tab step'); assert.equal(await ev('!!document.getElementById("tops-state-help-view-step")'), false);
+    await load(route()); assert.equal(await ev('document.querySelectorAll("[data-wi-chosen-step]").length'),0);
+    await ev(`localStorage.setItem('tops_career_action_v1',${JSON.stringify(JSON.stringify({...saved,done:true}))})`); await load(route());
+    assert.equal(await ev(`document.querySelector('[data-wi-chosen-step="${id}"]').textContent`),'You marked this step done');
+    console.log('PASS chosen/done labels follow the current exact step; unrelated work receives no benefit-status label');
     await seed('professional'); await expandCard(id); await click('tops-wi-value-save-' + id); const originalDisk = await disk();
     await ev('window.__realSet=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k.startsWith("tops_"))throw new DOMException("Synthetic full storage","QuotaExceededError");return window.__realSet.call(this,k,v)}'); await click('tops-state-help-save');
     assert.equal(await ev('!!document.getElementById("tops-state-help-view-step")'), false); assert.equal(await disk(), originalDisk); await ev('Storage.prototype.setItem=window.__realSet');

@@ -72,7 +72,25 @@ provider call was made. Structural parsing, whitespace/diff checks and the
 Chrome with an invalid CDP port; an unchanged isolated rerun passed. This was a
 test-launch failure, not evidence of an app defect or manual accessibility.
 
-Release preparation must reconcile latest main and the separately staged
-employer-path draft, run hosted/rollback checks, reserve an appropriate cache
-version, and obtain a release decision. This draft leaves cache377 unchanged
-and has no public employer sample or change to the Resume implementation.
+## Approved release preparation and practical follow-through
+
+Dean subsequently requested merge and a further usefulness improvement. Main
+`1fe846c3` was reconciled without changing the previously tested app bytes.
+The separate employer-path draft remains untouched and outside this release.
+The new candidate reserves cache378 after verified production history high377.
+No public employer sample or Resume implementation changes are included.
+
+Claude's second review recommended a ready-to-use question instead of another
+continuation panel. Each card now has a collapsed "What to ask" prompt and an
+explicit copy button. Questions ask the office to confirm requirements and next
+steps; they assert no entitlement. Copy uses only fixed public wording, never
+member notes. Clipboard denial reveals a selectable question with an announced
+status. An exact current plan match displays "In your plan" or "You marked this
+step done" on the existing card; neither denotes a benefit award.
+
+The final synthetic regression exercises copy success/denial, exact public
+payloads, unchanged storage, chosen/done labels and unrelated-step exclusion,
+in addition to the existing phone/desktop and save/return checks. All five
+required local gates, structural parsing and the public build passed after
+these changes. Hosted/rollback acceptance is a separate release step. Manual
+assistive-technology and real-member outcome evidence remain unverified.
