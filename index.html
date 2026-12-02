@@ -8674,7 +8674,116 @@ function WisconsinGuideShare(props) {
     manual && React.createElement("label", { htmlFor: "tops-wisconsin-share-url", style: { display: "block", fontSize: 14 } }, "Wisconsin guide link"),
     manual && React.createElement("input", { id: "tops-wisconsin-share-url", type: "text", readOnly: true, value: url, style: props.field, onFocus: function(event) { event.target.select(); } }));
 }
+function WisconsinResourceQuestion(props) {
+  var item = props.item, C = props.colors, [status, setStatus] = useState(""), [manual, setManual] = useState(false), [busy, setBusy] = useState(false), pending = useRef(false);
+  var questions = {
+    "WI-20261016-01": "Can you help me review federal and Wisconsin benefits, and tell me what I need for a first appointment?",
+    "WI-20261016-05": "Which job-search or training services fit my goals, and what do I need to get started?",
+    "WI-20261016-03": "How do I check my Wisconsin GI Bill eligibility and coordinate it with any federal education benefits?",
+    "WI-20261016-11": "Who can help with my service or family situation, and what should I do next?",
+    "NAT-20261016-02-wi": "Who can help me understand my reemployment rights after service and the steps that apply to my situation?"
+  };
+  var question = questions[item.id] || "I'm asking about " + item.title + ". What requirements should I check, and what is my next step?";
+  var id = "tops-wi-question-" + item.id;
+  async function copyQuestion() {
+    if (pending.current) return;
+    pending.current = true; setBusy(true); setManual(false); setStatus("");
+    try {
+      if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(question); setStatus("Question copied. Paste it into your own message or notes.");
+    } catch (error) { setManual(true); setStatus("Copy was unavailable. Select and copy the question below."); }
+    finally { pending.current = false; setBusy(false); }
+  }
+  return React.createElement("details", { "data-wi-question": item.id, style: { marginTop: 8 } },
+    React.createElement("summary", { style: { minHeight: 44, padding: "10px 0", boxSizing: "border-box", cursor: "pointer", fontWeight: 600 } }, "What to ask"),
+    React.createElement("p", { id: id + "-text", style: { margin: "4px 0 12px", lineHeight: 1.5 } }, question),
+    React.createElement("button", { id: id + "-copy", type: "button", style: props.button, disabled: busy, "aria-describedby": id + "-status", onClick: copyQuestion }, busy ? "Copying question..." : "Copy question"),
+    React.createElement("p", { id: id + "-status", role: "status", "aria-live": "polite", "aria-atomic": true, style: { margin: "6px 0", fontSize: 14, color: C.textSecondary } }, status),
+    manual && React.createElement("label", { htmlFor: id + "-manual", style: { display: "block", fontSize: 14 } }, "Question to copy"),
+    manual && React.createElement("textarea", { id: id + "-manual", readOnly: true, value: question, rows: 4, style: props.field, onFocus: function(e) { e.target.select(); } }));
+}
+function topsWisconsinShortlist(context) {
+  var c = topsStateHelpContext(context);
+  if (c.area !== "wi") return [];
+  if (c.need !== "start") return topsStateHelpItems(c).filter(function(item) { return !["WI4-20261016-CEMETERY", "WI4-20261016-FUNERAL-HONORS"].includes(item.id); }).slice(0, 3);
+  var serving = ["serving", "guard", "reserve", "orders", "family"].includes(c.situation);
+  var ids = serving ? ["WI-20261016-11", "WI-20261016-01", "WI-20261016-05"] : ["WI-20261016-01", "WI-20261016-05", "WI-20261016-03"];
+  if (c.situation === "orders") ids = ["NAT-20261016-02-wi", "WI-20261016-11", "WI-20261016-05"];
+  return ids.map(function(id) { return TOPS_STATE_HELP_RECORDS.find(function(item) { return item.id === id; }); }).filter(Boolean);
+}
 function StateLocalHelp(props) {
+  var context = topsStateHelpContext(props.context), [directory, setDirectory] = useState(false);
+  var previousArea = useRef(context.area);
+  useEffect(function() { if (previousArea.current !== context.area) { previousArea.current = context.area; setDirectory(false); requestAnimationFrame(function() { var n = document.getElementById("tops-state-help-heading"); if (n) n.focus(); }); } }, [context.area]);
+  if (context.area !== "wi") return React.createElement(StateLocalHelpDirectory, props);
+  if (directory) return React.createElement(React.Fragment, null,
+    React.createElement("button", { id: "tops-wi-value-back", type: "button", style: { minHeight: 44, padding: "10px 14px", marginBottom: 12, font: "inherit", background: props.colors.bgElevated, color: props.colors.textPrimary, border: "1px solid " + props.colors.border, borderRadius: 8 }, onClick: function() { setDirectory(false); requestAnimationFrame(function() { var n = document.getElementById("tops-state-help-heading"); if (n) n.focus(); }); } }, "Back to my Wisconsin starting points"),
+    React.createElement(StateLocalHelpDirectory, props));
+  return React.createElement(WisconsinUsefulStart, Object.assign({}, props, { onDirectory: function() { setDirectory(true); requestAnimationFrame(function() { var n = document.getElementById("tops-state-help-heading"); if (n) n.focus(); }); } }));
+}
+function WisconsinUsefulStart(props) {
+  var C = props.colors, context = topsStateHelpContext(props.context), items = topsWisconsinShortlist(context);
+  var [review, setReview] = useState(null), [replace, setReplace] = useState(false), [message, setMessage] = useState(""), [ready, setReady] = useState(false);
+  var button = { display: "inline-flex", justifyContent: "center", alignItems: "center", minHeight: 44, minWidth: 44, maxWidth: "100%", boxSizing: "border-box", padding: "10px 14px", border: "1px solid " + C.border, borderRadius: 8, color: C.textPrimary, background: C.bgElevated, font: "inherit", lineHeight: 1.4, textDecoration: "none", cursor: "pointer" };
+  var field = { width: "100%", minHeight: 48, boxSizing: "border-box", padding: "10px 12px", margin: "6px 0 12px", color: C.textPrimary, background: C.bgCard, border: "1px solid " + C.border, borderRadius: 8, font: "inherit", fontSize: 16 };
+  var situation = TOPS_STATE_HELP_SITUATIONS.find(function(row) { return row[0] === context.situation; })[1], topic = TOPS_STATE_HELP_NEEDS.find(function(row) { return row[0] === context.need; })[1];
+  function focus(id) { requestAnimationFrame(function() { var n = document.getElementById(id); if (n) { n.focus({ preventScroll: true }); n.scrollIntoView({ block: "nearest" }); } }); }
+  function choose(key, value) { setReview(null); setReplace(false); setMessage(""); setReady(false); props.onContext(topsStateHelpContext(Object.assign({}, context, { [key]: value }))); }
+  function reviewResource(item) { var plan = props.getPlan(); setReview({ item: item, snapshot: JSON.stringify(plan), plan: plan, context: JSON.stringify(context) }); setReplace(false); setMessage(""); setReady(false); focus("tops-state-help-review"); }
+  function keep(save) {
+    if (!review || (review.plan.action.text && !replace)) return;
+    if (review.context !== JSON.stringify(context)) { setMessage("Your choices changed. Review a starting point again; your saved step is unchanged."); return; }
+    var result = props.applyStep(review.snapshot, review.item.id, save); setMessage(result.message);
+    if (result.ok) { setReview(null); setReplace(false); setReady(true); focus("tops-state-help-view-step"); }
+  }
+  function why() { return context.need !== "start" ? "Shown because you chose " + topic.toLowerCase() + "." : context.situation !== "browse" ? "Shown because you chose: " + situation + "." : "A starting point to explore in Wisconsin."; }
+  function card(item, index) {
+    var checked = ["WI-20261016-01", "WI-20261016-05", "WI-20261016-03", "WI-20261016-11"].includes(item.id) ? "December 2, 2026" : "October 16, 2026";
+    var plan = props.getPlan(), chosen = plan.action && topsActionMatches(plan.action, plan.guide) && plan.action.text === item.action;
+    return React.createElement("article", { key: item.id, "data-wi-start-card": item.id, "aria-labelledby": index === 0 ? "tops-state-help-next" : "tops-wi-value-title-" + item.id, style: { border: "1px solid " + C.border, borderRadius: 14, padding: 16, background: C.bgCard, marginBottom: 12 } },
+      React.createElement("p", { style: { margin: "0 0 6px", fontSize: 13, color: C.textSecondary } }, why()),
+      React.createElement("h3", { id: index === 0 ? "tops-state-help-next" : "tops-wi-value-title-" + item.id, tabIndex: -1, style: { fontSize: 21, lineHeight: 1.3, margin: "0 0 8px" } }, item.title),
+      chosen && React.createElement("p", { "data-wi-chosen-step": item.id, style: { margin: "0 0 8px", fontSize: 14, fontWeight: 700, color: C.textPrimary } }, plan.action.done ? "You marked this step done" : "In your plan"),
+      React.createElement("p", { style: { margin: "0 0 12px", lineHeight: 1.5 } }, item.summary),
+      React.createElement("p", { style: { margin: "0 0 12px", fontSize: 14, lineHeight: 1.5 } }, item.caveat),
+      React.createElement("a", { "data-wi-start-action": item.id, href: item.url, target: "_blank", rel: "noopener noreferrer", referrerPolicy: "no-referrer", style: Object.assign({}, button, { background: index === 0 ? C.green : C.bgElevated, color: index === 0 ? C.textOnFill : C.textPrimary, width: "100%", textAlign: "center" }) }, item.label + " (new tab)"),
+      React.createElement(WisconsinResourceQuestion, { item: item, colors: C, button: button, field: field }),
+      React.createElement("details", { style: { marginTop: 8 } }, React.createElement("summary", { style: { minHeight: 44, padding: "10px 0", boxSizing: "border-box", cursor: "pointer", fontSize: 14 } }, "Source and save this step"),
+        React.createElement("p", { style: { fontSize: 14, lineHeight: 1.5 } }, item.agency + ". Referral guidance checked " + checked + ". The office confirms current rules and availability."),
+        React.createElement("a", { href: item.source || item.url, target: "_blank", rel: "noopener noreferrer", referrerPolicy: "no-referrer", style: Object.assign({}, button, { marginBottom: 8 }) }, "Read official guidance (new tab)"),
+        React.createElement("button", { id: "tops-wi-value-save-" + item.id, type: "button", style: button, onClick: function() { reviewResource(item); } }, "Make this my next step")));
+  }
+  return React.createElement("section", { id: "tops-state-help", "data-state-area": "wi", "aria-labelledby": "tops-state-help-heading", style: { color: C.textPrimary, maxWidth: 760, margin: "0 auto", lineHeight: 1.5 } },
+    React.createElement("header", { style: { marginBottom: 12 } },
+      React.createElement("p", { style: { margin: "0 0 8px", fontSize: 13, fontWeight: 700, color: C.textSecondary, letterSpacing: 1 } }, "WELCOME TO WISCONSIN"),
+      React.createElement("h2", { id: "tops-state-help-heading", tabIndex: -1, style: { fontSize: 26, lineHeight: 1.15, margin: "0 0 8px", letterSpacing: -.6 } }, React.createElement("span", { id: "tops-state-start-heading", tabIndex: -1 }, "Find help for your next chapter.")),
+      React.createElement("p", { style: { margin: 0 } }, "Benefits, work and training. Start with one useful connection.")),
+    props.onWelcome && React.createElement("div", { style: { display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 12 } }, React.createElement("button", { id: "tops-family-welcome-back", type: "button", style: button, onClick: props.onWelcome }, "Back to welcome"), React.createElement("button", { id: "tops-family-spouse", type: "button", style: button, onClick: props.onSpouse }, "Military spouse resources")),
+    React.createElement("details", { id: "tops-wi-value-topic", style: { marginBottom: 12 } },
+      React.createElement("summary", { style: { minHeight: 44, padding: "10px 0", boxSizing: "border-box", cursor: "pointer", fontWeight: 600 } }, "Change topic: " + (context.need === "start" ? "Start here" : topic)),
+      React.createElement("label", { htmlFor: "tops-state-help-need" }, "What would help today?"),
+      React.createElement("select", { id: "tops-state-help-need", value: context.need, style: field, onChange: function(e) { choose("need", e.target.value); } }, TOPS_STATE_HELP_NEEDS.map(function(row) { return React.createElement("option", { key: row[0], value: row[0] }, row[1]); }))),
+    React.createElement("p", { id: "tops-wi-value-status", className: "sr-only", role: "status", "aria-live": "polite", "aria-atomic": true }, items.length + " starting points shown. Topic: " + topic + ". Situation: " + situation + "."),
+    React.createElement("div", { id: "tops-wi-value-cards" }, items.map(card)),
+    review && React.createElement("section", { style: { border: "2px solid " + C.green, borderRadius: 12, padding: 16, margin: "12px 0" }, "aria-labelledby": "tops-state-help-review" },
+      React.createElement("h3", { id: "tops-state-help-review", tabIndex: -1 }, "Review your next step"), React.createElement("p", null, review.item.action),
+      review.plan.action.text && React.createElement("div", null, React.createElement("p", { style: { overflowWrap: "anywhere" } }, "Current step: " + review.plan.action.text + (review.plan.action.date ? " Target: " + review.plan.action.date + "." : "") + (review.plan.action.done ? " Marked done." : "")), React.createElement("label", { style: { display: "flex", alignItems: "center", gap: 10, minHeight: 44 } }, React.createElement("input", { id: "tops-state-help-replace", type: "checkbox", checked: replace, onChange: function(e) { setReplace(e.target.checked); }, style: { width: 24, height: 24 } }), "Replace my current step with this unfinished step, without a target date.")),
+      React.createElement("p", null, "Your other work stays unchanged. Use this step for this visit, or save it on this browser for later."),
+      React.createElement("div", { style: { display: "flex", flexWrap: "wrap", gap: 8 } },
+        React.createElement("button", { id: "tops-state-help-save", type: "button", style: button, disabled: !!window.__IS_IFRAME || (!!review.plan.action.text && !replace), onClick: function() { keep(true); } }, "Save on this browser"),
+        React.createElement("button", { id: "tops-state-help-visit", type: "button", style: button, disabled: !!review.plan.action.text && !replace, onClick: function() { keep(false); } }, "Use without saving"),
+        React.createElement("button", { id: "tops-wi-value-cancel", type: "button", style: button, onClick: function() { var id = review.item.id; setReview(null); setReplace(false); setMessage("No changes made."); focus("tops-wi-value-save-" + id); } }, review.plan.action.text ? "Keep my current step" : "Cancel"))),
+    React.createElement("p", { role: "status", "aria-live": "polite", "aria-atomic": true }, message),
+    ready && React.createElement("button", { id: "tops-state-help-view-step", type: "button", style: button, onClick: function() { props.onTool("my-plan"); } }, "View my next step"),
+    React.createElement("details", null, React.createElement("summary", { style: { minHeight: 44, padding: "10px 0", cursor: "pointer" } }, "Your situation: " + situation),
+      React.createElement("label", { htmlFor: "tops-state-help-situation" }, "Adjust for your service or family situation (optional)"), React.createElement("select", { id: "tops-state-help-situation", value: context.situation, style: field, onChange: function(e) { choose("situation", e.target.value); } }, TOPS_STATE_HELP_SITUATIONS.map(function(row) { return React.createElement("option", { key: row[0], value: row[0] }, row[1]); }))),
+    React.createElement("div", { style: { display: "flex", flexWrap: "wrap", gap: 8, margin: "16px 0 8px" } },
+      React.createElement("button", { id: "tops-wi-value-directory", type: "button", style: button, onClick: props.onDirectory }, "All Wisconsin resources and tools"),
+      React.createElement("button", { id: "tops-wisconsin-all-states", type: "button", style: button, onClick: function() { props.onStartCode(""); topsDropStateStartFromURL(); choose("area", "national"); focus("tops-state-help-heading"); } }, "Choose another state")),
+    React.createElement(WisconsinGuideShare, { button: button, field: field }),
+    React.createElement("p", { style: { fontSize: 14, color: C.textSecondary } }, "These are starting points, not a complete benefits list or an eligibility decision. You can explore without signing in or sharing your information."));
+}
+function StateLocalHelpDirectory(props) {
   var C = props.colors, context = topsStateHelpContext(props.context), items = topsStateHelpItems(context), main = items[0], [review, setReview] = useState(null), [replace, setReplace] = useState(false), [message, setMessage] = useState(""), [stepReady, setStepReady] = useState(false);
   var startCode = context.area === "wi" ? "WI" : props.startCode, startRow = TOPS_STATE_START.find(function(row) { return row[0] === startCode; }) || null;
   var button = { display: "inline-flex", alignItems: "center", minHeight: 44, minWidth: 44, maxWidth: "100%", boxSizing: "border-box", padding: "10px 14px", margin: "4px 8px 4px 0", border: "1px solid " + C.border, borderRadius: 8, color: C.textPrimary, background: C.bgElevated, font: "inherit", lineHeight: 1.5, textDecoration: "none", cursor: "pointer" };
