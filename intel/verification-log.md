@@ -4022,3 +4022,22 @@ A2 act: "If a SkillBridge opportunity shows the DIB mission icon on DoW's SkillB
 A3 surface(s): SkillBridge feed DIB legend; Air Force and Space Force rank caps card.   token: NONE   sweep trigger: NONE
 A4 cost: A LOST OR FORECLOSED ELECTION. A member who reads only the rank caps may not request the longer DIB internship.
 EXPIRES: NONE
+
+## V-2026-12-21-RETIREE-TAP-24-MONTHS - Retirees start preseparation counseling in the 24 months before retirement (verified 21 December 2026)
+
+**Status:** CONFIRMED. Staged for Dean's approval on branch `claude/loop-31-retiree-tap-24-months-20261221`, stacked on cycle 30.
+
+**Lead:** Dr. Neves at the Veteran Bridge Summit, 14 December 2026 (transcript, a tip only): retirees start TAP 24 months out. The app's Critical Windows TAP entry gave only the 365-day rule.
+
+**Claim:** 10 U.S.C. 1142(a)(3)(A) says preseparation counseling for an anticipated retirement shall commence as soon as possible during the 24-month period before the retirement date, and for any other separation not later than 365 days before the anticipated date.
+
+**Source:** https://www.govinfo.gov/link/uscode/10/1142?type=usc&year=mostrecent&link-type=html , which resolved to the 2024 edition of Title 10 on govinfo. Read 21 December 2026 about 23:45 UTC at Tier 2 (orchestrator browser, Dean's Chrome session). The 2024 edition is the most recent the link service served; no later amendment to subsection (a)(3)(A) was checked.
+
+**Not carried:** the summit's "encouraged at 18 months" for separating members. The app's existing 18-month guidance is unchanged and not re-verified here.
+
+IMPACT: SHIP - ACT | A1 | orchestrator, Tier 2 | 2026-12-21 | revisit NONE
+A1 population: SEPARATING (active component) members who are retiring.   band: 18 Months Out, and earlier for retirees.   excluded: This does not apply to members separating other than by retirement, whose deadline stays 365 days.   timing: ACT AVAILABLE NOW
+A2 act: "If you are retiring, start TAP preseparation counseling with your installation TAP office as soon as possible in the 24 months before your retirement date."
+A3 surface(s): Critical Windows, TAP entry.   token: NONE   sweep trigger: NONE
+A4 cost: A CLOSED WINDOW. A retiree who waits for the 12-month mark loses up to a year of transition preparation.
+EXPIRES: NONE
