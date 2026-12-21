@@ -3942,3 +3942,36 @@ All seven controls lead to the same verified opportunities page. Its role detail
 The unpublished role-specific email forms are removed. Published generic contact review/consent behavior and the FRONTLINE Cadre intake URL remain unchanged; the generic open-roles link now points to the verified opportunities page and accurately names the destination. All five existing cohort employers and their separately dated source notes remain intact.
 
 Evidence: parent public-browser and actual Claude design review are recorded in intel/improvement-reviews/2026-11-27-vbs-opportunities-handoff.md in the working root; independent review is recorded beside it. Local frozen candidate checks and portable patch are in scratchpad/vbs-opportunities-20261127/release-packet in that root. These records do not establish retention, conversion, manual screen-reader acceptance or publication of this candidate.
+
+## V-2026-12-21-VA-RATES-2027 - Official 2027 VA disability compensation rates, effective 1 December 2026 (verified 21 December 2026)
+
+**Status:** CONFIRMED. Supersedes the hold in V-2026-11-14-VA-RATES-2027-HOLD. Staged for Dean's approval on branch `claude/loop-28-va-rates-2027-20261221`. Not released at the time of this entry.
+
+**Lead:** Dean's 14 November order to recheck the VA 2027 rates before 1 December. The scheduled check fired 30 November in a session that was idle; it ran on 21 December.
+
+**Claims:**
+1. VA's veteran compensation rate page labels its tables 2027, effective 1 December 2026, and was last updated 17 December 2026.
+2. The 122 runtime cells match that page exactly: the 10% and 20% flat rates ($186.92 and $369.50), 96 base cells for 30% to 100% across 12 dependent configurations, and 8 cells each for an additional child under 18, an additional child in a qualifying school program, and a spouse receiving Aid and Attendance.
+3. The adjustment is 3.6%. Each 2027 cell divided by its 2026 cell rounds to 1.036 for the flat rates, and VA's page says the law requires matching the Social Security adjustment. SSA's 3.6% announcement was read at Tier 1 on 25 October 2026 (intel/va-rates-2027-staging-20261025/README.md).
+4. Authority: the Veterans' Compensation Cost-of-Living Adjustment Act of 2026, H.R. 8552, signed 23 November 2026 per the White House statement of that date.
+
+**Sources:**
+- https://www.va.gov/disability/compensation-rates/veteran-rates/ . Read 21 December 2026 about 15:20 to 15:35 UTC at Tier 2 (orchestrator browser, Claude in Chrome, Dean's session). Claims 1 and 2. The cells live inside web components, so they were read from the rendered component tree. No CAPTCHA.
+- https://www.whitehouse.gov/briefings-statements/2026/11/congressional-bills-h-r-1550-h-r-4930-and-h-r-8552-signed-into-law/ . Search result text, Tier 1. Claim 4.
+
+**Cell check, done twice:**
+- Transcription to page: all 122 cells were transcribed to a working file. A SHA-256 over the 122 values in a fixed order matched the same hash computed inside the live page: `a8f9108e8ddd94425b18ff2436b2c39ae79597d591aa4e4c25fd59319e43839f`.
+- App to transcription: the new rate object was read back out of `index.html` and compared cell by cell: 122 checked, 0 mismatches.
+- VA's own two worked examples run through the app's estimator: 30% with a spouse returns $640.36, and 70% with a spouse, three children under 18 and a spouse on Aid and Attendance returns $2,452.55. Both match the page.
+- The 1.036 scenario CSV was not used.
+
+**Rounding and eligibility:** the dependent additions keep whole-dollar amounts below 100% and cents at 100%, as in 2026. No eligibility rule changed on the page. Special Monthly Compensation stays out of the estimator.
+
+**Sweep, executed:** `index.html` named the 2026 table in five places: the estimator comment, the rate object and its five references, the benefit card line ("2026 rates run ~$180/mo ... $3,900+/mo"), the estimator header ("2026 rates, 2.8% COLA, Effective 1 DEC 2025") and the footnote ("through 30 NOV 2026"). `netlify/functions/navigator.mjs` named the 2026 COLA twice. All now state 2027. The footnote gives the effective date only, since the page states no end date.
+
+IMPACT: SHIP - ACT | A4 | orchestrator, Tier 2 | 2026-12-21 | revisit NONE
+A1 population: SEPARATING (active component), GUARD/RESERVE and ALREADY SEPARATED members estimating disability compensation, and SPOUSE/FAMILY through dependent rates.   band: 6 Months Out through Post-Separation; condition-triggered by a rating.   excluded: This does not apply to Special Monthly Compensation, which the estimator does not cover.   timing: ACT AVAILABLE NOW
+A2 act: "Use the VA pay estimator with the 2027 rates, effective 1 December 2026, and confirm your amount on VA's compensation rate tables at va.gov."
+A3 surface(s): VA pay estimator, Benefits card, Navigator corpus.   token: NONE   sweep trigger: FIRED - successor: "2027 rates" replaces "2026 rates"
+A4 cost: MONEY. From 1 December to release, the estimator showed amounts about 3.6% low, for example $180.42 against $186.92 at 10%.
+EXPIRES: 30 November 2027, when the 2028 table takes effect.

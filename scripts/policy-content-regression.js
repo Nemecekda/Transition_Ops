@@ -421,7 +421,7 @@ check(occurrences(verificationLog, "## V-2026-11-15-VA-CLAIM-ONE-YEAR ") === 1, 
 // What's New entry and the two verified stamps. V-2026-11-15-VERIFIED-STAMP.
 check(occurrences(index, 'const APP_VERSION = "v99";') === 1 && /const WHATS_NEW = \[\n  \{ v: "v99", date: "15 NOV 2026", note: "TAMP for Guard and Reserve: a DoD memo clarified who qualifies/.test(index),
   "the app version and the first What's New entry are both v99, dated 15 NOV 2026");
-check(occurrences(index, 'const DATA_VERIFIED = "1 AUG 2026";') === 1 && occurrences(index, 'const DATA_LATEST_CHECK_DATE = "17 NOV 2026";') === 1 && occurrences(index, 'const DATA_LATEST_CHECK = DATA_LATEST_CHECK_DATE + ", 13:40 UTC";') === 1,
+check(occurrences(index, 'const DATA_VERIFIED = "1 AUG 2026";') === 1 && occurrences(index, 'const DATA_LATEST_CHECK_DATE = "21 DEC 2026";') === 1 && occurrences(index, 'const DATA_LATEST_CHECK = DATA_LATEST_CHECK_DATE + ", 15:35 UTC";') === 1,
   "the full-review date is unchanged and the latest-check stamp carries a date and a time");
 check(index.includes('or both. Full data review " + DATA_VERIFIED + ". Latest source check " + DATA_LATEST_CHECK + "."') && index.includes('SOURCED \\u00B7 LATEST CHECK " + DATA_LATEST_CHECK_DATE)') && occurrences(index, '"Last verified: " + DATA_VERIFIED + ""') === 1 && !index.includes('VERIFIED " + DATA_VERIFIED)'),
   "Critical Windows shows both stamps, the policy panel shows the latest check, and the directory footnote keeps the full-review date");
@@ -430,7 +430,7 @@ check(index.includes('or both. Full data review " + DATA_VERIFIED + ". Latest so
   const dated = Array.from(verificationLog.matchAll(/^## V-(\d{4})-(\d{2})-(\d{2})-/gm)).map(function (m) { return m[1] + m[2] + m[3]; }).sort();
   const newest = dated[dated.length - 1] || "";
   const stamp = newest ? String(Number(newest.slice(6, 8))) + " " + months[Number(newest.slice(4, 6)) - 1] + " " + newest.slice(0, 4) : "";
-  check(stamp === "17 NOV 2026" && index.includes('const DATA_LATEST_CHECK_DATE = "' + stamp + '";'),
+  check(stamp === "21 DEC 2026" && index.includes('const DATA_LATEST_CHECK_DATE = "' + stamp + '";'),
     "the latest-check date equals the date of the newest dated entry in the verification log");
 }
 check(occurrences(verificationLog, "## V-2026-11-15-VERIFIED-STAMP ") === 1, "the verified stamps carry one verification record");
@@ -602,7 +602,9 @@ check(occurrences(verificationLog, "## V-2026-11-15-STATE-STARTING-POINTS ") ===
   const dropStart = index.indexOf("function topsDropStateStartFromURL() {");
   const drop = index.slice(dropStart, index.indexOf("\n}\n", dropStart));
   check(dropStart > 0 && occurrences(drop, 'url.searchParams.delete("state"); history.replaceState(history.state, "", url.href);') === 1 && !/searchParams\.(set|append)/.test(drop) &&
-    occurrences(index, 'onChange: function(e) { chooseState(e.target.value); } },') === 1 && occurrences(index, 'props.onStartCode(value === "wi" ? "WI" : ""); topsDropStateStartFromURL();') === 1 && occurrences(index, "topsDropStateStartFromURL()") === 2 &&
+    occurrences(index, 'onChange: function(e) { chooseState(e.target.value); } },') === 1 && occurrences(index, 'props.onStartCode(value === "wi" ? "WI" : ""); topsDropStateStartFromURL();') === 1 && occurrences(index, "topsDropStateStartFromURL()") === 3 &&
+    // f4ebfa1 added "Choose another state", which also drops the linked state.
+    occurrences(index, 'onClick: function() { props.onStartCode(""); topsDropStateStartFromURL(); choose("area", "national"); focus("tops-state-help-heading"); } }, "Choose another state")') === 1 &&
     occurrences(index, 'if (!(activeTab === "resources" && subTab === "state-help") && url.searchParams.has("state")) url.searchParams.delete("state");') === 1,
     "a linked state leaves the address when the member chooses for themselves or leaves State and local help");
 }
@@ -688,5 +690,20 @@ check(occurrences(index, '{ id: "occ-tickets", name: "Operation Care and Comfort
 // V-2026-11-17-SPOUSEWORKS-FUNDING-WINDOW.
 check(occurrences(index, '"\\u2192 Request funding for each course from 60 days before it starts until the day before"') === 1 && occurrences(index, "Must complete within 3 years of start date") === 0 && occurrences(verificationLog, "## V-2026-11-17-FREE-EVENT-TICKETS ") === 1 && occurrences(verificationLog, "## V-2026-11-17-SPOUSEWORKS-FUNDING-WINDOW ") === 1 && occurrences(verificationLog, "## V-2026-11-17-DOLE-OUTREACH-GRANT ") === 1,
   "the scholarship card states the funding window, the unverified time limit is gone, and each finding has one record");
+
+// V-2026-12-21-VA-RATES-2027: official 2027 table, effective 1 DEC 2026; VA's own worked examples.
+check(occurrences(index, "VA_PAY_2026") === 0 && occurrences(index, "const VA_PAY_2027 = {") === 1 && occurrences(index, "VA_PAY_2027.") === 5 && index.includes('flat: { 10: 186.92, 20: 369.50 },'),
+  "the estimator runs the 2027 table and no 2026 reference remains");
+check(index.includes('    30:  {alone:572.36,sp:640.36,') && index.includes('    100: {alone:4080.37,sp:4307.87,') && index.includes('addChild18: {30:33,40:45,50:56,60:67,70:79,80:90,90:101,100:113.04},') && index.includes('spouseAA: {30:62,40:83,50:105,60:125,70:146,80:166,90:188,100:208.66}'),
+  "2027 base and added amounts match VA's published table at sampled cells");
+{
+  const a = index.indexOf("const VA_PAY_2027 = {"); const b = index.indexOf("\n}\n", index.indexOf("function calcVAPay", a)) + 3;
+  const est = new Function(index.slice(a, b) + "; return calcVAPay;")();
+  check(est(70, true, 0, 3, 0, true).monthly === 2452.55 && est(30, true, 0, 0, 0, false).monthly === 640.36 && est(10, false, 0, 0, 0, false).monthly === 186.92,
+    "the estimator reproduces both worked examples on VA's 2027 rate page");
+}
+check(occurrences(index, '"2027 rates \\u2022 3.6% COLA \\u2022 Effective 1 DEC 2026"') === 1 && occurrences(index, "Rates effective 1 DEC 2026. This is an estimate") === 1 && occurrences(index, "2027 rates run ~$187/mo (10%) to $4,000+/mo (100%)") === 1 && !/2\.8% COLA|Effective 1 DEC 2025|through 30 NOV 2026/.test(index),
+  "every estimator label states the 2027 year, COLA and effective date");
+check(occurrences(verificationLog, "## V-2026-12-21-VA-RATES-2027 ") === 1, "the 2027 rate switch carries one verification record");
 
 console.log("Policy content regression: PASS (" + checks + " assertions; " + vectorCount + " parity vectors)");
