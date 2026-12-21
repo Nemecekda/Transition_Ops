@@ -720,4 +720,9 @@ check(occurrences(index, 'const DIB_SKILLBRIDGE_NOTICE_URL = "https://www.skillb
   occurrences(verificationLog, "## V-2026-12-21-SKILLBRIDGE-DIB-RANK-EXCEPTION ") === 1,
   "the rank caps card and DIB legend state the DIB-icon exception, keep command approval, and link DoW's notice");
 
+// V-2026-12-21-RETIREE-TAP-24-MONTHS: 10 U.S.C. 1142(a)(3)(A), retirement 24 months, other separation 365 days.
+check(occurrences(index, 'shortDesc:"Federally mandated. Retiring: start as soon as possible in the 24 months before your retirement date. Separating: start no later than 365 days out (T-365). ') === 1 &&
+  occurrences(verificationLog, "## V-2026-12-21-RETIREE-TAP-24-MONTHS ") === 1,
+  "the TAP window states the statutory start for retirees and for other separations");
+
 console.log("Policy content regression: PASS (" + checks + " assertions; " + vectorCount + " parity vectors)");
