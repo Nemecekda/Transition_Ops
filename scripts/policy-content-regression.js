@@ -706,4 +706,10 @@ check(occurrences(index, '"2027 rates \\u2022 3.6% COLA \\u2022 Effective 1 DEC 
   "every estimator label states the 2027 year, COLA and effective date");
 check(occurrences(verificationLog, "## V-2026-12-21-VA-RATES-2027 ") === 1, "the 2027 rate switch carries one verification record");
 
+// V-2026-12-21-TAP-ONLINE-COURSES: seven DoD TAP online courses linked from Transition assistance programs.
+check(occurrences(index, 'React.createElement("div", { id: "tops-tap-online-courses", style: S.card },') === 1 && occurrences(index, '"TAP ONLINE COURSES (DoD)"') === 1 &&
+  ["465", "453", "443", "446", "405", "360", "370"].every(function (id) { return occurrences(index, 'href: "https://tapevents.mil/courses/' + id + '", target: "_blank", rel: "noopener noreferrer"') === 1; }) &&
+  occurrences(index, 'href: "https://tapevents.mil/courses", target: "_blank"') === 1 && occurrences(verificationLog, "## V-2026-12-21-TAP-ONLINE-COURSES ") === 1,
+  "Transition assistance programs links each DoD TAP online course in a new tab, with one verification record");
+
 console.log("Policy content regression: PASS (" + checks + " assertions; " + vectorCount + " parity vectors)");

@@ -3975,3 +3975,22 @@ A2 act: "Use the VA pay estimator with the 2027 rates, effective 1 December 2026
 A3 surface(s): VA pay estimator, Benefits card, Navigator corpus.   token: NONE   sweep trigger: FIRED - successor: "2027 rates" replaces "2026 rates"
 A4 cost: MONEY. From 1 December to release, the estimator showed amounts about 3.6% low, for example $180.42 against $186.92 at 10%.
 EXPIRES: 30 November 2027, when the 2028 table takes effect.
+
+## V-2026-12-21-TAP-ONLINE-COURSES - DoD TAP online courses linked from Transition assistance programs (verified 21 December 2026)
+
+**Status:** CONFIRMED. Staged for Dean's approval on branch `claude/loop-29-tap-online-courses-20261221`, stacked on cycle 28. Not released at the time of this entry.
+
+**Lead:** Dean asked on 21 December whether the resources on https://tapevents.mil/courses are built into the app. A check found the app named three of the seven TAP online courses and linked none of them.
+
+**Claims:** DoD's TAP site lists seven online courses under Core Requirements: Employment Fundamentals of Career Transition, Financial Planning for Transition, Managing Your (MY) Transition, Military Occupational Code (MOC) Crosswalk, Pre-Separation Brief (about 60 minutes), VA Benefits and Services, and Wounded Warrior and Caregiver EFCT (the online EFCT followed by optional instructor-led virtual sessions). Each has its own course page at tapevents.mil/courses/<number>. The card's one-line descriptions paraphrase each course's own summary.
+
+**Source:** https://tapevents.mil/courses . Read 21 December 2026 about 15:10 and 15:40 UTC at Tier 2 (orchestrator browser, Claude in Chrome, Dean's session). No CAPTCHA.
+
+**Not carried:** whether an online course satisfies a member's TAP requirement. The card sends members to their TAP counselor, the same wording the app already uses. The YRRP, ESGR and SkillBridge course tabs on the same site are not linked in this cycle.
+
+IMPACT: SHIP - ACT | A2/A3 | orchestrator, Tier 2 | 2026-12-21 | revisit NONE
+A1 population: SEPARATING (active component) and GUARD/RESERVE members in TAP, and caregivers for the Wounded Warrior course.   band: 18 Months Out through 1 Month Out.   excluded: This does not apply to members who have already separated, except as reference material.   timing: ACT AVAILABLE NOW
+A2 act: "Open DoD's TAP online courses at tapevents.mil/courses and ask your TAP counselor which ones apply to you."
+A3 surface(s): Resources, Transition assistance programs.   token: NONE   sweep trigger: NONE
+A4 cost: NOTHING attributable in dollars; the cost is time lost to an unprepared TAP.
+EXPIRES: NONE
