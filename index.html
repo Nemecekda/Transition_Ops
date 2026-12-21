@@ -3340,8 +3340,8 @@ const APP_VERSION = "v99";
 const DATA_VERIFIED = "1 AUG 2026";
 // DATA_VERIFIED is the date of the last full dataset review and moves only with one.
 // DATA_LATEST_CHECK is the newest primary-source read recorded in intel/verification-log.md. V-2026-11-15-VERIFIED-STAMP.
-const DATA_LATEST_CHECK_DATE = "17 NOV 2026";
-const DATA_LATEST_CHECK = DATA_LATEST_CHECK_DATE + ", 13:40 UTC";
+const DATA_LATEST_CHECK_DATE = "21 DEC 2026";
+const DATA_LATEST_CHECK = DATA_LATEST_CHECK_DATE + ", 15:35 UTC";
 const WHATS_NEW = [
   { v: "v99", date: "15 NOV 2026", note: "TAMP for Guard and Reserve: a DoD memo clarified who qualifies and opened reimbursement requests for denials on or after 24 APR 2020. See TRICARE TRANSITION in Critical Windows. Also new: a reminder for the one-year mark on a VA disability claim. Career job search now opens CareerOneStop, the Veterans Job Matcher and the Labor Department's HIRE Vets Medallion employer list, and the Wisconsin guide names the seven 2026 Wisconsin recipients. The SkillBridge feed states the age of its newest batch and points to the official list. The recruiter contact section adds the FRONTLINE Cadre talent network and Veteran Bridge Solutions' open roles page." },
   { v: "v98", date: "8 SEP 2026", note: "Policy Intel: September 8 executive order explained, with current VA claims and TAP next steps." },
@@ -4365,33 +4365,33 @@ const READINESS_TOOLS = {
 };
 
 // ═══════════════════════════════════════════════════════════════
-// VA DISABILITY PAY ESTIMATOR — 2026 OFFICIAL RATES (2.8% COLA)
+// VA DISABILITY PAY ESTIMATOR — 2027 OFFICIAL RATES (3.6% COLA)
 // Effective December 1, 2025 — Source: VA.gov
 // ═══════════════════════════════════════════════════════════════
-const VA_PAY_2026 = {
-  year: 2026,
-  cola: "2.8%",
-  effective: "December 1, 2025",
+const VA_PAY_2027 = {
+  year: 2027,
+  cola: "3.6%",
+  effective: "December 1, 2026",
   source: "https://www.va.gov/disability/compensation-rates/veteran-rates/",
   // 10% and 20% — flat rate, no dependent adjustment
-  flat: { 10: 180.42, 20: 356.66 },
+  flat: { 10: 186.92, 20: 369.50 },
   // 30-100% base rates by dependent configuration
   // Key format: "rating_depCode" where depCode = alone, sp, sp1p, sp2p, 1p, 2p, 1c, sp1c, sp1c1p, sp1c2p, 1c1p, 1c2p
   base: {
-    30:  {alone:552.47,sp:617.47,sp1p:669.47,sp2p:721.47,p1:604.47,p2:656.47,c1:596.47,spc1:666.47,spc1p1:718.47,spc1p2:770.47,c1p1:648.47,c1p2:700.47},
-    40:  {alone:795.84,sp:882.84,sp1p:952.84,sp2p:1022.84,p1:865.84,p2:935.84,c1:853.84,spc1:947.84,spc1p1:1017.84,spc1p2:1087.84,c1p1:923.84,c1p2:993.84},
-    50:  {alone:1132.90,sp:1241.90,sp1p:1329.90,sp2p:1417.90,p1:1220.90,p2:1308.90,c1:1205.90,spc1:1322.90,spc1p1:1410.90,spc1p2:1498.90,c1p1:1293.90,c1p2:1381.90},
-    60:  {alone:1435.02,sp:1566.02,sp1p:1671.02,sp2p:1776.02,p1:1540.02,p2:1645.02,c1:1523.02,spc1:1663.02,spc1p1:1768.02,spc1p2:1873.02,c1p1:1628.02,c1p2:1733.02},
-    70:  {alone:1808.45,sp:1961.45,sp1p:2084.45,sp2p:2207.45,p1:1931.45,p2:2054.45,c1:1910.45,spc1:2074.45,spc1p1:2197.45,spc1p2:2320.45,c1p1:2033.45,c1p2:2156.45},
-    80:  {alone:2102.15,sp:2277.15,sp1p:2417.15,sp2p:2557.15,p1:2242.15,p2:2382.15,c1:2219.15,spc1:2406.15,spc1p1:2546.15,spc1p2:2686.15,c1p1:2359.15,c1p2:2499.15},
-    90:  {alone:2362.30,sp:2559.30,sp1p:2717.30,sp2p:2875.30,p1:2520.30,p2:2678.30,c1:2494.30,spc1:2704.30,spc1p1:2862.30,spc1p2:3020.30,c1p1:2652.30,c1p2:2810.30},
-    100: {alone:3938.58,sp:4158.17,sp1p:4334.41,sp2p:4510.65,p1:4114.82,p2:4291.06,c1:4085.43,spc1:4318.99,spc1p1:4495.23,spc1p2:4671.47,c1p1:4261.67,c1p2:4437.91}
+    30:  {alone:572.36,sp:640.36,sp1p:694.36,sp2p:748.36,p1:626.36,p2:680.36,c1:617.36,spc1:690.36,spc1p1:744.36,spc1p2:798.36,c1p1:671.36,c1p2:725.36},
+    40:  {alone:824.49,sp:915.49,sp1p:988.49,sp2p:1061.49,p1:897.49,p2:970.49,c1:884.49,spc1:981.49,spc1p1:1054.49,spc1p2:1127.49,c1p1:957.49,c1p2:1030.49},
+    50:  {alone:1173.68,sp:1286.68,sp1p:1377.68,sp2p:1468.68,p1:1264.68,p2:1355.68,c1:1249.68,spc1:1370.68,spc1p1:1461.68,spc1p2:1552.68,c1p1:1340.68,c1p2:1431.68},
+    60:  {alone:1486.68,sp:1622.68,sp1p:1731.68,sp2p:1840.68,p1:1595.68,p2:1704.68,c1:1577.68,spc1:1722.68,spc1p1:1831.68,spc1p2:1940.68,c1p1:1686.68,c1p2:1795.68},
+    70:  {alone:1873.55,sp:2032.55,sp1p:2159.55,sp2p:2286.55,p1:2000.55,p2:2127.55,c1:1979.55,spc1:2148.55,spc1p1:2275.55,spc1p2:2402.55,c1p1:2106.55,c1p2:2233.55},
+    80:  {alone:2177.83,sp:2359.83,sp1p:2505.83,sp2p:2651.83,p1:2323.83,p2:2469.83,c1:2298.83,spc1:2492.83,spc1p1:2638.83,spc1p2:2784.83,c1p1:2444.83,c1p2:2590.83},
+    90:  {alone:2447.34,sp:2651.34,sp1p:2815.34,sp2p:2979.34,p1:2611.34,p2:2775.34,c1:2583.34,spc1:2801.34,spc1p1:2965.34,spc1p2:3129.34,c1p1:2747.34,c1p2:2911.34},
+    100: {alone:4080.37,sp:4307.87,sp1p:4490.45,sp2p:4673.03,p1:4262.95,p2:4445.53,c1:4232.51,spc1:4474.47,spc1p1:4657.05,spc1p2:4839.63,c1p1:4415.09,c1p2:4597.67}
   },
   // Additional amounts per child (after 1st child included in base)
-  addChild18: {30:32,40:43,50:54,60:65,70:76,80:87,90:98,100:109.11},
-  addChildSchool: {30:105,40:140,50:176,60:211,70:246,80:281,90:317,100:352.45},
+  addChild18: {30:33,40:45,50:56,60:67,70:79,80:90,90:101,100:113.04},
+  addChildSchool: {30:109,40:146,50:182,60:219,70:255,80:292,90:328,100:365.14},
   // Spouse Aid & Attendance added amount
-  spouseAA: {30:61,40:81,50:101,60:121,70:141,80:161,90:181,100:201.41}
+  spouseAA: {30:62,40:83,50:105,60:125,70:146,80:166,90:188,100:208.66}
 };
 
 // VA Combined Rating Calculator — "VA Math"
@@ -4401,12 +4401,12 @@ function calcVAPay(rating, hasSpouse, depParents, childrenU18, childrenSchool, s
   var bd = [];
   // 10% and 20% — flat, no dependents
   if (rating <= 20) {
-    var m = VA_PAY_2026.flat[rating];
+    var m = VA_PAY_2027.flat[rating];
     bd.push({ label: rating + "% Base Rate", amt: m });
     return { monthly: m, annual: +(m * 12).toFixed(2), breakdown: bd };
   }
   // Determine base rate key
-  var r = VA_PAY_2026.base[rating];
+  var r = VA_PAY_2027.base[rating];
   if (!r) return { monthly: 0, annual: 0, breakdown: [] };
   var hasKids = childrenU18 > 0 || childrenSchool > 0;
   var key;
@@ -4433,7 +4433,7 @@ function calcVAPay(rating, hasSpouse, depParents, childrenU18, childrenSchool, s
   // Additional children under 18 (1st already in base)
   var extraKids = Math.max(0, childrenU18 - (hasKids ? 1 : 0));
   if (extraKids > 0) {
-    var addPer = VA_PAY_2026.addChild18[rating];
+    var addPer = VA_PAY_2027.addChild18[rating];
     var addAmt = extraKids * addPer;
     total += addAmt;
     bd.push({ label: extraKids + " additional child" + (extraKids > 1 ? "ren" : "") + " under 18", amt: addAmt });
@@ -4452,14 +4452,14 @@ function calcVAPay(rating, hasSpouse, depParents, childrenU18, childrenSchool, s
       schoolExtra = Math.max(0, childrenSchool - 1);
     }
     if (schoolExtra > 0) {
-      var addSchool = schoolExtra * VA_PAY_2026.addChildSchool[rating];
+      var addSchool = schoolExtra * VA_PAY_2027.addChildSchool[rating];
       total += addSchool;
       bd.push({ label: schoolExtra + " child" + (schoolExtra > 1 ? "ren" : "") + " over 18 in school", amt: addSchool });
     }
   }
   // Spouse Aid & Attendance
   if (spouseAA && hasSpouse) {
-    var aa = VA_PAY_2026.spouseAA[rating];
+    var aa = VA_PAY_2027.spouseAA[rating];
     total += aa;
     bd.push({ label: "Spouse Aid & Attendance", amt: aa });
   }
@@ -15847,7 +15847,7 @@ whatsNewUnseen && React.createElement("details", { style: { marginBottom: 12 } }
     }
   }, "INCOME OPTIONS TO CHECK"), [{
     name: "VA Disability Compensation",
-    desc: "Tax-free monthly payment based on service-connected conditions. File BDD at 180 days. 2026 rates run ~$180/mo (10%) to $3,900+/mo (100%) \u2014 see VA PAY tab.",
+    desc: "Tax-free monthly payment based on service-connected conditions. File BDD at 180 days. 2027 rates run ~$187/mo (10%) to $4,000+/mo (100%) \u2014 see VA PAY tab.",
     icon: "💰",
     color: C.greenBright
   }, {
@@ -20732,7 +20732,7 @@ whatsNewUnseen && React.createElement("details", { style: { marginBottom: 12 } }
       React.createElement("div", { style: { textAlign: "center", marginBottom: 16 } },
         React.createElement("div", { style: { fontSize: 11, color: C.gold, letterSpacing: 3, fontFamily: "'Oswald', sans-serif" } }, "VA DISABILITY"),
         React.createElement("div", { style: { fontSize: 22, fontWeight: 700, color: C.textPrimary, fontFamily: "'Oswald', sans-serif", marginTop: 4 } }, "PAY ESTIMATOR"),
-        React.createElement("div", { style: { fontSize: 11, color: C.inactive, marginTop: 6 } }, "2026 rates \u2022 2.8% COLA \u2022 Effective 1 DEC 2025"),
+        React.createElement("div", { style: { fontSize: 11, color: C.inactive, marginTop: 6 } }, "2027 rates \u2022 3.6% COLA \u2022 Effective 1 DEC 2026"),
         React.createElement("div", { style: { fontSize: 10, color: C.inactive, marginTop: 2, fontStyle: "italic" } }, "TAX-FREE compensation")
       ),
 
@@ -20799,7 +20799,7 @@ whatsNewUnseen && React.createElement("details", { style: { marginBottom: 12 } }
       // Source + CTA
       React.createElement("div", { style: { textAlign: "center", padding: "10px 0" } },
         React.createElement("a", { href: "https://www.va.gov/disability/compensation-rates/veteran-rates/", target: "_blank", rel: "noopener noreferrer", style: { fontSize: 11, color: C.greenBright, textDecoration: "underline" } }, "Official VA.gov Rate Tables \u2192"),
-        React.createElement("div", { style: { fontSize: 10, color: C.inactive, marginTop: 8, lineHeight: 1.5 } }, "Rates effective 1 DEC 2025 through 30 NOV 2026. This is an estimate \u2014 actual compensation determined by VA. Special Monthly Compensation (SMC) not included.")
+        React.createElement("div", { style: { fontSize: 10, color: C.inactive, marginTop: 8, lineHeight: 1.5 } }, "Rates effective 1 DEC 2026. This is an estimate \u2014 actual compensation determined by VA. Special Monthly Compensation (SMC) not included.")
       ),
 
       // Share

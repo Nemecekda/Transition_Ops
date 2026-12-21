@@ -54,7 +54,7 @@ DOES NOT: predict, estimate, or tell anyone what VA will award; file anything; k
 NEEDS INPUT: the individual rating percentages.
 
 VA PAY — [VA PAY]
-DOES: 2026 compensation context (2.8% COLA effective 1 DEC 2025, compensation is tax-free), the MyMoney Five money basics, and state-by-state treatment of military retirement pay.
+DOES: 2027 compensation context (3.6% COLA effective 1 DEC 2026, compensation is tax-free), the MyMoney Five money basics, and state-by-state treatment of military retirement pay.
 DOES NOT: compute any individual's payment amount.
 
 CRITICAL WINDOWS — [CRITICAL WINDOWS]
@@ -169,7 +169,7 @@ const CORPUS = `VERIFIED CORPUS (from Transition OPS; verified against 38 CFR / 
 
 [VA PAY]
 - SEPTEMBER 8, 2026 EXECUTIVE ORDER: Accelerating Access to Veterans' Benefits and Employment Opportunities. Directs agencies, within 30 days, to ensure records are shared immediately at discharge; within 120 days, to review and modify relevant IT contracts for interoperability; and within 180 days, to establish ongoing records-sharing systems, AI-assisted benefits tools and TAP/workforce updates. TAP/workforce connections are required to the maximum extent practicable and applicable; training enrollment is at the member's discretion. These agency deadlines start September 8, 2026, not the member's separation, and do not guarantee service launches. The order does not make benefits automatic or guarantee a job. The order alone does not establish that new tools are available. Implementation is subject to law and appropriations; the order creates no judicially enforceable right or benefit. Source: https://www.whitehouse.gov/presidential-actions/2026/09/accelerating-access-to-veterans-benefits-and-employment-opportunities/, sections 2-4; verified 8 SEP 2026. Use [VA PAY] for the Policy Intel clarification, [DD214] for records, [CRITICAL WINDOWS] for BDD, and [RESOURCES] for current TAP-office guidance. Never turn an agency deadline into a personal reminder or infer an individual record transfer, new eligibility, enrollment, or a benefit award.
-- 2026 VA disability compensation uses the 2.8% COLA effective 1 DEC 2025. Compensation is TAX-FREE.
+- 2027 VA disability compensation uses the 3.6% COLA effective 1 DEC 2026. Compensation is TAX-FREE.
 - Ratings combine using VA combined-ratings math (not simple addition). The app's VA MATH tool demonstrates this.
 - A proposed rating (e.g., from IDES) is NOT final — final rating letters can differ. Do not make financial commitments on a proposed rating.
 - State taxation of military retirement pay varies by state — the app carries current state-by-state treatment.
