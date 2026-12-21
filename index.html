@@ -3387,6 +3387,7 @@ const WHATS_NEW = [
   { v: "v55", date: "12 JUN 2026", note: "Policy Changes panel now links every tracked change to its primary source (Congress.gov, VA.gov, TRICARE.mil, the signed memo)." },
   { v: "v54", date: "12 JUN 2026", note: "Home screen rebuilt as a command console: mission clock, next action, reminders due, policy changes, and live SkillBridge intel." }
 ];
+const DIB_SKILLBRIDGE_NOTICE_URL = "https://www.skillbridge.mil/static/docs/SkillBridge_Website_Mil_Members_DIB_Notice_20260603.pdf";
 const DIB_DIRECTIVE_URL = "https://media.defense.gov/2026/Jun/03/2003943800/-1/-1/1/ENHANCING-WORKFORCE-DEVELOPMENT-THROUGH-THE-DEPARTMENT-OF-WAR-PROJECT-PATRIOT-PIPELINE.PDF";
 const POLICY_CHANGES = [
   { date: "12 NOV 2026", title: "TRICARE 2027: Prime and Select costs published", sum: "DoD published calendar year 2027 out-of-pocket costs for TRICARE Prime and TRICARE Select, effective 1 JAN 2027. TRICARE's Health Plan Costs page lists them. TRICARE Open Season for 2027 coverage: 9 NOV to 8 DEC 2026. Outside that window, TRICARE allows enrollment in, or a change to, a Prime option or Select only after a Qualifying Life Event. TRICARE lists the pharmacy copays shown in this app for calendar years 2026 and 2027.", src: "TRICARE Health Plan Costs; Federal Register 91 FR 72858", url: "https://www.tricare.mil/CompareCosts" },
@@ -19244,10 +19245,13 @@ whatsNewUnseen && React.createElement("details", { style: { marginBottom: 12 } }
           borderTop: "1px dashed " + C.border,
           marginTop: 4
         }
-      }, "Members approved before 31 MAR 2026 remain under previous policy. Coordinate with your unit Education & Training Office and your approval chain before applying.")
+      }, "Members approved before 31 MAR 2026 remain under previous policy. Coordinate with your unit Education & Training Office and your approval chain before applying. ",
+        React.createElement("strong", { style: { color: C.textPrimary } }, "Defense industrial base exception:"),
+        " DoW's SkillBridge notice makes opportunities marked with the DIB mission icon an exception to these rank caps, up to the full 180 days. Your command still approves the request and can disapprove it for critical readiness. ",
+        React.createElement("a", { id: "tops-skillbridge-dib-notice", href: DIB_SKILLBRIDGE_NOTICE_URL, target: "_blank", rel: "noopener noreferrer", style: { color: C.greenBright, textDecoration: "underline" } }, "Read the DIB notice (new tab)"))
     ), React.createElement("div", { style: { fontSize: 13, color: C.textSecondary, lineHeight: 1.6, marginBottom: 10 } },
       React.createElement("span", { style: { fontSize: 9, background: "rgba(139,184,60,0.15)", color: C.greenBright, padding: "1px 6px", borderRadius: 4, fontFamily: "'Oswald', sans-serif", letterSpacing: 1, marginRight: 6 } }, "DIB-CRITICAL"),
-      "= defense industrial base employer per the 3 JUN 2026 SecWar directive \u2014 the services are directed to approve SkillBridge requests supporting these, denying only for readiness. ",
+      "= defense industrial base employer per the 3 JUN 2026 SecWar directive \u2014 the services are directed to approve SkillBridge requests supporting these, denying only for readiness. The rank-cap exception, up to the full 180 days, covers opportunities marked with the DIB mission icon on DoW's SkillBridge Locations page; confirm the icon there before you apply. ",
       React.createElement("a", { href: DIB_DIRECTIVE_URL, target: "_blank", rel: "noopener noreferrer", style: { color: C.greenBright, textDecoration: "none" } }, "Read the directive \u2192")
     ), topsSkillbridgeFeedIsStale() ? React.createElement("div", { id: "tops-skillbridge-feed-age", role: "note", style: { margin: "0 0 14px", padding: "10px 12px", border: "1px solid " + C.border, borderRadius: 8 } },
       React.createElement("p", { id: "tops-skillbridge-feed-age-note", style: { margin: "0 0 6px", fontSize: 14, lineHeight: 1.5, color: C.textPrimary } }, "The newest batch below covers " + (SKILLBRIDGE_FEED[0] ? SKILLBRIDGE_FEED[0].week : "an earlier period") + ", and openings change. Confirm any listing on the official SkillBridge list before you plan around it."),
