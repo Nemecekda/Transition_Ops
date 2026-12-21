@@ -4041,3 +4041,26 @@ A2 act: "If you are retiring, start TAP preseparation counseling with your insta
 A3 surface(s): Critical Windows, TAP entry.   token: NONE   sweep trigger: NONE
 A4 cost: A CLOSED WINDOW. A retiree who waits for the 12-month mark loses up to a year of transition preparation.
 EXPIRES: NONE
+
+## V-2026-12-21-SUMMIT-RESOURCES - Veteran Bridge Summit follow-through: three organizations and a SkillBridge checklist (verified 21 December 2026)
+
+**Status:** CONFIRMED for the listed organizations. Staged for Dean's approval on branch `claude/loop-32-summit-resources-20261221`, stacked on cycle 31.
+
+**Lead:** the Veteran Bridge Summit, West Point, 14 December 2026 (AI-generated transcript, a tip only). s2-vetting assessed four organizations at Tier 1 on 21 December: Waypoint Vets and Soldiers' Angels APPROVE WITH CONDITIONS (IRS search), Freedom Haulers APPROVE WITH CONDITIONS (information only), Troops Into Transportation HOLD.
+
+**Sources, read 21 December 2026 between about 23:55 and 00:10 UTC at Tier 2 (orchestrator browser, Dean's Chrome session). No CAPTCHA.**
+- https://waypointvets.org/veteran-signup/ . All-inclusive from arrival (lodging, transport, meals, activities, guides, gear); airfare or fuel to the trip not covered; DD-214 used to verify an honorable discharge; age 18 and over.
+- https://soldiersangels.org/how-we-help/ . Monthly food distributions for low-income service members, Guard, Reserve and veterans of all generations, in ten listed cities; holiday support for military and veteran families; deployed support; caregiver support; virtual baby showers; register for support.
+- https://www.fmcsa.dot.gov/newsroom/freedom-haulers . Freedom Haulers connects veterans with trucking careers, training resources and pathways to good-paying jobs.
+- https://apps.irs.gov/app/eos/ . EIN 83-4535965, Waypoint Vets, Goodlettsville, Tennessee, in Pub 78 data. EIN 20-0583415, Soldiers Angels, San Antonio, Texas, in Pub 78 data.
+
+**Held:** Troops Into Transportation. Its SkillBridge listing could not be confirmed on DoW's locations page, and the GI Bill charge for the course is unresolved (an Army installation sheet suggests about four months of entitlement; the school says a small part). Outreach questions are in the vetting report.
+
+**SkillBridge checklist:** the four questions come from the summit's employer panel (DHL Supply Chain, Ascension, a CDL school, a third-party SkillBridge provider): pay range after the internship, job location, start dates against the command-approved window, and disqualifiers before the start. They are practice advice and contain no policy claim. Command approval is stated in V-2026-12-21-SKILLBRIDGE-DIB-RANK-EXCEPTION.
+
+IMPACT: SHIP - ACT | A2/A3 | orchestrator, Tier 2 | 2026-12-21 | revisit NONE
+A1 population: ALREADY SEPARATED veterans for Waypoint Vets and Freedom Haulers; SEPARATING, GUARD/RESERVE, SPOUSE/FAMILY and ALREADY SEPARATED for Soldiers' Angels by program.   band: Post-Separation for the retreats; condition-triggered otherwise.   excluded: This does not apply to food distributions outside the cities Soldiers' Angels lists.   timing: ACT AVAILABLE NOW
+A2 act: "Apply to a Waypoint Vets retreat with your DD-214, register for Soldiers' Angels support where it operates, or start a trucking career search from FMCSA's Freedom Haulers page."
+A3 surface(s): Resource directory: FREE EVENTS & TICKETS, new FOOD & FAMILY SUPPORT, EMPLOYMENT & TRANSITION; SkillBridge section checklist.   token: NONE   sweep trigger: NONE
+A4 cost: MONEY for food assistance; no source states a figure.
+EXPIRES: NONE

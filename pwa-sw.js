@@ -1,4 +1,4 @@
-const CACHE_NAME = "transition-ops-v387";
+const CACHE_NAME = "transition-ops-v389";
 const CACHE_PREFIX = "transition-ops-v";
 const NETWORK_TIMEOUT_MS = 3500;
 

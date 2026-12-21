@@ -674,8 +674,8 @@ check(occurrences(index, 'url: "https://www.militaryonesource.mil/resources/netw
 check(occurrences(verificationLog, "## V-2026-11-17-SPOUSEWORKS-SCHOLARSHIP ") === 1, "the SpouseWorks Scholarship correction carries one verification record");
 
 // V-2026-11-17-FREE-EVENT-TICKETS: three vetted programs in a new directory category; the four on hold stay out.
-check(occurrences(index, 'events:           { label: "FREE EVENTS & TICKETS",') === 1 && occurrences(index, 'category: "events"') === 4,
-  "the directory has a FREE EVENTS & TICKETS category with exactly four entries");
+check(occurrences(index, 'events:           { label: "FREE EVENTS & TICKETS",') === 1 && occurrences(index, 'category: "events"') === 5,
+  "the directory has a FREE EVENTS & TICKETS category with exactly five entries (Waypoint Vets added 21 DEC 2026)");
 check(occurrences(index, '{ id: "vet-tix", name: "Vet Tix (Veteran Tickets Foundation)", url: "https://www.vettix.org/signup_start.php", category: "events", cost: "conditional",') === 1 && index.includes("check Vet Tix for its verification steps and any delivery fee."),
   "Vet Tix links its sign-up page and sends members to Vet Tix for verification steps and any fee");
 check(occurrences(index, '{ id: "uso-tickets", name: "USO Tickets for Troops (local USO centers)", url: "https://www.uso.org/locations", category: "events", cost: "free", eligibility: ["active","guard_reserve","spouse"],') === 1,
@@ -724,5 +724,15 @@ check(occurrences(index, 'const DIB_SKILLBRIDGE_NOTICE_URL = "https://www.skillb
 check(occurrences(index, 'shortDesc:"Federally mandated. Retiring: start as soon as possible in the 24 months before your retirement date. Separating: start no later than 365 days out (T-365). ') === 1 &&
   occurrences(verificationLog, "## V-2026-12-21-RETIREE-TAP-24-MONTHS ") === 1,
   "the TAP window states the statutory start for retirees and for other separations");
+
+// V-2026-12-21-SUMMIT-RESOURCES: three vetted organizations and the SkillBridge commit checklist.
+check(occurrences(index, '  support:          { label: "FOOD & FAMILY SUPPORT",') === 1 && occurrences(index, 'category: "support"') === 1 &&
+  occurrences(index, '{ id: "waypoint-vets", name: "Waypoint Vets: outdoor retreats for veterans", url: "https://waypointvets.org/veteran-signup/", category: "events", cost: "conditional",') === 1 && index.includes("you pay your own airfare or fuel to the trip.") &&
+  occurrences(index, '{ id: "soldiers-angels", name: "Soldiers\' Angels: food, holiday and family support", url: "https://soldiersangels.org/how-we-help/", category: "support",') === 1 &&
+  occurrences(index, '{ id: "freedom-haulers", name: "Freedom Haulers (U.S. DOT): trucking careers for veterans", url: "https://www.fmcsa.dot.gov/newsroom/freedom-haulers", category: "employment",') === 1 &&
+  !/Troops Into Transportation|Troops in Transportation/i.test(index),
+  "the summit organizations are listed with their stated limits, and the held CDL program is not");
+check(occurrences(index, 'id: "tops-skillbridge-commit-check"') === 1 && occurrences(index, '"BEFORE YOU COMMIT TO A SKILLBRIDGE"') === 1 && occurrences(verificationLog, "## V-2026-12-21-SUMMIT-RESOURCES ") === 1,
+  "the SkillBridge section carries the four-question commit checklist and one record");
 
 console.log("Policy content regression: PASS (" + checks + " assertions; " + vectorCount + " parity vectors)");
