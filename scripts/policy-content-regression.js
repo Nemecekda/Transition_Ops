@@ -712,4 +712,12 @@ check(occurrences(index, 'React.createElement("div", { id: "tops-tap-online-cour
   occurrences(index, 'href: "https://tapevents.mil/courses", target: "_blank"') === 1 && occurrences(verificationLog, "## V-2026-12-21-TAP-ONLINE-COURSES ") === 1,
   "Transition assistance programs links each DoD TAP online course in a new tab, with one verification record");
 
+// V-2026-12-21-SKILLBRIDGE-DIB-RANK-EXCEPTION: DIB-icon opportunities are an exception to service rank caps.
+check(occurrences(index, 'const DIB_SKILLBRIDGE_NOTICE_URL = "https://www.skillbridge.mil/static/docs/SkillBridge_Website_Mil_Members_DIB_Notice_20260603.pdf";') === 1 &&
+  occurrences(index, 'id: "tops-skillbridge-dib-notice", href: DIB_SKILLBRIDGE_NOTICE_URL, target: "_blank", rel: "noopener noreferrer"') === 1 &&
+  index.includes("makes opportunities marked with the DIB mission icon an exception to these rank caps, up to the full 180 days. Your command still approves the request and can disapprove it for critical readiness.") &&
+  index.includes("covers opportunities marked with the DIB mission icon on DoW's SkillBridge Locations page; confirm the icon there before you apply.") &&
+  occurrences(verificationLog, "## V-2026-12-21-SKILLBRIDGE-DIB-RANK-EXCEPTION ") === 1,
+  "the rank caps card and DIB legend state the DIB-icon exception, keep command approval, and link DoW's notice");
+
 console.log("Policy content regression: PASS (" + checks + " assertions; " + vectorCount + " parity vectors)");

@@ -3994,3 +3994,31 @@ A2 act: "Open DoD's TAP online courses at tapevents.mil/courses and ask your TAP
 A3 surface(s): Resources, Transition assistance programs.   token: NONE   sweep trigger: NONE
 A4 cost: NOTHING attributable in dollars; the cost is time lost to an unprepared TAP.
 EXPIRES: NONE
+
+## V-2026-12-21-SKILLBRIDGE-DIB-RANK-EXCEPTION - SkillBridge DIB opportunities are an exception to service rank caps (verified 21 December 2026)
+
+**Status:** CONFIRMED. Staged for Dean's approval on branch `claude/loop-30-skillbridge-dib-exception-20261221`, stacked on cycle 29.
+
+**Lead:** Dr. Neves of DoW's Military-Civilian Transition Office at the Veteran Bridge Summit, West Point, 14 December 2026 (AI-generated transcript, a tip only). The app's Air Force and Space Force rank caps card did not mention the exception, so a senior member could rule themselves out of a DIB internship.
+
+**Claims:**
+1. DoW's SkillBridge notice for military members states that, under Project Patriot Pipeline, members in their last 180 days who request SkillBridge within the DIB will be approved by the Military Departments, as an exception to policy to service-specific rank restrictions.
+2. The same notice says opportunities with the DIB mission icon are designated critical and meet that exception for participation up to the 180-day maximum, and tells members to filter by DIB on the SkillBridge Locations page.
+3. The 3 June 2026 memorandum says the Military Departments should disapprove such requests only where approval would affect critical readiness and operational needs.
+4. SkillBridge's military members page says the unit commander must authorize participation.
+
+**Sources:**
+- https://www.skillbridge.mil/static/docs/SkillBridge_Website_Mil_Members_DIB_Notice_20260603.pdf . Read 21 December 2026 about 23:40 UTC at Tier 2 (browser PDF viewer, Dean's Chrome session); WebFetch was refused by robots rules. Claims 1 and 2.
+- https://www.dcpas.osd.mil/sites/default/files/2026-07/DoW%20Project%20Patriot%20Pipeline%20%28SW%20Signed%29%20%283%20Jun%2026%29.pdf . Read 21 December 2026 at Tier 1. Claim 3.
+- https://www.skillbridge.mil/militarymembers . Read 21 December 2026 at Tier 2. Claim 4.
+
+**Not carried:** the summit's statement that the Coast Guard has no rank restrictions. COMDTINST 1040.7 (Feb 2022, project file) allows up to 180 days with command approval, but it was not checked for later changes, and the app does not state a Coast Guard rule.
+
+**Distinction kept in the copy:** the app's own DIB-CRITICAL tag on careers and the feed is an app label. The exception attaches to DoW's DIB mission icon, so the copy tells members to confirm the icon on the SkillBridge Locations page.
+
+IMPACT: SHIP - ACT | A1/A4 | orchestrator, Tier 2 | 2026-12-21 | revisit NONE
+A1 population: SEPARATING (active component) members of any service in their last 180 days, most affected at senior ranks with shorter caps.   band: 6 Months Out.   excluded: This does not apply to opportunities without the DIB mission icon, which keep each service's rank caps.   timing: ACT AVAILABLE NOW
+A2 act: "If a SkillBridge opportunity shows the DIB mission icon on DoW's SkillBridge Locations page, request it through your command for up to the full 180 days as an exception to your service's rank caps."
+A3 surface(s): SkillBridge feed DIB legend; Air Force and Space Force rank caps card.   token: NONE   sweep trigger: NONE
+A4 cost: A LOST OR FORECLOSED ELECTION. A member who reads only the rank caps may not request the longer DIB internship.
+EXPIRES: NONE
