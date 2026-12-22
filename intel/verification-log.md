@@ -4044,6 +4044,8 @@ EXPIRES: NONE
 
 **Addendum, 22 December 2026:** A3 surface widened to the deadline calendar file (`topsDeadlineICS`), event 13 at T-730, branch `claude/loop-33-retiree-tap-calendar-20261222`. Copy compresses the A2 sentence above and adds the A1c exclusion for separating members. No new claim, no new source.
 
+**Addendum 2, 22 December 2026:** new member status `retiring` ("Active duty, retiring"), branch `claude/loop-34-retiring-status-20261222`. For that status only, Critical Windows opens the TAP window at T-730 instead of T-540. Status choice copy compresses the A2 sentence. Same claim, same source.
+
 ## V-2026-12-21-SUMMIT-RESOURCES - Veteran Bridge Summit follow-through: three organizations and a SkillBridge checklist (verified 21 December 2026)
 
 **Status:** CONFIRMED for the listed organizations. Staged for Dean's approval on branch `claude/loop-32-summit-resources-20261221`, stacked on cycle 31.
