@@ -3825,7 +3825,7 @@ function topsReminderDateValid(dateStr) {
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === dateStr;
 }
 function topsReminderContext(dateStr, profile) {
-  return ["active", "separated", "retired"].includes(profile) && topsReminderDateValid(dateStr);
+  return ["active", "retiring", "separated", "retired"].includes(profile) && topsReminderDateValid(dateStr);
 }
 function topsMemberDueReminders(dateStr, profile, completed) {
   return topsReminderContext(dateStr, profile) ? dueRungs(dateStr, completed) : [];
@@ -4194,6 +4194,9 @@ function filterCriticalWindows(userStatus) {
   }
   if (userStatus === "guard") {
     list = list.filter(function(w){ return w.id !== "skillbridge"; });
+  }
+  if (userStatus === "retiring") {
+    list = list.map(function(w){ return w.id === "tap" ? Object.assign({}, w, { startDay: -730 }) : w; });
   }
   return list;
 }
@@ -7193,7 +7196,7 @@ function ReminderProgress(props) {
 }
 
 // Existing service categories customize navigation, not benefit eligibility.
-const TOPS_SERVICE_PROFILES = [["active", "Active duty"], ["guard", "Guard / Reserve"], ["separated", "Already separated"], ["retired", "Retired"], ["spouse", "Military spouse"]];
+const TOPS_SERVICE_PROFILES = [["active", "Active duty"], ["retiring", "Active duty, retiring"], ["guard", "Guard / Reserve"], ["separated", "Already separated"], ["retired", "Retired"], ["spouse", "Military spouse"]];
 // Shared destinations keep Home, search and page orientation consistent.
 const TOPS_TOOL_CHOICES = [
   { id: "pathway", group: "Work and skills", icon: "target", title: "Career", description: "Explore roles, business ownership, your plan or resume", keywords: "career guide job skills worksheet business ownership entrepreneur operation ownership milwaukee wisconsin succession Dan Carey" },
@@ -8552,7 +8555,7 @@ function topsIsStateHelpURL(href) {
 function topsReadStateHelpURL(href) {
   try { var q = new URL(href).searchParams; if (!topsIsStateHelpURL(href) || ["area", "situation", "need"].some(function(key) { return q.getAll(key).length > 1; })) return topsStateHelpContext(null); var area = q.get("area") || "national"; if (area === "national" && topsStateStartFromURL(href) === "WI") area = "wi"; return topsStateHelpContext({ area: area, situation: q.get("situation") || "browse", need: q.get("need") || "start" }); } catch (error) { return topsStateHelpContext(null); }
 }
-function topsStateHelpDefault(profile) { return { area: "national", situation: { active: "active", separated: "veteran", retired: "veteran", guard: "serving", spouse: "family" }[profile] || "browse", need: "start" }; }
+function topsStateHelpDefault(profile) { return { area: "national", situation: { active: "active", retiring: "active", separated: "veteran", retired: "veteran", guard: "serving", spouse: "family" }[profile] || "browse", need: "start" }; }
 function topsStateHelpItems(context) {
   var c = topsStateHelpContext(context), need = c.need === "start" ? ["serving", "guard", "reserve", "orders", "family"].includes(c.situation) ? "service" : "benefits" : c.need;
   return TOPS_STATE_HELP_RECORDS.filter(function(item) { return item.area === c.area && (item.need === need || item.needs && item.needs.includes(need)) && (!item.situations || item.situations.includes(c.situation)); }).sort(function(a, b) { var rank = function(item) { return c.situation === "orders" && item.verification === "WI-20261016-USERRA" || c.situation === "guard" && item.id === "WI-20261016-04" ? -1 : 0; }; return rank(a) - rank(b); });
@@ -10255,7 +10258,7 @@ function MemberPlanningLoop(props) {
     ["direction", "Direction", TOPS_GUIDE_PATHS[g.pathway]],
     ["target", "Role or field", g.targetRole], ["goal", "Goal", g.goal],
     ["step", "Current step", topsActionMatches(a, g) && a.text ? a.text + (a.done ? " (marked done)" : " (unfinished)") : ""],
-    ["service", "Service path", { active: "Active duty", separated: "Veteran", retired: "Retired", guard: "Guard or Reserve", spouse: "Military spouse" }[props.profile]],
+    ["service", "Service path", { active: "Active duty", retiring: "Active duty, retiring", separated: "Veteran", retired: "Retired", guard: "Guard or Reserve", spouse: "Military spouse" }[props.profile]],
     ["blocker", "What I need help with", { direction: "Choosing a direction", skills: "Skills or experience", time: "Limited time", person: "Finding a person who can help", service: "Balancing civilian work and ongoing service" }[blocker]]
   ].filter(function(row) { return !!row[2]; });
   var helpDraft = "Help me choose one practical next action. Ask a clarifying question if needed. Treat my details as unverified; do not infer benefits eligibility.\n" + helpFacts.filter(function(row) { return share[row[0]]; }).map(function(row) { return row[1] + ": " + row[2]; }).join("\n");
@@ -12639,7 +12642,7 @@ function App() {
           React.createElement("h2", { id: "tops-onboard-status-heading", tabIndex: -1, style: { fontFamily: "'Oswald', sans-serif", fontSize: 22, fontWeight: 700, color: (C.isLight ? C.textBody : "#d4cbb3"), letterSpacing: 2, margin: "0 0 8px" } }, "WHAT'S YOUR STATUS?"),
           homeSetupReturn.current && React.createElement("button", { id: "tops-home-setup-back", type: "button", onClick: returnHomeSetup, style: { minHeight: 44, alignSelf: "flex-start", padding: "10px 14px", marginBottom: 16, border: "1px solid " + C.border, borderRadius: 8, background: C.bgCard, color: C.textPrimary, font: "inherit", cursor: "pointer" } }, "Back to Home"),
           React.createElement("div", { style: { fontSize: 13, color: (C.isLight ? C.textSecondary : "#b5ab8c"), marginBottom: 32, lineHeight: 1.5 } }, "This helps us surface the right tools and timelines for your situation."),
-          [{id:"active",label:"ACTIVE DUTY",desc:"Currently serving, planning transition",icon:"\uD83C\uDF96\uFE0F"},{id:"guard",label:"GUARD / RESERVE",desc:"Balance service, civilian work, and your next career move",icon:"\u2694\uFE0F"},{id:"separated",label:"ALREADY SEPARATED",desc:"Explore a career change or navigate life after service",icon:"\uD83C\uDFE0"},{id:"retired",label:"RETIRED",desc:"Plan your next career or manage life after military retirement",icon:"\u2B50"},{id:"spouse",label:"MILITARY SPOUSE",desc:"Pursue your own career goals or support a service member",icon:"\uD83D\uDC9C"}].map(function(s) {
+          [{id:"active",label:"ACTIVE DUTY",desc:"Currently serving, planning transition",icon:"\uD83C\uDF96\uFE0F"},{id:"retiring",label:"ACTIVE DUTY, RETIRING",desc:"Retiring from active duty. TAP can start up to 24 months before your retirement date",icon:"\uD83C\uDF96\uFE0F"},{id:"guard",label:"GUARD / RESERVE",desc:"Balance service, civilian work, and your next career move",icon:"\u2694\uFE0F"},{id:"separated",label:"ALREADY SEPARATED",desc:"Explore a career change or navigate life after service",icon:"\uD83C\uDFE0"},{id:"retired",label:"RETIRED",desc:"Plan your next career or manage life after military retirement",icon:"\u2B50"},{id:"spouse",label:"MILITARY SPOUSE",desc:"Pursue your own career goals or support a service member",icon:"\uD83D\uDC9C"}].map(function(s) {
             var isActive = onboardData.status === s.id;
             return React.createElement("button", { key: s.id, "aria-pressed": isActive, onClick: function() { setOnboardData(function(p) { return Object.assign({}, p, {status: s.id}); }); }, style: { display: "flex", alignItems: "center", gap: 14, padding: "16px", background: isActive ? "rgba(74,93,35,0.2)" : (C.isLight ? C.bgCard : "#161B11"), border: isActive ? (C.isLight ? "2px solid " + C.green : "2px solid #4A5D23") : (C.isLight ? "1px solid " + C.border : "1px solid #222A19"), borderRadius: 12, marginBottom: 10, cursor: "pointer", width: "100%", textAlign: "left" } },
               React.createElement("span", { style: { fontSize: 24 } }, s.icon),
