@@ -7,7 +7,7 @@ const source = fs.readFileSync(require("node:path").join(__dirname, "../index.ht
 const code = source.slice(source.indexOf("function topsCalendarText("), source.indexOf("function TIcon("));
 const api = vm.runInNewContext(code + ";({build:topsDeadlineICS,text:topsCalendarText,fold:topsCalendarFold,download:downloadDeadlineICS})", { Blob });
 const stamp = new Date("2026-10-04T12:34:56Z");
-const offsets = [-365,-180,-90,-30,0,90,120,180,200,240,180,420];
+const offsets = [-365,-180,-90,-30,0,90,120,180,200,240,180,420,-730];
 for (const date of ["2026-10-04", "2028-02-29", "2027-12-31", "2026-03-08", "2026-11-01"]) {
   const ics = api.build(date, stamp);
   assert.ok(ics.endsWith("END:VCALENDAR\r\n"));
@@ -15,8 +15,8 @@ for (const date of ["2026-10-04", "2028-02-29", "2027-12-31", "2026-03-08", "202
   for (const line of ics.split("\r\n")) assert.ok(Buffer.byteLength(line, "utf8") <= 75);
   const unfolded = ics.replace(/\r\n[ \t]/g, "");
   const events = unfolded.split("BEGIN:VEVENT\r\n").slice(1);
-  assert.equal(events.length, 12);
-  assert.equal(new Set([...unfolded.matchAll(/^UID:(.*)$/gm)].map(m=>m[1])).size, 12);
+  assert.equal(events.length, 13);
+  assert.equal(new Set([...unfolded.matchAll(/^UID:(.*)$/gm)].map(m=>m[1])).size, 13);
   events.forEach((event, i) => {
     const expected = new Date(date + "T00:00:00Z"); expected.setUTCDate(expected.getUTCDate() + offsets[i]);
     assert.ok(event.includes("DTSTART;VALUE=DATE:" + expected.toISOString().slice(0,10).replace(/-/g,"")));
@@ -53,6 +53,11 @@ assert.match(vgliReview,/not the application deadline or proof of coverage/);
 assert.match(vgliReview,/Guard and Reserve members should confirm/);
 assert.match(vgliReview,/800-419-1473/);
 assert.doesNotMatch(vgliReview,/485|486|permanently ineligible/i);
+const retireeTap = reference.replace(/\r\n /g, "").split("BEGIN:VEVENT").find(event=>event.includes("Retiring? TAP can start now"));
+assert.match(retireeTap,/DTSTART;VALUE=DATE:20241004/);
+assert.match(retireeTap,/24 months before your retirement date/);
+assert.match(retireeTap,/does not apply to members who are separating/);
+assert.match(retireeTap,/UID:tops-2026-10-04-12@transitionops.org/);
 for (const zone of ["Pacific/Kiritimati", "Pacific/Pago_Pago", "America/Chicago", "UTC"]) {
   const result = cp.execFileSync(process.execPath, ["-e", code + ';process.stdout.write(topsDeadlineICS("2026-10-04",new Date("2026-10-04T12:34:56Z")))'], { env: {...process.env,TZ:zone}, encoding:"utf8" });
   assert.equal(result, reference, zone + " preserves calendar dates");
@@ -63,4 +68,4 @@ vm.runInNewContext(code,sandbox);
 assert.equal(sandbox.downloadDeadlineICS("2026-10-04",()=>tracks++),true);
 assert.equal(clicks,1);assert.equal(tracks,1);assert.equal(blob.type,"text/calendar;charset=utf-8");
 assert.equal(sandbox.downloadDeadlineICS("bad",()=>tracks++),false);assert.equal(clicks,1);assert.equal(tracks,1);
-console.log("CALENDAR EXPORT PASS: 12 events / 24 alarms; stable UIDs, qualified VGLI planning check, CRLF, UTF-8 folding, escaping, leap/DST dates, four timezones, invalid-input rejection and download path. Client import and notification delivery remain untested.");
+console.log("CALENDAR EXPORT PASS: 13 events / 26 alarms; stable UIDs, retiree T-730 TAP event, qualified VGLI planning check, CRLF, UTF-8 folding, escaping, leap/DST dates, four timezones, invalid-input rejection and download path. Client import and notification delivery remain untested.");

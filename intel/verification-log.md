@@ -4042,6 +4042,8 @@ A3 surface(s): Critical Windows, TAP entry.   token: NONE   sweep trigger: NONE
 A4 cost: A CLOSED WINDOW. A retiree who waits for the 12-month mark loses up to a year of transition preparation.
 EXPIRES: NONE
 
+**Addendum, 22 December 2026:** A3 surface widened to the deadline calendar file (`topsDeadlineICS`), event 13 at T-730, branch `claude/loop-33-retiree-tap-calendar-20261222`. Copy compresses the A2 sentence above and adds the A1c exclusion for separating members. No new claim, no new source.
+
 ## V-2026-12-21-SUMMIT-RESOURCES - Veteran Bridge Summit follow-through: three organizations and a SkillBridge checklist (verified 21 December 2026)
 
 **Status:** CONFIRMED for the listed organizations. Staged for Dean's approval on branch `claude/loop-32-summit-resources-20261221`, stacked on cycle 31.
