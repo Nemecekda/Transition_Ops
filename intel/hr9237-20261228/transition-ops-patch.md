@@ -1,6 +1,6 @@
 # Transition Ops exact draft patch
-DRAFT ONLY. Base: Nemecekda/Transition_Ops `46ea3559ff2e57542f1010c6f52bc9567777e52d`.
-This Markdown stages two content changes. It does not change runtime files, deploy or authorize a merge. Apply to a fresh branch only after source refresh and exact-base reconciliation. Dean's current instruction authorizes preparing these drafts.
+APPLIED ON DRAFT BRANCH, December 28, 2026. Base: Nemecekda/Transition_Ops `46ea3559ff2e57542f1010c6f52bc9567777e52d`.
+Dean authorized applying these two verified content changes and running the full tests while keeping payment changes on hold. The exact patch below is retained as the implementation record; see [validation evidence](VALIDATION.md). No main merge or production release is authorized by this document.
 
 ## Edit TO-TC-01: replace stale policy row
 Target: index.html, original line 3403. Expected old row count: 1. Expected new row count after application: 1; old row: 0. The obsolete row mixed H.R. 9237 with other bills. Remove that mixed snapshot rather than labeling those other bills signed; their current status requires a separate refresh.

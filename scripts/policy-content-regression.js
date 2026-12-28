@@ -735,4 +735,29 @@ check(occurrences(index, '  support:          { label: "FOOD & FAMILY SUPPORT",'
 check(occurrences(index, 'id: "tops-skillbridge-commit-check"') === 1 && occurrences(index, '"BEFORE YOU COMMIT TO A SKILLBRIDGE"') === 1 && occurrences(verificationLog, "## V-2026-12-21-SUMMIT-RESOURCES ") === 1,
   "the SkillBridge section carries the four-question commit checklist and one record");
 
+// TC-20261228: signed status is distinct from benefit/payment implementation.
+const policyMatch = index.match(/const POLICY_CHANGES = (\[[\s\S]*?\n\]);/);
+check(Boolean(policyMatch), "policy card data is extractable");
+const policyCards = vm.runInNewContext(policyMatch[1]);
+const veteransActCards = policyCards.filter((card) => /H\.R\.\s*9237/.test(card.sum));
+check(veteransActCards.length === 1, "one H.R. 9237 policy card");
+const veteransAct = veteransActCards[0];
+check(veteransAct.date === "28 DEC 2026" && /was signed December 28, 2026/.test(veteransAct.sum),
+  "H.R. 9237 card reports the independently verified signing date");
+check(!/PENDING|NOT LAW YET|Pulled from the House floor/i.test(JSON.stringify(veteransAct)),
+  "H.R. 9237 no longer displays the superseded pending snapshot");
+check(veteransAct.url === "https://www.congress.gov/bill/119th-congress/house-bill/9237",
+  "H.R. 9237 card links directly to the official bill record");
+check(/does not establish your first payment date/.test(veteransAct.sum) && !/\$|\d+%/.test(veteransAct.sum),
+  "status card does not promise payments or activate a rate");
+const statusPassage = navigator.split("\n").filter((line) => line.startsWith("[RESOURCES] Legislative status verified"));
+check(statusPassage.length === 1 && /was signed December 28, 2026/.test(statusPassage[0]),
+  "Navigator has one consistent signing-status passage under an existing token");
+check(statusPassage[0].includes(veteransAct.url) && /Do not estimate new-law payments/.test(statusPassage[0]) &&
+  /not individual eligibility or a first payment date/.test(statusPassage[0]),
+  "Navigator retains official-source and payment/eligibility boundaries");
+check(occurrences(verificationLog, "## TC-20261228-00:") === 1 && occurrences(verificationLog, "## TC-20261228-207:") === 1 &&
+  verificationLog.includes("payment implementation HELD"),
+  "signing verification and payment hold retain distinct records");
+
 console.log("Policy content regression: PASS (" + checks + " assertions; " + vectorCount + " parity vectors)");

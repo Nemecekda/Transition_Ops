@@ -1,0 +1,4 @@
+PASS policy card, source, payment caveat and layout at 320px
+PASS policy card, source, payment caveat and layout at 375px
+PASS policy card, source, payment caveat and layout at 1280px
+PASS local policy browser check; external requests blocked; no provider calls
