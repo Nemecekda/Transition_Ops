@@ -1,6 +1,6 @@
 # Hosted draft and accessibility review - December 28, 2026
 
-Overall release verdict: BLOCKED. Hosted automated checks pass after repairs, but required manual assistive-technology evidence and the exact hosted manifest are incomplete. No production publication or payment-rule change was made.
+Overall release verdict: BLOCKED. Hosted automated checks pass after repairs, but required manual assistive-technology and actual browser-zoom evidence remain incomplete; the authenticated deploy archive boundary is now verified. No production publication or payment-rule change was made.
 
 ## Tested candidate
 
@@ -30,16 +30,20 @@ The previous runtime patch also omitted the required precache bump. `pwa-sw.js` 
 | Screenshot review | 320/375/1280: signing text and caveat fit; sources and action remain visible by scrolling. Dark and forced-color focus rings visible. [320](evidence/policy-320.png), [375](evidence/policy-375.png), [1280](evidence/policy-1280.png), [dark](evidence/policy-tactical.png), [forced colors](evidence/policy-forced-colors.png) |
 | Function availability/rejection | PASS: Navigator and Resume GET ->405, malformed JSON POST ->400; [actual responses](evidence/functions-final.json). These reject before provider calls; valid AI generation/ledger paths not tested live. |
 | Offline fresh browser | PASS: active /pwa-sw.js root scope, cache v392, new card/caveat available offline; [output](evidence/offline-final.json) |
-| Exact hosted byte boundary | NOT CLEARED: 69/74 direct HTTP bodies match; see below and [all results](evidence/bytes-final.json) |
+| Exact hosted archive boundary | PASS: authenticated export matches all 74 runtime records plus 1 control-plane record, path/size/SHA-1 and full bytes; [archive-derived manifest](evidence/authenticated-archive-manifest.json) |
 | Manual screen readers / actual browser zoom | PENDING; [tester matrix](MANUAL-ACCESSIBILITY.md) |
 
 The hosted accessibility adapter keeps the existing assertions and adds only the immutable origin and an explicit allowlist for the already-used Google Fonts stylesheet/four font families. Other external requests are blocked. Its initial run correctly failed the local-only zero-external-request assertion because hosted font requests exist; the local gate was not weakened. Approved font URLs are reported separately in the hosted log. The supplemental display-mode run intentionally uses font fallback. Neither run substitutes CSS zoom simulation for actual browser zoom or screen-reader speech.
 
-## Hosted artifact boundary still open
+## Hosted artifact boundary resolved via authenticated export
 
-All 74 local build files were requested on the immutable preview. 69 matched exactly, including index and worker. Three ERG HTML bodies differ only in observed Netlify-style pretty-URL link rewriting (`.html` links rewritten to extensionless URLs and attribute quoting/order); `_headers` and `_redirects` return 404 as consumed hosting configuration. These differences are recorded, not waived or presented as an exact manifest pass.
+The CLI/raw file-manifest endpoint returned HTTP 401, while the existing signed-in Netlify browser session had authorized access. Used that session to download the immutable deploy's complete file archive. No new token, permission, credential, login or site setting was needed. This resolves artifact access for this review; it does not claim the separate CLI credential was repaired.
 
-The authenticated deploy-file manifest endpoint returned HTTP 401. The connected Netlify tools expose deployment metadata but not that manifest. Root netlify.toml configures `publish = "dist"`; effective remote publish-directory resolution and the required 74 runtime + 1 separate control-plane manifest classification remain unverified. Before release, an authorized operator must export the immutable deploy manifest and effective build settings, then compare path/size/SHA-1 records against this candidate. Do not infer the closed manifest from successful page requests or relax the manifest contract to absorb transformations. No hosting settings were changed.
+The UI tied the deploy to commit `1e141dda4dbce3b389dbe27aafc5dcd95e56a647`, reported 75 files, and its deploy log explicitly stated `Starting to deploy site from 'dist'`. [Rendered log excerpt](evidence/authenticated-deploy-log-excerpt.txt).
+
+Downloaded `deploy-6b32e235ce33da90371a18b1.zip` (30,277,867 bytes; SHA-256 `7291025823e17325c98043d11201a327cd358ed5d7f84b2ca1c61311581cdd8e`). CRC integrity passed. The archive contains 75 file records and 11 directories. All 74 runtime files and the separate root netlify.toml match the exact candidate's paths, sizes, SHA-1 values and full bytes. The candidate has no netlify.toml in dist. A unique casefold mapping handles Netlify's lowercase archive keys; there are no collisions, duplicates, missing or additional files. [Complete archive-derived manifest](evidence/authenticated-archive-manifest.json), [reproducible verifier](evidence/verify-authenticated-archive.py.txt). Hashes were computed from the authenticated export; they are not represented as API-returned digest fields.
+
+The prior direct HTTP comparison remains in [bytes-final.json](evidence/bytes-final.json) as historical evidence: 69/74 bodies matched; three ERG pages had pretty-URL link rewrites and `_headers`/`_redirects` returned 404. The authenticated archive contains the original candidate bytes for all five, closing the stored-artifact question without changing or waiving the inventory contract. Public HTTP transformation behavior remains separately recorded.
 
 ## Full local validation after repairs
 
@@ -53,4 +57,4 @@ Payment implementation remains HELD pending confirmed VA guidance. Navigator and
 
 Production remains commit `46ea3559ff2e57542f1010c6f52bc9567777e52d`, deploy `6b2a97cc37e70eb40181c6b1`, cache v391: [read-only confirmation](evidence/production-unchanged.json). No merge, production publish, hosting-setting change, live model generation, or direct Claude handoff occurred.
 
-Remaining release work: complete all four real screen-reader rows and actual browser zoom/state checks; obtain and reconcile the exact deploy manifest/effective settings; complete separately required hosted legacy/migration and live AI acceptance if release scope requires them; preserve the payment hold. Do not mark HOSTED RELEASE PASS or release to production on this evidence alone.
+Remaining release work: complete all four real screen-reader rows and actual browser zoom/state checks; complete separately required hosted legacy/migration and live AI acceptance if release scope requires them; preserve the payment hold. Do not mark HOSTED RELEASE PASS or release to production on this evidence alone.

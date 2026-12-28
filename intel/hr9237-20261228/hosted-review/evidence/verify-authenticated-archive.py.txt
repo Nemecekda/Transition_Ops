@@ -1,0 +1,28 @@
+from pathlib import Path,PurePosixPath
+import zipfile,hashlib,json,subprocess
+candidate='1e141dda4dbce3b389dbe27aafc5dcd95e56a647'
+archive=Path('/Users/deannemecek/Downloads/deploy-6b32e235ce33da90371a18b1.zip')
+expected={p.relative_to('dist').as_posix():p for p in Path('dist').rglob('*') if p.is_file()}
+assert len(expected)==74 and 'netlify.toml' not in expected
+expected['netlify.toml']=Path('netlify.toml')
+fold={}
+for route,p in expected.items():
+ assert route.casefold() not in fold
+ fold[route.casefold()]=route
+ data=subprocess.check_output(['git','show',candidate+':'+route])
+ assert data==p.read_bytes(),route+' local file does not match candidate'
+rows=[]
+with zipfile.ZipFile(archive) as z:
+ assert z.testzip() is None
+ members=[n for n in z.namelist() if not n.endswith('/')]
+ assert len(members)==len(set(members))==75
+ seen=set()
+ for n in members:
+  assert not n.startswith('/') and '..' not in PurePosixPath(n).parts
+  route=fold.get(n.casefold());assert route is not None and route not in seen,n
+  seen.add(route);data=z.read(n);local=expected[route].read_bytes();assert data==local,route
+  rows.append({'hosted_key':n,'candidate_route':'/'+route,'class':'control-plane' if route=='netlify.toml' else 'runtime','bytes':len(data),'sha1':hashlib.sha1(data).hexdigest(),'matches_candidate':True})
+ assert seen==set(expected)
+record={'verdict':'PASS - authenticated deploy archive boundary','method':'Archive exported from signed-in Netlify deploy UI; hashes computed from downloaded bytes, not claimed as API-returned hashes','candidate_commit':candidate,'candidate_tree':subprocess.check_output(['git','rev-parse',candidate+'^{tree}'],text=True).strip(),'deploy_id':'6b32e235ce33da90371a18b1','archive_name':archive.name,'archive_bytes':archive.stat().st_size,'archive_sha256':hashlib.sha256(archive.read_bytes()).hexdigest(),'runtime_records':74,'control_plane_records':1,'directory_records':11,'canonicalization':'Unique casefold mapping from each hosted archive key to one candidate route; no collisions, duplicate records, missing files or extra files','effective_publish_directory':'dist (confirmed in authenticated deploy log)','rows':sorted(rows,key=lambda r:r['candidate_route'])}
+base=Path('intel/hr9237-20261228/hosted-review/evidence');(base/'authenticated-archive-manifest.json').write_text(json.dumps(record,indent=2)+'\n')
+print('PASS candidate identity',candidate,record['candidate_tree']);print('PASS 74 runtime records + 1 control-plane record; every path, size and byte matches candidate');print('PASS collision-free one-to-one casefold mapping; 11 directory entries excluded');print('PASS archive SHA-256',record['archive_sha256']);print('PASS no netlify.toml in dist; root config matched candidate');print('No app, payment, credential or production changes')

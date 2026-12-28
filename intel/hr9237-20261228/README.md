@@ -14,4 +14,4 @@ The [shared legislative register and Claude handoff](https://github.com/Nemecekd
 
 ## Hosted follow-up
 
-[Hosted review and remaining checks](hosted-review/HOSTED-REVIEW.md): policy-dialog accessibility repaired, cache advanced to v392, full local suite and hosted automated matrix passed. Manual screen-reader/actual browser-zoom rows and the exact hosted manifest remain pending; release is BLOCKED. Payment hold and production remain unchanged.
+[Hosted review and remaining checks](hosted-review/HOSTED-REVIEW.md): policy-dialog accessibility repaired, cache advanced to v392, full local suite and hosted automated matrix passed. Authenticated deploy archive verified: all 75 stored files match the candidate and publish directory is confirmed as dist. Manual screen-reader/actual browser-zoom rows remain pending; release is BLOCKED. Payment hold and production remain unchanged.

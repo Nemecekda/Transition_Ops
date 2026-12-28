@@ -1,0 +1,617 @@
+{
+  "verdict": "PASS - authenticated deploy archive boundary",
+  "method": "Archive exported from signed-in Netlify deploy UI; hashes computed from downloaded bytes, not claimed as API-returned hashes",
+  "candidate_commit": "1e141dda4dbce3b389dbe27aafc5dcd95e56a647",
+  "candidate_tree": "eaec3db2502a55c1d49f8f23ee0792404bb58fe0",
+  "deploy_id": "6b32e235ce33da90371a18b1",
+  "archive_name": "deploy-6b32e235ce33da90371a18b1.zip",
+  "archive_bytes": 30277867,
+  "archive_sha256": "7291025823e17325c98043d11201a327cd358ed5d7f84b2ca1c61311581cdd8e",
+  "runtime_records": 74,
+  "control_plane_records": 1,
+  "directory_records": 11,
+  "canonicalization": "Unique casefold mapping from each hosted archive key to one candidate route; no collisions, duplicate records, missing files or extra files",
+  "effective_publish_directory": "dist (confirmed in authenticated deploy log)",
+  "rows": [
+    {
+      "hosted_key": "bingsiteauth.xml",
+      "candidate_route": "/BingSiteAuth.xml",
+      "class": "runtime",
+      "bytes": 85,
+      "sha1": "8afa0f0e7cb6f54a9ed3e2ee095c03c830ebef0a",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "onesignalsdkworker.js",
+      "candidate_route": "/OneSignalSDKWorker.js",
+      "class": "runtime",
+      "bytes": 76,
+      "sha1": "26fa40df48fafb1a2b86ad69e1f76b8d4c78da37",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "_headers",
+      "candidate_route": "/_headers",
+      "class": "runtime",
+      "bytes": 513,
+      "sha1": "7271e5d96a4bbabe8a47f6b43dcfafabb0521881",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "_redirects",
+      "candidate_route": "/_redirects",
+      "class": "runtime",
+      "bytes": 825,
+      "sha1": "e4143bec4eaaf3558d8bd2ada401c3ee56f802f8",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "art/journey/briefcase.webp",
+      "candidate_route": "/art/journey/briefcase.webp",
+      "class": "runtime",
+      "bytes": 4590,
+      "sha1": "70d815aa264ec579c9412afdbb8e24a77188c0f6",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "art/journey/calculator.webp",
+      "candidate_route": "/art/journey/calculator.webp",
+      "class": "runtime",
+      "bytes": 5204,
+      "sha1": "ec494658b96e17ead46ce1ec40ea5cb6486d0dcc",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "art/journey/calendar.webp",
+      "candidate_route": "/art/journey/calendar.webp",
+      "class": "runtime",
+      "bytes": 4204,
+      "sha1": "75321f5f746ee7c76f7a8b3f6340980ab7905bcf",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "art/journey/compass-base.webp",
+      "candidate_route": "/art/journey/compass-base.webp",
+      "class": "runtime",
+      "bytes": 8674,
+      "sha1": "e65c3781fb9ca7b22057e2d225a8096eb53f8c6b",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "art/journey/compass-needle.webp",
+      "candidate_route": "/art/journey/compass-needle.webp",
+      "class": "runtime",
+      "bytes": 2068,
+      "sha1": "fb8ffb36daf434ac0599226b709ef2b1f8216af4",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "art/journey/compass.webp",
+      "candidate_route": "/art/journey/compass.webp",
+      "class": "runtime",
+      "bytes": 5806,
+      "sha1": "28cfd1d3ede1c2cc3f5427e731feb5715e6d54b6",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "art/journey/documents.webp",
+      "candidate_route": "/art/journey/documents.webp",
+      "class": "runtime",
+      "bytes": 3990,
+      "sha1": "faa02f0dddbae882b391ed1bdeb170b0789328cc",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "art/journey/ets-bezel.webp",
+      "candidate_route": "/art/journey/ets-bezel.webp",
+      "class": "runtime",
+      "bytes": 25844,
+      "sha1": "38dd0f8cd6c608d604501615aeebd8e302cbc287",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "art/journey/journey-motion-desktop.mp4",
+      "candidate_route": "/art/journey/journey-motion-desktop.mp4",
+      "class": "runtime",
+      "bytes": 1054687,
+      "sha1": "ad0056c450ad0aac0ea004720b433099ee8d1e2b",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "art/journey/journey-motion-mobile.mp4",
+      "candidate_route": "/art/journey/journey-motion-mobile.mp4",
+      "class": "runtime",
+      "bytes": 392689,
+      "sha1": "a0a33329a36b07dbf03b71597aec2555d61e8578",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "art/journey/journey-wide.webp",
+      "candidate_route": "/art/journey/journey-wide.webp",
+      "class": "runtime",
+      "bytes": 79502,
+      "sha1": "037d5245ecf501a74c61b8e4e16399e1156371b7",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "art/journey/toolcase.webp",
+      "candidate_route": "/art/journey/toolcase.webp",
+      "class": "runtime",
+      "bytes": 4868,
+      "sha1": "63cf93f9c0b6bb5fcef8c118aed26c6485ec48b8",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "bdd-timeline/index.html",
+      "candidate_route": "/bdd-timeline/index.html",
+      "class": "runtime",
+      "bytes": 13611,
+      "sha1": "bdd2da616c9ae948baa4803d2840655b39038156",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "erg-employer-brief.html",
+      "candidate_route": "/erg-employer-brief.html",
+      "class": "runtime",
+      "bytes": 14519,
+      "sha1": "d320be682f5d1cf44555c5c29c678a18f70f03ea",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "erg-handoff.html",
+      "candidate_route": "/erg-handoff.html",
+      "class": "runtime",
+      "bytes": 12790,
+      "sha1": "8d19ca3f70aa9115e2cac8d739f914c027c54d82",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "erg-intranet-launch-kit.html",
+      "candidate_route": "/erg-intranet-launch-kit.html",
+      "class": "runtime",
+      "bytes": 17659,
+      "sha1": "67ee25a4bd23887c23a54e818332d34b83f6a1da",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "icon-192.png",
+      "candidate_route": "/icon-192.png",
+      "class": "runtime",
+      "bytes": 7021,
+      "sha1": "2fba042b6cfa0f2a934f70bfd0a4ddcf626178ec",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "icon-512.png",
+      "candidate_route": "/icon-512.png",
+      "class": "runtime",
+      "bytes": 21696,
+      "sha1": "3ab430e866ef36f82ddadc0b0083a2d50b54605a",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "index.html",
+      "candidate_route": "/index.html",
+      "class": "runtime",
+      "bytes": 1971442,
+      "sha1": "11dc9f338172d55303fb819619688d6f0ce88cf9",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "manifest.json",
+      "candidate_route": "/manifest.json",
+      "class": "runtime",
+      "bytes": 492,
+      "sha1": "31a7636bced13814c9eeeef300cf5673f2e3e60e",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "netlify.toml",
+      "candidate_route": "/netlify.toml",
+      "class": "control-plane",
+      "bytes": 603,
+      "sha1": "aed840ef6d510f49448869bdc39ddc8168bfe525",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "og-image.png",
+      "candidate_route": "/og-image.png",
+      "class": "runtime",
+      "bytes": 52041,
+      "sha1": "e4fecde44f823e230bb6d66c3ac897992bd147e0",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "push/onesignal/onesignalsdkworker.js",
+      "candidate_route": "/push/onesignal/OneSignalSDKWorker.js",
+      "class": "runtime",
+      "bytes": 843,
+      "sha1": "0e7f27847db54de233a43ad12587389ae67d2b56",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "pwa-sw.js",
+      "candidate_route": "/pwa-sw.js",
+      "class": "runtime",
+      "bytes": 4609,
+      "sha1": "f92b38bf6bef57c7088a0a332e67d8207a0b186d",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "robots.txt",
+      "candidate_route": "/robots.txt",
+      "class": "runtime",
+      "bytes": 1423,
+      "sha1": "99e57502ed36059925be568b40cc37f49fce25f4",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "sitemap.xml",
+      "candidate_route": "/sitemap.xml",
+      "class": "runtime",
+      "bytes": 2676,
+      "sha1": "46e14f3173c98a4ba17d47080bf92f1326d02d94",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "sw.js",
+      "candidate_route": "/sw.js",
+      "class": "runtime",
+      "bytes": 4033,
+      "sha1": "a2ed1dfa3e8d8e362f49c2cf2f43bca8639eb40c",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "transition-ops-public-qr.png",
+      "candidate_route": "/transition-ops-public-qr.png",
+      "class": "runtime",
+      "bytes": 10253,
+      "sha1": "f5c6fef2d3e17ce6ceca823406b3af99efece03d",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "va-math/index.html",
+      "candidate_route": "/va-math/index.html",
+      "class": "runtime",
+      "bytes": 10380,
+      "sha1": "4b69cfaf4fbbf02df2399fd2d0a7b18046fedebd",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/dd214-reader.mjs",
+      "candidate_route": "/vendor/dd214-reader.mjs",
+      "class": "runtime",
+      "bytes": 11328,
+      "sha1": "d1d1119c6d8ec6f29bbca8271661b4f475929af8",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/pdfjs/license",
+      "candidate_route": "/vendor/pdfjs/LICENSE",
+      "class": "runtime",
+      "bytes": 10174,
+      "sha1": "598f87f072f66e2269dd6919292b2934dbb20492",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/pdfjs/pdf.min.mjs",
+      "candidate_route": "/vendor/pdfjs/pdf.min.mjs",
+      "class": "runtime",
+      "bytes": 458717,
+      "sha1": "4d29f9b3a97dde150bd9f397919c5953cf322028",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/pdfjs/pdf.worker.min.mjs",
+      "candidate_route": "/vendor/pdfjs/pdf.worker.min.mjs",
+      "class": "runtime",
+      "bytes": 1265417,
+      "sha1": "1180e90fa0ab6abe29e38d65bf98e9788e110d17",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/pdfjs/standard_fonts/foxitdingbats.pfb",
+      "candidate_route": "/vendor/pdfjs/standard_fonts/FoxitDingbats.pfb",
+      "class": "runtime",
+      "bytes": 29513,
+      "sha1": "b287e74c6f65296d869f378a9dd73a0c807bac05",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/pdfjs/standard_fonts/foxitfixed.pfb",
+      "candidate_route": "/vendor/pdfjs/standard_fonts/FoxitFixed.pfb",
+      "class": "runtime",
+      "bytes": 17597,
+      "sha1": "4243340cbc644f355235a3f1232a5f82290ffe87",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/pdfjs/standard_fonts/foxitfixedbold.pfb",
+      "candidate_route": "/vendor/pdfjs/standard_fonts/FoxitFixedBold.pfb",
+      "class": "runtime",
+      "bytes": 18055,
+      "sha1": "15c97093fbb707e1e03967b6a0ffdbcc66065949",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/pdfjs/standard_fonts/foxitfixedbolditalic.pfb",
+      "candidate_route": "/vendor/pdfjs/standard_fonts/FoxitFixedBoldItalic.pfb",
+      "class": "runtime",
+      "bytes": 19151,
+      "sha1": "bed3edc3928927aecb35f491da7bceeeac14b007",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/pdfjs/standard_fonts/foxitfixeditalic.pfb",
+      "candidate_route": "/vendor/pdfjs/standard_fonts/FoxitFixedItalic.pfb",
+      "class": "runtime",
+      "bytes": 18746,
+      "sha1": "b90b3fb18da41df7b48f7b9c8ddad0f9e3d86d2d",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/pdfjs/standard_fonts/foxitserif.pfb",
+      "candidate_route": "/vendor/pdfjs/standard_fonts/FoxitSerif.pfb",
+      "class": "runtime",
+      "bytes": 19469,
+      "sha1": "be4ddd22a9efdbe42924aea16daccf3da27e518b",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/pdfjs/standard_fonts/foxitserifbold.pfb",
+      "candidate_route": "/vendor/pdfjs/standard_fonts/FoxitSerifBold.pfb",
+      "class": "runtime",
+      "bytes": 19395,
+      "sha1": "025fee3fb98e6e65f2e7c58db5e367da8f2569d9",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/pdfjs/standard_fonts/foxitserifbolditalic.pfb",
+      "candidate_route": "/vendor/pdfjs/standard_fonts/FoxitSerifBoldItalic.pfb",
+      "class": "runtime",
+      "bytes": 20733,
+      "sha1": "b402fc7a75ec07247dcbb4d3efbdd34538f24b21",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/pdfjs/standard_fonts/foxitserifitalic.pfb",
+      "candidate_route": "/vendor/pdfjs/standard_fonts/FoxitSerifItalic.pfb",
+      "class": "runtime",
+      "bytes": 21227,
+      "sha1": "707bea637bde49070f5f3418593b0a78a93e9bb8",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/pdfjs/standard_fonts/foxitsymbol.pfb",
+      "candidate_route": "/vendor/pdfjs/standard_fonts/FoxitSymbol.pfb",
+      "class": "runtime",
+      "bytes": 16729,
+      "sha1": "8dc16c6d3995399ad7c8a939525aef0998c31fc4",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/pdfjs/standard_fonts/license_foxit",
+      "candidate_route": "/vendor/pdfjs/standard_fonts/LICENSE_FOXIT",
+      "class": "runtime",
+      "bytes": 1553,
+      "sha1": "689c532308da601d10beba61b6672b0c16dc3b48",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/pdfjs/standard_fonts/license_liberation",
+      "candidate_route": "/vendor/pdfjs/standard_fonts/LICENSE_LIBERATION",
+      "class": "runtime",
+      "bytes": 22149,
+      "sha1": "6688d57ba4c4d4f665202656cc2d9fefbbe665ff",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/pdfjs/standard_fonts/liberationsans-bold.ttf",
+      "candidate_route": "/vendor/pdfjs/standard_fonts/LiberationSans-Bold.ttf",
+      "class": "runtime",
+      "bytes": 137052,
+      "sha1": "39a96b7556af673263b834fe2e10f3dea0653695",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/pdfjs/standard_fonts/liberationsans-bolditalic.ttf",
+      "candidate_route": "/vendor/pdfjs/standard_fonts/LiberationSans-BoldItalic.ttf",
+      "class": "runtime",
+      "bytes": 135124,
+      "sha1": "47bc338b0f4391730b53309ca2b678759b1f2230",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/pdfjs/standard_fonts/liberationsans-italic.ttf",
+      "candidate_route": "/vendor/pdfjs/standard_fonts/LiberationSans-Italic.ttf",
+      "class": "runtime",
+      "bytes": 162036,
+      "sha1": "b48affb96d48e277aae21aa80e18fa41b12abccf",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/pdfjs/standard_fonts/liberationsans-regular.ttf",
+      "candidate_route": "/vendor/pdfjs/standard_fonts/LiberationSans-Regular.ttf",
+      "class": "runtime",
+      "bytes": 139512,
+      "sha1": "e8b7fa66057ae41dc3e03598211fcbca7744b495",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/pdfjs/wasm/license_jbig2",
+      "candidate_route": "/vendor/pdfjs/wasm/LICENSE_JBIG2",
+      "class": "runtime",
+      "bytes": 12862,
+      "sha1": "e73df5405f40ddb628ebc152a90cb6339fae85ca",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/pdfjs/wasm/license_openjpeg",
+      "candidate_route": "/vendor/pdfjs/wasm/LICENSE_OPENJPEG",
+      "class": "runtime",
+      "bytes": 2109,
+      "sha1": "27c988cc6cdfe7415a508a3059566d4029f2c310",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/pdfjs/wasm/license_pdfjs_jbig2",
+      "candidate_route": "/vendor/pdfjs/wasm/LICENSE_PDFJS_JBIG2",
+      "class": "runtime",
+      "bytes": 555,
+      "sha1": "c713f54cb3812937c1b12defe4e80f15f4c20881",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/pdfjs/wasm/license_pdfjs_openjpeg",
+      "candidate_route": "/vendor/pdfjs/wasm/LICENSE_PDFJS_OPENJPEG",
+      "class": "runtime",
+      "bytes": 1285,
+      "sha1": "2895ddf279554ff4fc97f09f6ef9ef3d00650e96",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/pdfjs/wasm/license_pdfjs_qcms",
+      "candidate_route": "/vendor/pdfjs/wasm/LICENSE_PDFJS_QCMS",
+      "class": "runtime",
+      "bytes": 1036,
+      "sha1": "218fc8c15534e8840cbff5801582c450c97869ab",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/pdfjs/wasm/license_qcms",
+      "candidate_route": "/vendor/pdfjs/wasm/LICENSE_QCMS",
+      "class": "runtime",
+      "bytes": 1109,
+      "sha1": "ff12554d2494f2258924df51e302fcee8e226c2c",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/pdfjs/wasm/jbig2.wasm",
+      "candidate_route": "/vendor/pdfjs/wasm/jbig2.wasm",
+      "class": "runtime",
+      "bytes": 104852,
+      "sha1": "16f75bd4a366964e546c3a61dc0bb1995b063685",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/pdfjs/wasm/jbig2_nowasm_fallback.js",
+      "candidate_route": "/vendor/pdfjs/wasm/jbig2_nowasm_fallback.js",
+      "class": "runtime",
+      "bytes": 145703,
+      "sha1": "50e9c902e78e52e7577815ef20683b750619cfbb",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/pdfjs/wasm/openjpeg.wasm",
+      "candidate_route": "/vendor/pdfjs/wasm/openjpeg.wasm",
+      "class": "runtime",
+      "bytes": 252032,
+      "sha1": "44fc21698dbb37d1fc80f3077753412ee71ec638",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/pdfjs/wasm/openjpeg_nowasm_fallback.js",
+      "candidate_route": "/vendor/pdfjs/wasm/openjpeg_nowasm_fallback.js",
+      "class": "runtime",
+      "bytes": 451590,
+      "sha1": "e7114844f679f0d60cf721c0e41dc97f3bbba87f",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/pdfjs/wasm/qcms_bg.wasm",
+      "candidate_route": "/vendor/pdfjs/wasm/qcms_bg.wasm",
+      "class": "runtime",
+      "bytes": 96589,
+      "sha1": "64cbfa6aad1e20e752a0a7f985772e6a5d353d85",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/react-dom.production.min.js",
+      "candidate_route": "/vendor/react-dom.production.min.js",
+      "class": "runtime",
+      "bytes": 131882,
+      "sha1": "506d9100caa070005a890bd496de64c437d6d008",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/react.production.min.js",
+      "candidate_route": "/vendor/react.production.min.js",
+      "class": "runtime",
+      "bytes": 10737,
+      "sha1": "98089a33d0cf2fa4b3e1ba9b7eeb9b8ba0ac82a7",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/tesseract/core-license",
+      "candidate_route": "/vendor/tesseract/CORE-LICENSE",
+      "class": "runtime",
+      "bytes": 11357,
+      "sha1": "92170cdc034b2ff819323ff670d3b7266c8bffcd",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/tesseract/english-data-license",
+      "candidate_route": "/vendor/tesseract/ENGLISH-DATA-LICENSE",
+      "class": "runtime",
+      "bytes": 11357,
+      "sha1": "7df059597099bb7dcf25d2a9aedfaf4465f72d8d",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/tesseract/license",
+      "candidate_route": "/vendor/tesseract/LICENSE",
+      "class": "runtime",
+      "bytes": 11357,
+      "sha1": "92170cdc034b2ff819323ff670d3b7266c8bffcd",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/tesseract/eng.traineddata.gz",
+      "candidate_route": "/vendor/tesseract/eng.traineddata.gz",
+      "class": "runtime",
+      "bytes": 10923060,
+      "sha1": "1df4026ac0e20b7f040484cd50d4d519867d0da3",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/tesseract/tesseract-core-lstm.wasm.js",
+      "candidate_route": "/vendor/tesseract/tesseract-core-lstm.wasm.js",
+      "class": "runtime",
+      "bytes": 3896484,
+      "sha1": "3bcb00bce79c5dc354731c2d259f274728cc78ea",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/tesseract/tesseract-core-relaxedsimd-lstm.wasm.js",
+      "candidate_route": "/vendor/tesseract/tesseract-core-relaxedsimd-lstm.wasm.js",
+      "class": "runtime",
+      "bytes": 3905767,
+      "sha1": "97a21b93f6bbe4978b1a684270678194e39d4c0d",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/tesseract/tesseract-core-simd-lstm.wasm.js",
+      "candidate_route": "/vendor/tesseract/tesseract-core-simd-lstm.wasm.js",
+      "class": "runtime",
+      "bytes": 3899472,
+      "sha1": "0aa39048693ad056820b35880afb911e235533ae",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/tesseract/worker.min.js",
+      "candidate_route": "/vendor/tesseract/worker.min.js",
+      "class": "runtime",
+      "bytes": 111307,
+      "sha1": "fcdfc690d75dfa8d3e121b0b35b463f7dcabfc38",
+      "matches_candidate": true
+    },
+    {
+      "hosted_key": "vendor/tesseract/worker.min.js.license.txt",
+      "candidate_route": "/vendor/tesseract/worker.min.js.LICENSE.txt",
+      "class": "runtime",
+      "bytes": 466,
+      "sha1": "56a8fb60f16f41ec1856c30fdff486d07394f3f3",
+      "matches_candidate": true
+    }
+  ]
+}
