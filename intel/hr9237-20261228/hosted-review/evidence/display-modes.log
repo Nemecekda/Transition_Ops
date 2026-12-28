@@ -1,0 +1,70 @@
+PASS tactical 375px keyboard reaches policy invoker
+PASS tactical 375px policy modal is named, focused and isolates background
+PASS tactical 375px policy status and payment hold remain visible
+PASS tactical 375px open policy semantics, reflow, contrast and target sizes
+PASS tactical 375px policy Tab/Shift+Tab remains inside
+PASS tactical 375px policy Tab/Shift+Tab remains inside
+PASS tactical 375px policy Tab/Shift+Tab remains inside
+PASS tactical 375px policy Tab/Shift+Tab remains inside
+PASS tactical 375px policy Tab/Shift+Tab remains inside
+PASS tactical 375px policy Tab/Shift+Tab remains inside
+PASS tactical 375px policy Tab/Shift+Tab remains inside
+PASS tactical 375px policy Tab/Shift+Tab remains inside
+PASS tactical 375px policy Tab/Shift+Tab remains inside
+PASS tactical 375px policy Tab/Shift+Tab remains inside
+PASS tactical 375px policy Tab/Shift+Tab remains inside
+PASS tactical 375px policy Tab/Shift+Tab remains inside
+PASS tactical 375px policy Tab/Shift+Tab remains inside
+PASS tactical 375px policy Tab/Shift+Tab remains inside
+PASS tactical 375px policy Tab/Shift+Tab remains inside
+PASS tactical 375px policy Tab/Shift+Tab remains inside
+PASS tactical 375px policy Tab/Shift+Tab remains inside
+PASS tactical 375px policy Tab/Shift+Tab remains inside
+PASS tactical 375px policy Tab/Shift+Tab remains inside
+PASS tactical 375px policy Tab/Shift+Tab remains inside
+PASS tactical 375px policy Tab/Shift+Tab remains inside
+PASS tactical 375px policy Tab/Shift+Tab remains inside
+PASS tactical 375px policy Tab/Shift+Tab remains inside
+PASS tactical 375px policy Tab/Shift+Tab remains inside
+PASS tactical 375px policy Tab/Shift+Tab remains inside
+PASS tactical 375px policy Tab/Shift+Tab remains inside
+PASS tactical 375px policy Tab/Shift+Tab remains inside
+PASS tactical 375px policy Tab/Shift+Tab remains inside
+PASS tactical 375px policy returns focus and releases background
+PASS tactical 375px close button restores invoker
+DISPLAY MODE PASS tactical font fallback; reduced-motion; 375px
+PASS forced-colors 375px keyboard reaches policy invoker
+PASS forced-colors 375px policy modal is named, focused and isolates background
+PASS forced-colors 375px policy status and payment hold remain visible
+PASS forced-colors 375px open policy semantics, reflow, contrast and target sizes
+PASS forced-colors 375px policy Tab/Shift+Tab remains inside
+PASS forced-colors 375px policy Tab/Shift+Tab remains inside
+PASS forced-colors 375px policy Tab/Shift+Tab remains inside
+PASS forced-colors 375px policy Tab/Shift+Tab remains inside
+PASS forced-colors 375px policy Tab/Shift+Tab remains inside
+PASS forced-colors 375px policy Tab/Shift+Tab remains inside
+PASS forced-colors 375px policy Tab/Shift+Tab remains inside
+PASS forced-colors 375px policy Tab/Shift+Tab remains inside
+PASS forced-colors 375px policy Tab/Shift+Tab remains inside
+PASS forced-colors 375px policy Tab/Shift+Tab remains inside
+PASS forced-colors 375px policy Tab/Shift+Tab remains inside
+PASS forced-colors 375px policy Tab/Shift+Tab remains inside
+PASS forced-colors 375px policy Tab/Shift+Tab remains inside
+PASS forced-colors 375px policy Tab/Shift+Tab remains inside
+PASS forced-colors 375px policy Tab/Shift+Tab remains inside
+PASS forced-colors 375px policy Tab/Shift+Tab remains inside
+PASS forced-colors 375px policy Tab/Shift+Tab remains inside
+PASS forced-colors 375px policy Tab/Shift+Tab remains inside
+PASS forced-colors 375px policy Tab/Shift+Tab remains inside
+PASS forced-colors 375px policy Tab/Shift+Tab remains inside
+PASS forced-colors 375px policy Tab/Shift+Tab remains inside
+PASS forced-colors 375px policy Tab/Shift+Tab remains inside
+PASS forced-colors 375px policy Tab/Shift+Tab remains inside
+PASS forced-colors 375px policy Tab/Shift+Tab remains inside
+PASS forced-colors 375px policy Tab/Shift+Tab remains inside
+PASS forced-colors 375px policy Tab/Shift+Tab remains inside
+PASS forced-colors 375px policy Tab/Shift+Tab remains inside
+PASS forced-colors 375px policy Tab/Shift+Tab remains inside
+PASS forced-colors 375px policy returns focus and releases background
+PASS forced-colors 375px close button restores invoker
+DISPLAY MODE PASS forced-colors font fallback; reduced-motion; 375px

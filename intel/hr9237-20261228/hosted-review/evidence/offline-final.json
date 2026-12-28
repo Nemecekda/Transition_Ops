@@ -1,0 +1,15 @@
+{
+  "origin": "https://6b32e235ce33da90371a18b1--veteranbridge-tools.netlify.app",
+  "caches": [
+    "tops-intent",
+    "transition-ops-v392"
+  ],
+  "registrations": [
+    {
+      "scope": "https://6b32e235ce33da90371a18b1--veteranbridge-tools.netlify.app/",
+      "active": "https://6b32e235ce33da90371a18b1--veteranbridge-tools.netlify.app/pwa-sw.js"
+    }
+  ],
+  "offlineStatus": "PASS current policy and payment caveat rendered offline",
+  "cohort": "fresh browser only; legacy/migrated hosted cohorts not certified"
+}

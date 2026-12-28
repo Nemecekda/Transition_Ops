@@ -11,3 +11,7 @@ Branch: `codex/hr9237-verified-handoff-20261228`; [draft PR 338](https://github.
 Payment-rule changes remain HELD: enrolled section 207 has a 100% second-period factor while VA's posted Chapter 33 page still lists 80%. No calculator, award estimate, eligibility rule, rate or payment-date change was made. Release of that hold requires confirmed VA implementation guidance and a separately reviewed implementation. The assigned Public Law number remains unverified.
 
 The [shared legislative register and Claude handoff](https://github.com/Nemecekda/vbs-brain/tree/codex/hr9237-verified-handoff-20261228/governance/legislation/hr9237-2026) remain the cross-project reference. No direct Claude receipt is claimed. This work is on a draft branch; it has not been merged or published to production. Hosted acceptance and manual assistive-technology review were not performed.
+
+## Hosted follow-up
+
+[Hosted review and remaining checks](hosted-review/HOSTED-REVIEW.md): policy-dialog accessibility repaired, cache advanced to v392, full local suite and hosted automated matrix passed. Manual screen-reader/actual browser-zoom rows and the exact hosted manifest remain pending; release is BLOCKED. Payment hold and production remain unchanged.

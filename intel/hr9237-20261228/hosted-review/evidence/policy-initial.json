@@ -1,0 +1,33 @@
+{
+  "origin": "https://6b32e05c897305873cf05d4c--veteranbridge-tools.netlify.app",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/159.0.8154.113",
+    "revision": "@d5259508ce2741a8a95a777bc5322901f84ffbf2",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "jsVersion": "15.9.128.73"
+  },
+  "dialog": {
+    "role": false,
+    "modal": null,
+    "name": null,
+    "focus": "<button aria-label=\"Close\" style=\"background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; color: rgb(83, 92, 75); font-size: 18px; cursor: pointer; padding: 10px 14px; margin: -10px -14px;\">✕</butto",
+    "inside": false
+  },
+  "targets": [
+    {
+      "text": "SOURCE: Congress.gov — S.1071 →",
+      "width": 217.640625,
+      "height": 11
+    },
+    {
+      "text": "SOURCE: Congress.gov - H.R. 9237 →",
+      "width": 238.703125,
+      "height": 11
+    }
+  ],
+  "escape": {
+    "closed": false,
+    "focusRestored": false
+  }
+}

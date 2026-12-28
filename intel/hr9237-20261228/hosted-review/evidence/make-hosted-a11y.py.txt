@@ -1,0 +1,8 @@
+from pathlib import Path
+# Adapt only the existing test harness; no application files are edited.
+s=Path('scripts/accessibility-release-regression.js').read_text()
+edits=[('const ROOT = path.resolve(__dirname, "..");','const ROOT = process.cwd();'),('"--proxy-server=http://127.0.0.1:" + proxyPort,','"--no-proxy-server",'),('const origin = "http://127.0.0.1:" + ports[0];','const origin = process.env.TOPS_PREVIEW_ORIGIN;'),('SCOPE local browser automation only; manual assistive-technology and hosted release acceptance remain untested','SCOPE hosted static app with synthetic response fixtures; CSS zoom simulation; manual AT and live AI remain untested'),('LOCAL AUTOMATION PASS','HOSTED AUTOMATED SMOKE PASS (not release clearance)')]
+for old,new in edits:
+ assert s.count(old)==1,(old,s.count(old))
+ s=s.replace(old,new)
+Path('/tmp/hr9237-hosted-a11y.cjs').write_text(s)
