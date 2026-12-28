@@ -1067,6 +1067,50 @@ async function runAboutTabPreferenceChecks(client) {
   check(recovered, "About recovers background focus while open");
 }
 
+async function runPolicyDialogChecks(client, label, zoom) {
+  const baseDepth = await evaluate(client, "(history.state && history.state.tops) || 0", false);
+  await evaluate(client, "document.querySelector('.tops-policy-disclosure > summary').focus(); true", false);
+  await dispatchKey(client, "Enter");
+  await waitForExpression(client, "document.querySelector('.tops-policy-disclosure').open", label + " disclosure opens", 3000);
+  await dispatchKey(client, "Tab");
+  check(await evaluate(client, "document.activeElement.matches('.tops-policy-copy-action')", false), label + " keyboard reaches policy invoker");
+  await dispatchKey(client, "Enter");
+  await waitForExpression(client, "!!document.getElementById('tops-policy-dialog')", label + " policy modal opens", 3000);
+  const state = await evaluate(client, String.raw`(() => {
+    const d = document.getElementById('tops-policy-dialog');
+    const a = Array.from(d.querySelectorAll('a')).find(n => n.href.includes('house-bill/9237'));
+    return { role: d.getAttribute('role'), modal: d.getAttribute('aria-modal'),
+      named: !!document.getElementById(d.getAttribute('aria-labelledby')),
+      inside: d.contains(document.activeElement), signed: a.parentElement.textContent.includes('was signed December 28, 2026'),
+      caveat: a.parentElement.textContent.includes('does not establish your first payment date'),
+      controls: d.querySelectorAll('button,a[href]').length,
+      inert: Array.from(d.parentElement.parentElement.children).filter(n => n !== d.parentElement).every(n => n.inert) };
+  })()`, false);
+  check(state.role === 'dialog' && state.modal === 'true' && state.named && state.inside && state.inert,
+    label + " policy modal is named, focused and isolates background", JSON.stringify(state));
+  check(state.signed && state.caveat, label + " policy status and payment hold remain visible");
+  const audit = await evaluate(client, DOCUMENT_AUDIT + '(' + zoom + ')', false);
+  check(audit.failures.length === 0, label + " open policy semantics, reflow, contrast and target sizes", audit.failures.join(' | '));
+  for (const direction of [0, 8]) {
+    for (let i = 0; i < state.controls + 1; i++) {
+      await dispatchKey(client, 'Tab', direction);
+      check(await evaluate(client, "document.getElementById('tops-policy-dialog').contains(document.activeElement)", false), label + " policy Tab/Shift+Tab remains inside");
+    }
+  }
+  await dispatchKey(client, 'Escape');
+  await waitForExpression(client, "!document.getElementById('tops-policy-dialog')", label + " Escape closes policy", 3000);
+  check(await evaluate(client, "document.activeElement.matches('.tops-policy-copy-action') && !document.activeElement.closest('[inert]')", false), label + " policy returns focus and releases background");
+  await waitForExpression(client, "((history.state && history.state.tops) || 0) === " + baseDepth, label + " Escape history settles", 3000);
+  await dispatchKey(client, 'Enter');
+  await waitForExpression(client, "!!document.getElementById('tops-policy-dialog')", label + " policy reopens", 3000);
+  await dispatchKey(client, 'Tab');
+  await dispatchKey(client, 'Enter');
+  await waitForExpression(client, "!document.getElementById('tops-policy-dialog')", label + " close button works", 3000);
+  check(await evaluate(client, "document.activeElement.matches('.tops-policy-copy-action')", false), label + " close button restores invoker");
+  await waitForExpression(client, "((history.state && history.state.tops) || 0) === " + baseDepth, label + " close history settles", 3000);
+  await evaluate(client, "new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))", true);
+}
+
 async function runDialogChecks(client) {
   const opened = await evaluate(client, String.raw`(() => {
     const visible = (element) => {
@@ -1225,6 +1269,7 @@ async function run() {
           const privacy = await privacyGeometry(client);
           check(privacy.clear, scenarioRoute + " Privacy clears fixed navigation at maximum scroll", JSON.stringify(privacy));
         }
+        if (route === "dashboard") await runPolicyDialogChecks(client, scenarioRoute, scenario.zoom);
         auditedRouteScenarios += 1;
         console.log("SCENARIO " + scenarioRoute + " " + JSON.stringify(audit.metrics));
       }

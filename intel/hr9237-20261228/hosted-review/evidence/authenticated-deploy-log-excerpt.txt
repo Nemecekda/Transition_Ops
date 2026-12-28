@@ -1,0 +1,14 @@
+Source: signed-in Netlify deployment UI, read December 28, 2026.
+URL: https://app.netlify.com/projects/veteranbridge-tools/deploys/6b32e235ce33da90371a18b1
+The following lines are copied from the rendered deploy page/log:
+
+PR #338: codex/hr9237-verified-handoff-20261228@1e141dd
+4:27:09 PM:   /opt/build/repo
+4:27:09 PM:   /opt/build/repo/netlify.toml
+4:27:09 PM:   deploy-preview
+4:27:09 PM: build.command from netlify.toml
+4:27:09 PM: PUBLIC BUILD PASS: 74 files -> dist
+4:27:11 PM: Starting to deploy site from 'dist'
+23 of 75 total files, 28.9 MB total size of deploy
+
+The file browser showed root netlify.toml as 603 B. Options > Download deployed files generated deploy-6b32e235ce33da90371a18b1.zip, then Click to download files downloaded it. No Publish, Retry, Delete, settings, credential or permission control was used.

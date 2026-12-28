@@ -1,0 +1,525 @@
+{
+  "origin": "https://6b32e235ce33da90371a18b1--veteranbridge-tools.netlify.app",
+  "runtime_count": 74,
+  "all_match": false,
+  "files": [
+    {
+      "path": "index.html",
+      "status": 200,
+      "bytes": 1971442,
+      "sha256": "0b1cc25a1e9de6d44880d886d52e03f450b979075c09ba45eefb768cd92f89c2",
+      "matches": true
+    },
+    {
+      "path": "erg-handoff.html",
+      "status": 200,
+      "bytes": 12780,
+      "sha256": "e175605c55aec6069b19c8d211a44333526823625fa61095ff63e1385b6f2861",
+      "matches": false
+    },
+    {
+      "path": "OneSignalSDKWorker.js",
+      "status": 200,
+      "bytes": 76,
+      "sha256": "2f213985d10e5c5117acfde4f0cab00ad2c13035577ef38c7f0d86d2dd722fbc",
+      "matches": true
+    },
+    {
+      "path": "icon-192.png",
+      "status": 200,
+      "bytes": 7021,
+      "sha256": "885da6b8b9932b2c31dc6da3bdcf17a7cfecb0eeac490e20ef8a3821336ca8cd",
+      "matches": true
+    },
+    {
+      "path": "transition-ops-public-qr.png",
+      "status": 200,
+      "bytes": 10253,
+      "sha256": "3514563abaac027d65ecfb5728bfbc525e5ecd4d850a6500d19c91eb2e63f9d7",
+      "matches": true
+    },
+    {
+      "path": "og-image.png",
+      "status": 200,
+      "bytes": 52041,
+      "sha256": "f97517f77fe6af3881c22ca86837005574ec40d706c8f3ead9fff8771560fbf7",
+      "matches": true
+    },
+    {
+      "path": "_redirects",
+      "status": 404,
+      "bytes": 3449,
+      "sha256": "8514f0009a58c6e0acb5468f88037732b59b70af5e524f452e3bef8fb33effc5",
+      "matches": false
+    },
+    {
+      "path": "_headers",
+      "status": 404,
+      "bytes": 3449,
+      "sha256": "8514f0009a58c6e0acb5468f88037732b59b70af5e524f452e3bef8fb33effc5",
+      "matches": false
+    },
+    {
+      "path": "pwa-sw.js",
+      "status": 200,
+      "bytes": 4609,
+      "sha256": "2771e43f5a103a23cc031da7bb26ed057385c9fc0f9f06a59ddfeb34e0f12381",
+      "matches": true
+    },
+    {
+      "path": "manifest.json",
+      "status": 200,
+      "bytes": 492,
+      "sha256": "bb00454d58990a433774f2bab482fbd9d0744feeeefaf1eec0e708a34d17954c",
+      "matches": true
+    },
+    {
+      "path": "sitemap.xml",
+      "status": 200,
+      "bytes": 2676,
+      "sha256": "c05f3a5f3e17e42c0de15a9408409e7dced9aa4e13153865aff38dcde2ffb61d",
+      "matches": true
+    },
+    {
+      "path": "robots.txt",
+      "status": 200,
+      "bytes": 1423,
+      "sha256": "739685bac77ec71d92182ba4873300634f48365de494160ce676880c46787cd9",
+      "matches": true
+    },
+    {
+      "path": "erg-employer-brief.html",
+      "status": 200,
+      "bytes": 14514,
+      "sha256": "8fca14ad075e3704751dac417300af48caf84133d9dab3bd8074abe7aeed752a",
+      "matches": false
+    },
+    {
+      "path": "erg-intranet-launch-kit.html",
+      "status": 200,
+      "bytes": 17649,
+      "sha256": "2f34882efe994218e09a2ab0c8b706d1e918d47bdb5daab6383637861b49926d",
+      "matches": false
+    },
+    {
+      "path": "sw.js",
+      "status": 200,
+      "bytes": 4033,
+      "sha256": "45a4f093d7a19d4403cdaa5da0e6d6ae0a7ae497080fe92694046be789108d32",
+      "matches": true
+    },
+    {
+      "path": "BingSiteAuth.xml",
+      "status": 200,
+      "bytes": 85,
+      "sha256": "34babb6c0bd4ec268a45fdae21d773e467f98d45375b6a21ceef446bb834ba49",
+      "matches": true
+    },
+    {
+      "path": "icon-512.png",
+      "status": 200,
+      "bytes": 21696,
+      "sha256": "9f60b0980c59796def8dabfecc8f756a42a1bdb1543e15095d62c29eda4f31c6",
+      "matches": true
+    },
+    {
+      "path": "art/journey/journey-motion-mobile.mp4",
+      "status": 200,
+      "bytes": 392689,
+      "sha256": "e25b116a656377c57e53cb193ebd7316330d67b8a9d55c9cb11e6d9915f9f167",
+      "matches": true
+    },
+    {
+      "path": "art/journey/calendar.webp",
+      "status": 200,
+      "bytes": 4204,
+      "sha256": "d4645f2ab011f829f1edba2c10e7f87c1d6438072114c46308b80fcc02e23ec4",
+      "matches": true
+    },
+    {
+      "path": "art/journey/documents.webp",
+      "status": 200,
+      "bytes": 3990,
+      "sha256": "3d13fc9376ef0db588080ffe52098f1b380a1c84f64fbbbdbb0d056a00c32a7b",
+      "matches": true
+    },
+    {
+      "path": "art/journey/journey-motion-desktop.mp4",
+      "status": 200,
+      "bytes": 1054687,
+      "sha256": "ddc2255b504befff9d2f7bc7927c06e9484ac8e4c40ac88e778380a66c70d2fa",
+      "matches": true
+    },
+    {
+      "path": "art/journey/toolcase.webp",
+      "status": 200,
+      "bytes": 4868,
+      "sha256": "65027e6f1f404aafbe128e96d5907820971da9a71011c9a96a52330bfbe68e92",
+      "matches": true
+    },
+    {
+      "path": "art/journey/journey-wide.webp",
+      "status": 200,
+      "bytes": 79502,
+      "sha256": "80db73223548331aa0b09ea258d631b12d33d51fd235f88cdb86ce4f86d9c799",
+      "matches": true
+    },
+    {
+      "path": "art/journey/compass-needle.webp",
+      "status": 200,
+      "bytes": 2068,
+      "sha256": "2139354a3d993cd1750be1a50bd5bf7e01d63c17a850d2b95759dcf2befd83d4",
+      "matches": true
+    },
+    {
+      "path": "art/journey/calculator.webp",
+      "status": 200,
+      "bytes": 5204,
+      "sha256": "63fd504aa41ff582ecc7b91a8624b7a4ad48d6bdb62414ce769c60bfe6233485",
+      "matches": true
+    },
+    {
+      "path": "art/journey/briefcase.webp",
+      "status": 200,
+      "bytes": 4590,
+      "sha256": "00f9f885d0b55689373e01c47f98a8652404943d2fb9d3bf934e4f09a7135956",
+      "matches": true
+    },
+    {
+      "path": "art/journey/compass.webp",
+      "status": 200,
+      "bytes": 5806,
+      "sha256": "4c915e384cc8168bf95c95527b20a208ac38abe80c75878a477f9b663c5b983b",
+      "matches": true
+    },
+    {
+      "path": "art/journey/ets-bezel.webp",
+      "status": 200,
+      "bytes": 25844,
+      "sha256": "b678258f8e1398b8e9ef1c1a402ce3082c84e54b6d0b99ca0e357c2f98c90da5",
+      "matches": true
+    },
+    {
+      "path": "art/journey/compass-base.webp",
+      "status": 200,
+      "bytes": 8674,
+      "sha256": "80196cd282b136a5f729596bff4a3850a536a461f7fc266d449ecaf733dc539a",
+      "matches": true
+    },
+    {
+      "path": "push/onesignal/OneSignalSDKWorker.js",
+      "status": 200,
+      "bytes": 843,
+      "sha256": "c0dff569138a3876f942c7c931f4c3a1b812399565337d87d426207a26c4d69a",
+      "matches": true
+    },
+    {
+      "path": "va-math/index.html",
+      "status": 200,
+      "bytes": 10380,
+      "sha256": "6d4eef50f678bb4f587c1f766770af7793d6856ee6fdbb0f5ff13a666f1cb896",
+      "matches": true
+    },
+    {
+      "path": "bdd-timeline/index.html",
+      "status": 200,
+      "bytes": 13611,
+      "sha256": "e493c2e783a93224c8883f2cd003c3513260984f4d3f2429a5cda79ef011e8de",
+      "matches": true
+    },
+    {
+      "path": "vendor/react.production.min.js",
+      "status": 200,
+      "bytes": 10737,
+      "sha256": "4b4969fa4ef3594324da2c6d78ce8766fbbc2fd121fff395aedf997db0a99a06",
+      "matches": true
+    },
+    {
+      "path": "vendor/react-dom.production.min.js",
+      "status": 200,
+      "bytes": 131882,
+      "sha256": "21758ed084cd0e37e735722ee4f3957ea960628a29dfa6c3ce1a1d47a2d6e4f7",
+      "matches": true
+    },
+    {
+      "path": "vendor/dd214-reader.mjs",
+      "status": 200,
+      "bytes": 11328,
+      "sha256": "ec5f2b03dbc602185ef9f9c0aea61207ba144bbc4906d8dbaa113ec8f54fcc5c",
+      "matches": true
+    },
+    {
+      "path": "vendor/tesseract/worker.min.js.LICENSE.txt",
+      "status": 200,
+      "bytes": 466,
+      "sha256": "45f54171aeaa1d10c0c1a66f374b7bba1f02472b1487fbe892eec04f840002ac",
+      "matches": true
+    },
+    {
+      "path": "vendor/tesseract/LICENSE",
+      "status": 200,
+      "bytes": 11357,
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "matches": true
+    },
+    {
+      "path": "vendor/tesseract/CORE-LICENSE",
+      "status": 200,
+      "bytes": 11357,
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "matches": true
+    },
+    {
+      "path": "vendor/tesseract/worker.min.js",
+      "status": 200,
+      "bytes": 111307,
+      "sha256": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d",
+      "matches": true
+    },
+    {
+      "path": "vendor/tesseract/tesseract-core-relaxedsimd-lstm.wasm.js",
+      "status": 200,
+      "bytes": 3905767,
+      "sha256": "861a536cf9ef8e63cb644d57bab39c388f37f7d6b6f60024b741c5f6b39a59b3",
+      "matches": true
+    },
+    {
+      "path": "vendor/tesseract/tesseract-core-simd-lstm.wasm.js",
+      "status": 200,
+      "bytes": 3899472,
+      "sha256": "c58b46a4c796c0b8afccf77591d5b875b6896b45d402bbce8caa6f5362447b38",
+      "matches": true
+    },
+    {
+      "path": "vendor/tesseract/eng.traineddata.gz",
+      "status": 200,
+      "bytes": 10923060,
+      "sha256": "ed350f3752f81ee8f38769edc14d92d997dababe23b565c59879372cc46a2468",
+      "matches": true
+    },
+    {
+      "path": "vendor/tesseract/tesseract-core-lstm.wasm.js",
+      "status": 200,
+      "bytes": 3896484,
+      "sha256": "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680",
+      "matches": true
+    },
+    {
+      "path": "vendor/tesseract/ENGLISH-DATA-LICENSE",
+      "status": 200,
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "matches": true
+    },
+    {
+      "path": "vendor/pdfjs/LICENSE",
+      "status": 200,
+      "bytes": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "matches": true
+    },
+    {
+      "path": "vendor/pdfjs/pdf.worker.min.mjs",
+      "status": 200,
+      "bytes": 1265417,
+      "sha256": "60bb200fa52ed38bd9543a9afbd7d33bf1e63008b606eddbd9b54a83d795e0c8",
+      "matches": true
+    },
+    {
+      "path": "vendor/pdfjs/pdf.min.mjs",
+      "status": 200,
+      "bytes": 458717,
+      "sha256": "bc31df24e8a20277705d06299fd664d41839caabfe7300df81f6eb27136fc6ba",
+      "matches": true
+    },
+    {
+      "path": "vendor/pdfjs/wasm/LICENSE_JBIG2",
+      "status": 200,
+      "bytes": 12862,
+      "sha256": "9e66b7f1b934a28b37f3bc4dac97915de1674271e79a0a88182a18ed9731b4d1",
+      "matches": true
+    },
+    {
+      "path": "vendor/pdfjs/wasm/openjpeg.wasm",
+      "status": 200,
+      "bytes": 252032,
+      "sha256": "004a0e62db930ba9ff2a22212f4554d0bb57a0635a8287caf70f98117cee14ba",
+      "matches": true
+    },
+    {
+      "path": "vendor/pdfjs/wasm/jbig2.wasm",
+      "status": 200,
+      "bytes": 104852,
+      "sha256": "e6bee67724a7b5436fe8162638e3708cfc8d52b6342db69a49715e30ff27cfdc",
+      "matches": true
+    },
+    {
+      "path": "vendor/pdfjs/wasm/jbig2_nowasm_fallback.js",
+      "status": 200,
+      "bytes": 145703,
+      "sha256": "04c795a6657a4553a64b781ea3e85256203d913c3b71b72b85fa3ce00622f458",
+      "matches": true
+    },
+    {
+      "path": "vendor/pdfjs/wasm/openjpeg_nowasm_fallback.js",
+      "status": 200,
+      "bytes": 451590,
+      "sha256": "0f998419819da4491d8302222aa9e2ff2494685641aa2a6c21c3760c29f3e319",
+      "matches": true
+    },
+    {
+      "path": "vendor/pdfjs/wasm/LICENSE_QCMS",
+      "status": 200,
+      "bytes": 1109,
+      "sha256": "639628711aa9572ae69df665f948ddda87251c32dbee38a1fb3c63ba47c453c2",
+      "matches": true
+    },
+    {
+      "path": "vendor/pdfjs/wasm/LICENSE_PDFJS_JBIG2",
+      "status": 200,
+      "bytes": 555,
+      "sha256": "aad3cce09842e00e9e11ad5e8fef8cc02fbc3a3768fe2f007443b9cee37aaee5",
+      "matches": true
+    },
+    {
+      "path": "vendor/pdfjs/wasm/LICENSE_OPENJPEG",
+      "status": 200,
+      "bytes": 2109,
+      "sha256": "7a81d5bbd4008c63cc4bf64496b1e75b9f5fbf009ec3b06c79d8b05974f6b8b6",
+      "matches": true
+    },
+    {
+      "path": "vendor/pdfjs/wasm/LICENSE_PDFJS_OPENJPEG",
+      "status": 200,
+      "bytes": 1285,
+      "sha256": "717fc62da03292dbb4dd0c8280bd4ce7bb8550dcf31d772bc93455fb50313425",
+      "matches": true
+    },
+    {
+      "path": "vendor/pdfjs/wasm/qcms_bg.wasm",
+      "status": 200,
+      "bytes": 96589,
+      "sha256": "663d86126d5f5fcb1c61490f94353e2a8375660b8c5498ab3ebab5a34b08800e",
+      "matches": true
+    },
+    {
+      "path": "vendor/pdfjs/wasm/LICENSE_PDFJS_QCMS",
+      "status": 200,
+      "bytes": 1036,
+      "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1",
+      "matches": true
+    },
+    {
+      "path": "vendor/pdfjs/standard_fonts/FoxitDingbats.pfb",
+      "status": 200,
+      "bytes": 29513,
+      "sha256": "845c752392b6c914fb989c75a08b7792b88f542d2499042ef2889f8c814a16ed",
+      "matches": true
+    },
+    {
+      "path": "vendor/pdfjs/standard_fonts/LiberationSans-Bold.ttf",
+      "status": 200,
+      "bytes": 137052,
+      "sha256": "361c61b82d575c5c35fd9157fda8b0194bcfcd0d88ea8521a4fb5dd53d33dddc",
+      "matches": true
+    },
+    {
+      "path": "vendor/pdfjs/standard_fonts/FoxitSymbol.pfb",
+      "status": 200,
+      "bytes": 16729,
+      "sha256": "47967d055530e7357088a08403115425643ec2cdfd6201ba8af0fbd7116c1539",
+      "matches": true
+    },
+    {
+      "path": "vendor/pdfjs/standard_fonts/LiberationSans-BoldItalic.ttf",
+      "status": 200,
+      "bytes": 135124,
+      "sha256": "a224075ac17495ad0a3af3bc0a419ac0704a8b3fd1095456201fb9b095fc281d",
+      "matches": true
+    },
+    {
+      "path": "vendor/pdfjs/standard_fonts/LICENSE_LIBERATION",
+      "status": 200,
+      "bytes": 22149,
+      "sha256": "38bf80db83b494b5271e62d3403d5e8d2644eaa1fc53582236fcbbbde28bf0c6",
+      "matches": true
+    },
+    {
+      "path": "vendor/pdfjs/standard_fonts/FoxitFixedBoldItalic.pfb",
+      "status": 200,
+      "bytes": 19151,
+      "sha256": "8a000945843bd31add06aee63bf9fd41b7578b4f3242a4b7cd46349ad9d24d4d",
+      "matches": true
+    },
+    {
+      "path": "vendor/pdfjs/standard_fonts/FoxitFixedItalic.pfb",
+      "status": 200,
+      "bytes": 18746,
+      "sha256": "5007faf8320fa1fcc08b8894b356ad976f60b992ba29ee5272578bbdebaf3876",
+      "matches": true
+    },
+    {
+      "path": "vendor/pdfjs/standard_fonts/FoxitSerifItalic.pfb",
+      "status": 200,
+      "bytes": 21227,
+      "sha256": "610ae0687198045c4db5d1a6650fd5e92536631706382eb8b72e38df578d0ae9",
+      "matches": true
+    },
+    {
+      "path": "vendor/pdfjs/standard_fonts/FoxitSerifBoldItalic.pfb",
+      "status": 200,
+      "bytes": 20733,
+      "sha256": "a406cac82583bf98175cb62c87ed5e95c45fbb34eece63a10b0a13e793cb2e10",
+      "matches": true
+    },
+    {
+      "path": "vendor/pdfjs/standard_fonts/FoxitSerifBold.pfb",
+      "status": 200,
+      "bytes": 19395,
+      "sha256": "0bdf4b04e964139818d51eda03d566ba999fc3ba2421b1c6c51f9dc969022e80",
+      "matches": true
+    },
+    {
+      "path": "vendor/pdfjs/standard_fonts/FoxitFixed.pfb",
+      "status": 200,
+      "bytes": 17597,
+      "sha256": "b6c8fe53f134b8b6d4578cd2d544df4cee9624c4efa8d51a560fb40ea296101b",
+      "matches": true
+    },
+    {
+      "path": "vendor/pdfjs/standard_fonts/LiberationSans-Italic.ttf",
+      "status": 200,
+      "bytes": 162036,
+      "sha256": "832b4406dbef23628800d3aaad21048534ac84d7e3ad955be83b8172ed8ef512",
+      "matches": true
+    },
+    {
+      "path": "vendor/pdfjs/standard_fonts/FoxitSerif.pfb",
+      "status": 200,
+      "bytes": 19469,
+      "sha256": "4f57d2b9d884af8f907bf22df6019b52d86cbf6214fdbd02b1ae05472a543f35",
+      "matches": true
+    },
+    {
+      "path": "vendor/pdfjs/standard_fonts/LICENSE_FOXIT",
+      "status": 200,
+      "bytes": 1553,
+      "sha256": "b578cdd2345840ada550bd12519533812320d5f1d21cf4c1c7e1b1b0a31c98b7",
+      "matches": true
+    },
+    {
+      "path": "vendor/pdfjs/standard_fonts/LiberationSans-Regular.ttf",
+      "status": 200,
+      "bytes": 139512,
+      "sha256": "f8ace1f892b2bd9dc1792ba7f097fa7588f84fed48321480e04de5390828221f",
+      "matches": true
+    },
+    {
+      "path": "vendor/pdfjs/standard_fonts/FoxitFixedBold.pfb",
+      "status": 200,
+      "bytes": 18055,
+      "sha256": "f1b7159702973f54fc86254ea38bcf3712b2a736eb3a0995751e9f4bb45ad603",
+      "matches": true
+    }
+  ]
+}

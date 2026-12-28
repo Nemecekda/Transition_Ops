@@ -1,0 +1,12 @@
+[
+  {
+    "origin": "https://transitionops.org",
+    "cache": "const CACHE_NAME = \"transition-ops-v391\";",
+    "sha256": "559e6f163c99bfb70abe6b74ad981da5860751eff66376bd02aafb0c148f366d"
+  },
+  {
+    "origin": "https://deploy-preview-338--veteranbridge-tools.netlify.app",
+    "cache": "const CACHE_NAME = \"transition-ops-v392\";",
+    "sha256": "2771e43f5a103a23cc031da7bb26ed057385c9fc0f9f06a59ddfeb34e0f12381"
+  }
+]

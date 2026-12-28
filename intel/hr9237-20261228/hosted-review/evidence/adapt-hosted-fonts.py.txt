@@ -1,0 +1,8 @@
+from pathlib import Path
+# Existing local gate stays unchanged. Hosted adapter permits only the app's reviewed font resources.
+s=Path('/tmp/make-hosted-a11y.py').read_text();exec(compile(s,'/tmp/make-hosted-a11y.py','exec'))
+p=Path('/tmp/hr9237-hosted-a11y.cjs');s=p.read_text();old='    const externalTargetAttempts = [];';assert s.count(old)==1;s=s.replace(old,old+'\n    const hostedFontRequests = [];')
+old='      const local = url.startsWith(origin + "/") || url === origin || /^(?:about|blob|data):/i.test(url);';new='''      const reviewedFont = url === "https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Oswald:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" || /^https:\\/\\/fonts\\.gstatic\\.com\\/s\\/(?:oswald|courierprime|sourcesans3|jetbrainsmono)\\/[^?]+\\.woff2$/.test(url);
+      if (reviewedFont) hostedFontRequests.push(url);
+      const local = url.startsWith(origin + "/") || url === origin || /^(?:about|blob|data):/i.test(url) || reviewedFont;''';assert s.count(old)==1;s=s.replace(old,new)
+s=s.replace('console.log("HOSTED AUTOMATED SMOKE PASS (not release clearance)");','console.log("REVIEWED FONT REQUESTS", JSON.stringify([...new Set(hostedFontRequests)]));\n    console.log("HOSTED AUTOMATED SMOKE PASS (not release clearance)");');p.write_text(s)

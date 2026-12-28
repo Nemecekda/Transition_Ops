@@ -1,0 +1,10 @@
+import urllib.request,urllib.error,json,os
+origin=os.environ['TOPS_PREVIEW_ORIGIN'];out=[]
+for name in ['navigator','resume']:
+ for method,body,expected in [('GET',None,405),('POST',b'{',400)]:
+  req=urllib.request.Request(origin+'/.netlify/functions/'+name,data=body,method=method,headers={'Content-Type':'application/json'})
+  try:
+   with urllib.request.urlopen(req,timeout=30) as r: code=r.status;data=r.read()
+  except urllib.error.HTTPError as e:code=e.code;data=e.read()
+  out.append({'function':name,'method':method,'status':code,'expected':expected,'body':data.decode()});assert code==expected,(name,code,data)
+print(json.dumps(out,indent=2))

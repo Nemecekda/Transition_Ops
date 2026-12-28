@@ -1,0 +1,30 @@
+[
+  {
+    "function": "navigator",
+    "method": "GET",
+    "status": 405,
+    "expected": 405,
+    "body": "{\"error\":\"POST only\"}"
+  },
+  {
+    "function": "navigator",
+    "method": "POST",
+    "status": 400,
+    "expected": 400,
+    "body": "{\"error\":\"Bad request\"}"
+  },
+  {
+    "function": "resume",
+    "method": "GET",
+    "status": 405,
+    "expected": 405,
+    "body": "{\"error\":\"POST only\"}"
+  },
+  {
+    "function": "resume",
+    "method": "POST",
+    "status": 400,
+    "expected": 400,
+    "body": "{\"error\":\"Bad JSON\"}"
+  }
+]
