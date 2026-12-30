@@ -3725,6 +3725,8 @@ EXPIRES: NONE
 
 **The line:** "A free transition app from a retired Army officer: VA disability math, benefit deadlines, state veterans office and job bank links, and resume tools."
 
+**Changed 30 December 2026:** Dean asked for his rank to come off everything. The line now opens "A free transition app from an Army veteran:". The rest is unchanged.
+
 **What it replaces:** a line that named VA Math, VA Pay, SkillBridge, state tax intel and personalized timelines, and closed with "Built by a veteran."
 
 **Each part named, and where it lives in the build:**

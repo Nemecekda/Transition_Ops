@@ -612,7 +612,7 @@ check(occurrences(verificationLog, "## V-2026-11-15-SHARE-TEXT ") === 1, "the sh
 
 // The line sent when a member shares the app itself. V-2026-11-15-APP-SHARE-LINE.
 {
-  const line = "A free transition app from a retired Army officer: VA disability math, benefit deadlines, state veterans office and job bank links, and resume tools.";
+  const line = "A free transition app from an Army veteran: VA disability math, benefit deadlines, state veterans office and job bank links, and resume tools.";
   const start = index.indexOf("function handleShareApp(setToast) {");
   const handler = index.slice(start, index.indexOf("function AboutModal(props) {", start));
   check(start > 0 && occurrences(handler, "    text: '" + line + "',\n") === 1 && occurrences(handler, "text: '") === 1 &&
