@@ -58,7 +58,7 @@ If you have 15 minutes this week, I'd like to walk you through it and get your r
 V/R,
 
 Dean Nemecek
-LTC, U.S. Army (Ret); SPHR/SHRM-SCP
+U.S. Army veteran; SPHR/SHRM-SCP
 Veteran Bridge Solutions — SDVOSB / VOSB / Wisconsin DVB
 
 ---

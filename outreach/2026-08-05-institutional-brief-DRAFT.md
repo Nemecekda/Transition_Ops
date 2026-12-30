@@ -86,7 +86,7 @@ Points-statement reading (NGB 23B / DA Form 5016), the 50-point qualifying year,
 
 V/R,
 Dean Nemecek
-LTC, U.S. Army (Ret)
+U.S. Army veteran
 SPHR / SHRM-SCP
 
 ---

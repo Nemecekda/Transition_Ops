@@ -19,7 +19,7 @@ description: Voice, tone, and channel standards for all Dean Nemecek / Veteran B
 
 ## CONVENTIONS
 - Outreach sign-off: V/R, Dean Nemecek — with credentials where the audience
-  warrants (LTC, U.S. Army Ret; SPHR/SHRM-SCP).
+  warrants (Army veteran; SPHR/SHRM-SCP). Never state his rank.
 - Past performance references available: Cardinal IG, Trek Bicycle,
   UW-Green Bay, EVCO Plastics. Use only when relevant and accurate.
 - Certifications: SDVOSB / VOSB / Wisconsin DVB. State plainly, no puffery.
